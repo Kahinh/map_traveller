@@ -15,7 +15,7 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 ## Premiers pas
 
-1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (855 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
+1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (854 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
 2. Taper quelques lettres (`bijou`, `meriana`, `zaap bonta`…) : la grille se filtre aussitôt.
 3. **Clic gauche** sur une carte : la commande sans le `/zaap` initial est copiée. **Clic droit** : la commande complète.
 4. Dans le jeu, coller (`Ctrl+V`) dans le chat et valider.
@@ -141,13 +141,13 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 
 ## Catalogue livré
 
-855 destinations réelles, avec 233 images, **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)) : rien n'est saisi à la main.
+854 destinations réelles, avec 233 images, **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)) : rien n'est saisi à la main.
 
 | Onglet | Nombre | Contenu |
 |---|---:|---|
 | PNJ | 293 | temples de classe, banques, et les PNJ que les quêtes font rencontrer le plus souvent (au moins 3 quêtes : Mériana, Oto Mustam, Kerubim Crépin, le Maître des clefs…) |
 | Donjons | 126 | l'entrée de chaque donjon ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze est une carte à deux étapes |
-| Lieux-dits | 388 | hôtels des ventes, ateliers, Sanctuaire de l'Almanax, Tour des Voyageurs, Malles aux Trésors, Kolizéum, temples des guildes et des alliances, milices, bibliothèques, enclos ; tous les transports (bateaux, transporteurs, portails, diligences, foreuses…) |
+| Lieux-dits | 387 | hôtels des ventes, ateliers, Sanctuaire de l'Almanax, Tour des Voyageurs, Malles aux Trésors, Kolizéum, temples des guildes et des alliances, milices, bibliothèques, enclos ; tous les transports (bateaux, transporteurs, portails, diligences, foreuses…) |
 | Zaaps | 48 | un zaap par carte, commande `/zaap X Y` seule |
 
 - **Commande** : le zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible.

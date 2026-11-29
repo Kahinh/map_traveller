@@ -7,7 +7,7 @@ Préparer : un Windows 11 propre (ou un compte neuf), le jeu en mode fenêtré, 
 ## Installation et données
 
 - [ ] Installation neuve sans droits administrateur ; avertissement SmartScreen noté (texte, boutons) ; WebView2 installé s'il manquait.
-- [ ] Premier lancement : 855 cartes, avec leurs images ; dossier `images/` rempli ; onglet Zaaps présent.
+- [ ] Premier lancement : 854 cartes, avec leurs images ; dossier `images/` rempli ; onglet Zaaps présent.
 - [ ] Mise à jour depuis une installation existante (1.2.0) : les zaaps, PNJ et lieux-dits nouveaux s'ajoutent avec leurs images, les cartes de l'utilisateur restent intactes, le catalogue est réécrit au schéma 4.
 - [ ] Supprimer une carte livrée, relancer : elle ne revient pas (`official.json`).
 - [ ] Remplacer une image livrée dans `images/`, relancer : le fichier n'est pas écrasé.

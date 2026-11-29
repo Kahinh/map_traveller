@@ -14,6 +14,8 @@ import { nearestZaaps, zaapTripCommand, type Zaap } from '../src/features/zaaps/
 const checked = validateCatalog(seed);
 const destinations: Destination[] = checked.ok ? checked.catalog.destinations : [];
 const TRAVEL = /^\/travel (-?\d+) (-?\d+)$/;
+/** PNJ livrés avant la sélection par les quêtes (`NAMED_NPCS` du générateur). */
+const FIRST_SHIPPED_NPCS = ['officiel-pnj-1901', 'officiel-pnj-914'];
 
 function zaapOf(segment: string): Zaap | undefined {
   return DEFAULT_ZAAPS.zaaps.find((z) => z.command === segment);
@@ -33,6 +35,11 @@ describe('catalogue livré', () => {
     expect(count('zaap')).toBe(DEFAULT_ZAAPS.zaaps.length);
     expect(count('dungeon')).toBeGreaterThan(100);
     expect(count('place')).toBeGreaterThan(350);
+  });
+
+  it('aucune entrée livrée en double (même catégorie, nom et commandes)', () => {
+    const keys = destinations.map((d) => `${d.category}|${d.name}|${d.command}|${d.command2}`);
+    expect(keys.length - new Set(keys).size).toBe(0);
   });
 
   it('chaque entrée a une image livrée, et chaque image livrée sert', () => {
@@ -85,7 +92,7 @@ describe('catalogue livré', () => {
   it('PNJ : identifiants livrés `officiel-pnj-<n>` uniques par nom ; les premiers livrés sont conservés', () => {
     const npcs = destinations.filter((d) => d.id.startsWith('officiel-pnj-'));
     expect(new Set(npcs.map((d) => d.name)).size).toBe(npcs.length);
-    for (const id of ['officiel-pnj-1901', 'officiel-pnj-914']) expect(npcs.some((d) => d.id === id), id).toBe(true);
+    for (const id of FIRST_SHIPPED_NPCS) expect(npcs.some((d) => d.id === id), id).toBe(true);
     expect(npcs.find((d) => d.id === 'officiel-pnj-2205')?.name).toBe('Mériana');
     expect(npcs.find((d) => d.id === 'officiel-pnj-813')?.name).toBe('Maître des clefs');
   });
@@ -112,7 +119,7 @@ describe('catalogue livré', () => {
   it('mise à jour d\'une installation existante : zaaps et nouveaux PNJ ajoutés, rien d\'autre ne bouge', () => {
     // Installation d'avant les zaaps : catalogue v3 sans catégorie zaap ni nouveaux PNJ, toutes
     // ses entrées livrées déjà proposées ; l'utilisateur en a supprimé une et modifié une autre.
-    const isNew = (d: Destination) => d.category === 'zaap' || (d.id.startsWith('officiel-pnj-') && !['officiel-pnj-1901', 'officiel-pnj-914'].includes(d.id));
+    const isNew = (d: Destination) => d.category === 'zaap' || (d.id.startsWith('officiel-pnj-') && !FIRST_SHIPPED_NPCS.includes(d.id));
     const before = destinations.filter((d) => !isNew(d));
     const [removed, edited, ...kept] = before;
     const userEdited = { ...edited!, command: '/travel 9 9' };

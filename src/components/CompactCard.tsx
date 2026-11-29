@@ -3,10 +3,10 @@ import type { FeedbackKind } from '../app/useCopyFeedback';
 import type { Destination } from '../features/catalog/schema';
 import {
   cardParts,
-  cardPartVariants,
-  isZaapCard,
+  clickHint,
   type CardPart,
   type ClickButton,
+  type ClickHint,
   type PartIndex,
 } from '../features/commands/cardParts';
 import { CheckIcon, PencilIcon, StarIcon } from './icons';
@@ -32,24 +32,37 @@ const STEP_LABELS: Record<PartIndex, string> = {
   2: 'étape 2 : sur place',
 };
 
-/**
- * Infobulle d'une zone de copie, exacte pour sa commande : deux variantes seulement si les deux
- * clics copient des textes différents (`cardPartVariants`, mêmes règles que la copie).
- */
-const copyHint = (d: Destination, part: CardPart | undefined): string => {
-  const variants = part ? cardPartVariants(d, part) : [];
-  if (variants.length === 2) return 'Clic gauche : sans Zaap · clic droit : avec Zaap';
-  // `/zaap` seul : le clic gauche retire le Zaap et n'a donc rien à copier (invariant 2), sauf
-  // sur une carte Zaap, qui copie sa commande des deux clics.
-  if (variants[0]?.kind === 'withZaap' && !isZaapCard(d)) return 'Clic droit : copier le Zaap · clic gauche : rien';
-  return 'Clic : copier';
+/** Infobulle d'une zone de copie, exacte pour sa commande (`clickHint`, mêmes règles que la copie). */
+const HINT_TEXT: Record<ClickHint, string> = {
+  both: 'Clic gauche : sans Zaap · clic droit : avec Zaap',
+  // `/zaap` seul : le clic gauche retire le Zaap et n'a donc rien à copier (invariant 2).
+  rightOnly: 'Clic droit : copier le Zaap · clic gauche : rien',
+  same: 'Clic : copier',
 };
+const copyHint = (d: Destination, part: CardPart | undefined): string => HINT_TEXT[clickHint(d, part)];
 
-/** Nom en surimpression : le conteneur porte le dégradé, le texte est coupé à deux lignes. */
+/** Séparateur entre un nom et sa précision (« Milice · Bonta »), tel que livré. */
+const NAME_DETAIL = ' · ';
+
+/**
+ * Nom en surimpression : le conteneur porte le dégradé, le texte est coupé à deux lignes. Un nom
+ * « lieu · précision » est affiché sur deux lignes, une chacun (affichage seulement : le nom
+ * complet reste dans l'infobulle de la carte).
+ */
 export function CardName({ name }: { name: string }) {
+  const at = name.indexOf(NAME_DETAIL);
   return (
     <span className="card__name">
-      <span className="card__label">{name}</span>
+      <span className="card__label">
+        {at > 0 ? (
+          <>
+            <span className="card__label-line">{name.slice(0, at)}</span>
+            <span className="card__label-line card__label-sub">{name.slice(at + NAME_DETAIL.length)}</span>
+          </>
+        ) : (
+          name
+        )}
+      </span>
     </span>
   );
 }

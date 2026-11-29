@@ -41,8 +41,8 @@ function Icon({
 
 /**
  * Repère de position, signature du produit : le losange et son point central de l'icône de
- * l'application, à plat, d'une seule couleur. N'apparaît qu'à trois endroits : la barre de titre,
- * l'étape courante d'un parcours Farm et les zaaps proposés par la palette (« proche X,Y »).
+ * l'application, à plat, d'une seule couleur. N'apparaît que dans la barre de titre, sur l'étape
+ * courante d'un parcours Farm et sur la case de la variante « zaap seul » de la palette.
  */
 export const MarkIcon = ({ className, dragRegion }: { className?: string; dragRegion?: boolean }) => (
   <Icon className={className} dragRegion={dragRegion}>

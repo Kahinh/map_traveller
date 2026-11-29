@@ -148,11 +148,6 @@ export function acceleratorKeys(accelerator: string): string[] {
   return accelerator.split('+').map((part) => DISPLAY_NAMES[part] ?? part);
 }
 
-/** Affichage en texte : `Ctrl+Shift+Space` → `Ctrl + Maj + Espace`. */
-export function formatAccelerator(accelerator: string): string {
-  return acceleratorKeys(accelerator).join(' + ');
-}
-
 /** Valide la réponse de Rust (`get_shortcuts`, `set_shortcut`, `reset_shortcuts`) ; `null` si inattendue. */
 export function parseShortcutsState(input: unknown): ShortcutsState | null {
   if (!isRecord(input)) return null;

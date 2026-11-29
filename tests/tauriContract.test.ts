@@ -11,6 +11,7 @@ import farmRs from '../src-tauri/src/farm_window.rs?raw';
 import paletteRs from '../src-tauri/src/palette.rs?raw';
 import shortcutsRs from '../src-tauri/src/shortcuts.rs?raw';
 import storageRs from '../src-tauri/src/storage.rs?raw';
+import tauriConf from '../src-tauri/tauri.conf.json';
 import { DEFAULT_SHORTCUTS, SHORTCUT_LABELS } from '../src/features/settings/accelerator';
 import { PALETTE_BAR_HEIGHT, PALETTE_VISIBLE_ROWS } from '../src/features/palette/windowHeight';
 import { FARM_NEXT_EVENT, FARM_OPEN_EVENT } from '../src/lib/tauri/farm';
@@ -23,6 +24,7 @@ import { STORE_CHANGED_EVENT } from '../src/lib/tauri/storeRead';
  */
 const fs = (await import('node:' + 'fs')) as { readFileSync(path: URL, encoding: 'utf8'): string };
 const paletteCss = fs.readFileSync(new URL('../src/styles/palette.css', import.meta.url), 'utf8');
+const tokensCss = fs.readFileSync(new URL('../src/styles/tokens.css', import.meta.url), 'utf8');
 
 /** Texte brut de chaque fichier TypeScript de `src/`. */
 const sources: Record<string, string> = import.meta.glob(['../src/**/*.ts', '../src/**/*.tsx'], {
@@ -93,3 +95,14 @@ describe('contrat palette ↔ Rust ↔ CSS', () => {
     expect(Number(match![1])).toBe(PALETTE_VISIBLE_ROWS);
   });
 });
+
+describe('contrat fenêtres ↔ CSS', () => {
+  it('chaque fenêtre a pour fond --mt-bg : aucun éclair blanc avant le premier rendu', () => {
+    const bg = /--mt-bg:\s*(#[0-9a-f]{6});/i.exec(tokensCss)?.[1];
+    expect(bg).toBeDefined();
+    const windows = tauriConf.app.windows as { label: string; backgroundColor?: string }[];
+    expect(windows.map((w) => w.label).sort()).toEqual(['farm', 'main', 'palette']);
+    for (const w of windows) expect(w.backgroundColor?.toLowerCase(), w.label).toBe(bg?.toLowerCase());
+  });
+});
+

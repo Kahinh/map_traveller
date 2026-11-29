@@ -74,6 +74,7 @@
   --mt-space-6: 24px;
 
   --mt-card-size: 90px;
+  --mt-card-icon: 52px; /* pictogramme livré (64 px au plus) dans une carte : jamais agrandi */
   /* Écart de la grille : lu par `useGridWindow` (grille fenêtrée), ne pas renommer. */
   --mt-gap: var(--mt-space-2);
   /* Bord estompé d'une rangée d'onglets qui déborde encore (`overflowFade`). */

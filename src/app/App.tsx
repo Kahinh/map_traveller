@@ -14,7 +14,14 @@ import {
 } from '../features/catalog/editor';
 import { CATEGORIES, type Category, type Destination } from '../features/catalog/schema';
 import type { ViewFilter } from '../features/catalog/search';
-import { cardPartCommand, cardParts, cardPartVariants, type ClickButton, type PartIndex } from '../features/commands/cardParts';
+import {
+  cardPartCommand,
+  cardParts,
+  cardPartVariants,
+  enterButton,
+  type ClickButton,
+  type PartIndex,
+} from '../features/commands/cardParts';
 import { farmStartCommand, farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
 import { describeUpdateState } from '../features/updates/types';
 import { errorText } from '../lib/errors';
@@ -185,9 +192,7 @@ export function App() {
       const first = firstMatch();
       if (!first) return;
       const part = cardParts(first)[0];
-      const button =
-        part && cardPartCommand(first, part, 'left') === null && cardPartCommand(first, part, 'right') !== null ? 'right' : 'left';
-      onCardAction(first, 1, button);
+      onCardAction(first, 1, part ? enterButton(first, part) : 'left');
     }
   };
 

@@ -99,13 +99,7 @@ export const PaletteRow = memo(function PaletteRow({
       onContextMenu={onContextMenu}
     >
       <span className="palette__thumb">
-        {entry.kind === 'zaap' ? (
-          <span className="card__placeholder" aria-hidden>
-            <MarkIcon />
-          </span>
-        ) : (
-          <CardVisual category={category} image={entry.image} />
-        )}
+        <CardVisual category={category} image={entry.image} />
       </span>
       <span className="palette__text">
         <span className="palette__title" id={`${id}-title`}>

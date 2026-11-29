@@ -4,7 +4,6 @@ import {
   defaultShortcutsState,
   DEFAULT_SHORTCUTS,
   acceleratorKeys,
-  formatAccelerator,
   normalizeAccelerator,
   parseShortcutsState,
   type KeyLike,
@@ -118,14 +117,6 @@ describe('acceleratorKeys', () => {
   it('donne une touche par élément, noms français', () => {
     expect(acceleratorKeys('Ctrl+Shift+Space')).toEqual(['Ctrl', 'Maj', 'Espace']);
     expect(acceleratorKeys('Alt+T')).toEqual(['Alt', 'T']);
-  });
-});
-
-describe('formatAccelerator', () => {
-  it('affichage en français', () => {
-    expect(formatAccelerator('Ctrl+Alt+Space')).toBe('Ctrl + Alt + Espace');
-    expect(formatAccelerator('Ctrl+Shift+F5')).toBe('Ctrl + Maj + F5');
-    expect(formatAccelerator('Alt+T')).toBe('Alt + T');
   });
 });
 

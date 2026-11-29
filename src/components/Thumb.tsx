@@ -9,6 +9,14 @@ import { imageSrc, thumbMissing, thumbSrc } from '../lib/tauri/images';
 import { CategoryIcon } from './icons';
 
 /** Aucune adresse en échec (objet partagé : pas d'allocation par carte). */
+/** Largeur au-delà de laquelle une image est une illustration ; en deçà, un pictogramme. */
+const ICON_MAX_WIDTH = 64;
+
+/** Marque un pictogramme (`is-icon`) d'après la taille réelle, sans nouveau rendu React. */
+const markIcon = (e: { currentTarget: HTMLImageElement }) => {
+  const img = e.currentTarget;
+  img.classList.toggle('is-icon', img.naturalWidth > 0 && img.naturalWidth <= ICON_MAX_WIDTH);
+};
 const NO_FAILURE: ReadonlySet<string> = new Set();
 
 /**
@@ -37,6 +45,7 @@ export function CardVisual({ category, image }: { category: Category | null; ima
       loading="lazy"
       decoding="async"
       draggable={false}
+      onLoad={markIcon}
       onError={onError}
     />
   ) : (

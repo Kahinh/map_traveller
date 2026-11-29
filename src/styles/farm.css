@@ -5,9 +5,28 @@
   gap: var(--mt-space-1);
 }
 
-/* Le nombre d'étapes (ou la position courante) se lit sur l'aplat de la barre. */
+/* Le nombre de positions (ou la position courante) se lit sur l'aplat de la barre : texte
+   principal, le secondaire n'y atteint pas le contraste AA en petite taille. */
 .farm-window .farm-panel__progress {
   padding-right: var(--mt-space-1);
+  color: var(--mt-text);
+}
+
+/* Avertissement : même texte lisible, signalé par une pastille de la couleur d'avertissement
+   (un pictogramme n'a besoin que de 3:1). */
+.farm-window .farm-panel__progress.is-warning {
+  color: var(--mt-text);
+}
+
+.farm-window .farm-panel__progress.is-warning::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--mt-space-1);
+  border-radius: 50%;
+  background: var(--mt-warning);
+  vertical-align: middle;
 }
 
 .farm-panel__progress.is-warning {

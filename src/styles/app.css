@@ -386,11 +386,42 @@ button {
   );
 }
 
-/* Fenêtre étroite (minimum 360) : les onglets tiennent sans défiler. Compteurs masqués, Favoris
-   réduit à son étoile (nom gardé par `aria-label` et l'infobulle), rubriques plus serrées. */
-@media (max-width: 439px) {
+/* Onglets des catégories : un peu plus serrés que les rubriques, et Favoris réduit à son étoile
+   (nom gardé par `aria-label` et l'infobulle), pour que les sept onglets tiennent à 510 px. */
+.toolbar .tab {
+  padding: 0 calc(var(--mt-space-1) + var(--mt-space-half));
+}
+
+.toolbar .tab::after {
+  left: calc(var(--mt-space-1) + var(--mt-space-half));
+  right: calc(var(--mt-space-1) + var(--mt-space-half));
+}
+
+.toolbar .tab[aria-label] .tab__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sous la largeur par défaut : compteurs masqués. */
+@media (max-width: 494px) {
   .toolbar .tab__count {
     display: none;
+  }
+}
+
+/* Fenêtre étroite (minimum 360) : les onglets tiennent sans défiler, rubriques plus serrées. */
+@media (max-width: 439px) {
+  .toolbar .tab {
+    padding: 0 var(--mt-space-1);
+  }
+
+  .toolbar .tab::after {
+    left: var(--mt-space-1);
+    right: var(--mt-space-1);
   }
 
   .tab[aria-label] .tab__label {
@@ -560,6 +591,21 @@ button {
   object-fit: cover;
 }
 
+/* Pictogramme (icône de repère, icône générique des PNJ : 64 px au plus, fond transparent) :
+   affiché sans agrandissement, centré en haut, sans dégradé sous le nom. `is-icon` est posé
+   par `CardVisual` d'après la taille réelle de l'image. */
+.card__img.is-icon {
+  inset: var(--mt-space-2) 0 auto;
+  margin: 0 auto;
+  width: var(--mt-card-icon);
+  height: var(--mt-card-icon);
+  object-fit: contain;
+}
+
+.card__img.is-icon ~ .card__name {
+  background: none;
+}
+
 /* Carte sans image (issue n°13, C-1) : surface de carte unie, icône de catégorie en haut à
    gauche, nom en texte clair. Aucune couleur propre à la carte. */
 .card__placeholder {
@@ -625,6 +671,19 @@ button {
   text-align: center;
   color: var(--mt-text);
   text-shadow: 0 1px 2px var(--mt-text-shadow);
+}
+
+/* Nom « lieu · précision » (« Milice · Bonta ») : une ligne chacun, coupée par des points de
+   suspension, pour que la précision reste lisible sur les noms longs. */
+.card__label-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card__label-sub {
+  font-weight: var(--mt-font-weight-regular);
 }
 
 /* Pastille Farm, sur une image seulement : sans image, l'icône de catégorie dit déjà « Farm ». */
@@ -1056,6 +1115,8 @@ button {
   margin: 0;
   font-size: var(--mt-font-size-sm);
   color: var(--mt-text-muted);
+  /* Lignes équilibrées : jamais un mot seul sur la dernière. */
+  text-wrap: balance;
 }
 
 .empty__detail {

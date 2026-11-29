@@ -96,7 +96,8 @@ function place(subAreaId) {
 /** Monde des zaaps d'une position d'intérieur : celui de sa zone (Incarnam), sinon les Douze. */
 const indoorWorld = (subAreaId) => (place(subAreaId).area === 'Incarnam' ? 'incarnam' : 'douze');
 
-const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+// Même collateur que l'application (`src/features/shared/collator.ts`) : même départage des ex aequo.
+const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 const compareIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 function nearestZaap(world, x, y) {
   const list = zaaps
@@ -138,6 +139,9 @@ const unique = (list, except = []) => {
   const seen = new Set(except.map(fold));
   return list.filter((s) => s && !seen.has(fold(s)) && seen.add(fold(s)));
 };
+/** Tags d'un lieu : `tags`, puis sa sous-zone, sans répéter la zone (champ à part) ni le nom. */
+const placeTags = (tags, where, name = '') => unique([...tags, where.subarea], [where.area, name]);
+const skipped = [];
 
 /** Ville ou région affichée dans le nom : la région pour les capitales, sinon la sous-zone. */
 const CITY_AREAS = new Set(['Bonta', 'Brâkmar', 'Astrub', 'Incarnam']);
@@ -151,14 +155,26 @@ function hintTarget(h) {
 
 /**
  * Lieux marqués sur la carte du jeu (une entrée par indice). Plusieurs lieux de même nom au même
- * endroit (même étiquette) sont distingués par leurs coordonnées.
+ * endroit (même étiquette) sont distingués par leurs coordonnées ; deux repères de même nom aux
+ * mêmes coordonnées ne font qu'une entrée (le premier).
  */
 function hintEntries(list, make) {
+  const seen = new Set();
   const entries = list
     .map((h) => ({ h, where: place(h.subareaId), target: hintTarget(h) }))
     .filter((e) => {
-      if (!e.target) skipped.push(`${text(e.h.nameId)} (monde ${e.h.worldMapId}, ${e.h.x},${e.h.y}) : monde sans zaap`);
-      return e.target;
+      const name = text(e.h.nameId);
+      if (!e.target) {
+        skipped.push(`${name} (monde ${e.h.worldMapId}, ${e.h.x},${e.h.y}) : monde sans zaap`);
+        return false;
+      }
+      const key = `${fold(name)}|${e.target.world}|${e.target.x},${e.target.y}`;
+      if (seen.has(key)) {
+        skipped.push(`${name} (${e.h.id}) : même lieu qu'un repère déjà retenu`);
+        return false;
+      }
+      seen.add(key);
+      return true;
     });
   const count = new Map();
   for (const e of entries) {
@@ -172,14 +188,8 @@ function hintEntries(list, make) {
   }
 }
 
-const skipped = [];
-
 // --- Donjons ---------------------------------------------------------------------------------
-const monsters = byId(
-  readJson(join(dir, 'monstersdata.json'))
-    .references.RefIds.map((r) => r.data)
-    .map(({ id, nameId, gfxId }) => ({ id, nameId, gfxId })),
-);
+const monsters = byId(records('monstersdata').map(({ id, nameId, gfxId }) => ({ id, nameId, gfxId })));
 const dungeonHints = new Map(hints.filter((h) => h.categoryId === HINT.dungeons).map((h) => [fold(text(h.nameId)), h]));
 
 for (const d of records('dungeonsdata')) {
@@ -204,15 +214,14 @@ for (const d of records('dungeonsdata')) {
   let twoStep = null;
   let zone = where.area;
   const world = ZAAP_WORLD.get(entrance.worldMap);
+  const h = hint && hintTarget(hint);
   if (world) {
     command = trip(world, entrance.posX, entrance.posY);
   } else if (entrance.worldMap === INDOOR) {
-    const h = hint && hintTarget(hint);
     command = h ? trip(h.world, h.x, h.y) : trip(indoorWorld(entrance.subAreaId), entrance.posX, entrance.posY);
   } else {
     // Donjon dans un autre monde : son entrée sur la carte des Douze, s'il y en a une.
     const inside = `/travel ${entrance.posX} ${entrance.posY}`;
-    const h = hint && hintTarget(hint);
     const worldName = text(worldmaps.get(entrance.worldMap).nameId);
     zone = worldName;
     if (h) {
@@ -261,7 +270,7 @@ hintEntries(
       category: 'place',
       zone: where.area,
       aliases: [full],
-      tags: unique(['hôtel de vente', where.subarea]),
+      tags: placeTags(['hôtel de vente'], where),
       image: itemImage(`hdv-${slug(kind)}`, icon),
       command,
     };
@@ -280,19 +289,20 @@ hintEntries(
   (h, where, at, command) => {
     const full = text(h.nameId);
     const plural = full.replace(/^Atelier des /, '');
+    const short = full.replace(/^Atelier (des |d')/, '');
     const job = jobs.find((j) => fold(`${j.name}s`) === fold(plural));
     let img;
     if (job) img = image(`metier-${slug(job.name)}`, 'images-job.zip', `2x/${job.iconId}.png`);
-    else if (WORKSHOP_ICON[full]) img = itemImage(`atelier-${slug(full.replace(/^Atelier (des |d')/, ''))}`, WORKSHOP_ICON[full]);
+    else if (WORKSHOP_ICON[full]) img = itemImage(`atelier-${slug(short)}`, WORKSHOP_ICON[full]);
     else throw new Error(`Atelier sans image : ${full}`);
     return {
       id: `officiel-atelier-${h.id}`,
       // Nom court (la carte n'en montre que deux lignes) : le métier, puis le lieu.
-      name: `${job ? job.name : capitalize(full.replace(/^Atelier (des |d')/, ''))} · ${at}`,
+      name: `${job ? job.name : capitalize(short)} · ${at}`,
       category: 'place',
       zone: where.area,
       aliases: [full],
-      tags: unique(['atelier', where.subarea]),
+      tags: placeTags(['atelier'], where),
       image: img,
       command,
     };
@@ -314,7 +324,7 @@ hintEntries(
       category: 'npc',
       zone: where.area,
       aliases: [breed.name, 'maître de classe'],
-      tags: unique(['temple de classe', where.subarea]),
+      tags: placeTags(['temple de classe'], where, full),
       image: image(`temple-${slug(breed.name)}`, 'images-class.zip', `godsOmega/LevelUp${breed.id}.png`),
       command,
     };
@@ -331,7 +341,7 @@ hintEntries(
     category: 'npc',
     zone: where.area,
     aliases: ['banquier'],
-    tags: unique(['banque', where.subarea]),
+    tags: placeTags(['banque'], where),
     image: itemImage('banque', 100056), // Sac de Kamas
     command,
   }),
@@ -345,7 +355,7 @@ hintEntries(
     category: 'place',
     zone: where.area,
     aliases: ['almanax', 'offrande'],
-    tags: unique(['almanax', where.subarea]),
+    tags: placeTags(['almanax'], where),
     image: itemImage('almanax', 23018), // Dolmanax
     command,
   }),
@@ -358,6 +368,7 @@ hintEntries(
 // sa position est la carte la plus citée par ces objectifs (ex aequo : la plus petite carte).
 const NPC_OBJECTIVE_TYPES = new Set([1, 2, 3, 9, 12]);
 const MIN_NPC_QUESTS = 3;
+const QUEST_NPC_ORDER = 20;
 /** PNJ toujours retenus, avec l'image choisie avant cette sélection (identifiants livrés stables). */
 const NAMED_NPCS = new Map([
   [1901, ['kerubim-crepin', 157058]], // figurine Kerubim Crépin
@@ -385,20 +396,19 @@ for (const o of objectives) {
  * Image d'un PNJ (les données extraites n'ont pas de portrait) : l'objet qui porte exactement son
  * nom (sa figurine), sinon le monstre qui porte exactement son nom, sinon l'icône des quêtes.
  */
-const itemByName = new Map();
-for (const it of records('itemsdata')) {
-  const t = i18n[String(it.nameId)];
-  if (typeof t !== 'string') continue;
-  const key = fold(t.trim());
-  if (!itemByName.has(key) || it.id < itemByName.get(key).id) itemByName.set(key, { id: it.id, iconId: it.iconId });
+/** Par nom normalisé, l'enregistrement de plus petit identifiant (noms sans texte ignorés). */
+function firstByName(list) {
+  const byName = new Map();
+  for (const r of list) {
+    const t = i18n[String(r.nameId)];
+    if (typeof t !== 'string') continue;
+    const key = fold(t.trim());
+    if (!byName.has(key) || r.id < byName.get(key).id) byName.set(key, r);
+  }
+  return byName;
 }
-const monsterByName = new Map();
-for (const m of monsters.values()) {
-  const t = i18n[String(m.nameId)];
-  if (typeof t !== 'string') continue;
-  const key = fold(t.trim());
-  if (!monsterByName.has(key) || m.id < monsterByName.get(key).id) monsterByName.set(key, m);
-}
+const itemByName = firstByName(records('itemsdata').map(({ id, nameId, iconId }) => ({ id, nameId, iconId })));
+const monsterByName = firstByName(monsters.values());
 /** Icônes d'objet qui ne montrent qu'une silhouette vide (pas d'illustration) : écartées. */
 const PLACEHOLDER_ICONS = new Set([32154, 32159]);
 function npcImage(npc, name) {
@@ -441,8 +451,10 @@ for (const { npc, name, quests } of npcCandidates) {
     id: `officiel-pnj-${npc}`,
     name,
     category: 'npc',
+    // PNJ de quête après les temples, banques et PNJ nommés (ordre d'affichage, puis du nom).
+    ...(NAMED_NPCS.has(npc) ? {} : { sortOrder: QUEST_NPC_ORDER }),
     zone: where.area,
-    tags: unique(['pnj', where.subarea]),
+    tags: placeTags(['pnj'], where, name),
     image: npcImage(npc, name),
     command: trip(world, map.posX, map.posY),
   });
@@ -488,14 +500,15 @@ hintEntries(placeHints, (h, where, at, command) => {
   const full = text(h.nameId);
   const transport = h.categoryId === HINT_TRANSPORT;
   const extra = PUBLIC_PLACES.get(h.gfx);
+  const gfx = GFX_FALLBACK.get(h.gfx) ?? h.gfx;
   return {
     id: `officiel-lieu-${h.id}`,
     name: placeNameCount.get(fold(full)) > 1 ? `${full} · ${at}` : full,
     category: 'place',
     zone: where.area,
     aliases: unique(extra?.aliases ?? [], [full]),
-    tags: unique([transport ? 'transport' : extra.tag, where.subarea]),
-    image: ((gfx) => image(`lieu-${gfx}`, 'images-uidarkstone.zip', `hints/${gfx}.png`))(GFX_FALLBACK.get(h.gfx) ?? h.gfx),
+    tags: placeTags([transport ? 'transport' : extra.tag], where, full),
+    image: image(`lieu-${gfx}`, 'images-uidarkstone.zip', `hints/${gfx}.png`),
     command,
   };
 });

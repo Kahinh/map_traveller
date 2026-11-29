@@ -411,7 +411,7 @@ export function Palette() {
           <PaletteRow
             key={entry.key}
             entry={entry}
-            category={categoryOf.get(entry.destinationId) ?? null}
+            category={entry.kind === 'zaap' ? 'zaap' : (categoryOf.get(entry.destinationId) ?? null)}
             index={i}
             count={entries.length}
             id={optionId(i)}

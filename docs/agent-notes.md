@@ -22,6 +22,10 @@ Ce fichier garde la trace des frictions rencontrées pendant le développement, 
 
 ## Notes
 
+### 2026-11-29 — `outil-trompeur` — Rust impossible à compiler dans le conteneur cloud
+Le toolchain épinglé `1.97.0` y est cassé (`cargo +stable` contourne), les dépôts Ubuntu répondaient 503 (pas de bibliothèques GTK pour `cargo test`), et `cargo check --target x86_64-pc-windows-msvc` échoue sur `ring` (compilateur C). Seul `rustfmt` a pu tourner.
+**Garde-fou :** aucun, à surveiller ; tout changement Rust fait ici est vérifié par la CI avant fusion (`npm run ci:watch`), et le dire dans le rapport.
+
 ### 2026-11-29 — `non-vérifié` — Catégorie Zaap et PNJ de quête (catalogue livré)
 Les 262 nouveaux PNJ (seuil de 3 quêtes, choisi par l'utilisateur) sont placés sur la carte où les objectifs de quête les font rencontrer le plus souvent, et le zaap choisi est le plus proche à vol d'oiseau : rien n'a été essayé en jeu (îles comme Nowel ou Vulkania jointes depuis un zaap du continent). Les sources demandées par l'utilisateur (dofuspourlesnoobs.com, refusé par le réseau de la session ; « projet de Huz », introuvable) n'ont pas été consultées. Les données du jeu n'ont pas de portrait de PNJ : plus de 230 des 262 nouveaux PNJ ont l'icône générique des quêtes ; les icônes d'objet « silhouette vide » sont écartées (`PLACEHOLDER_ICONS`).
 **Garde-fou :** `tests/officialCatalog.test.ts` (commandes recalculées, zaaps = référentiel, mise à jour d'une installation existante) ; le reste est à vérifier en jeu.

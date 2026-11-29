@@ -5,6 +5,8 @@ import {
   cardPartCommand,
   cardParts,
   cardPartVariants,
+  clickHint,
+  enterButton,
   isTwoStep,
   isZaapCard,
   orderVariants,
@@ -170,3 +172,35 @@ describe('carte Zaap (catégorie zaap)', () => {
     }
   });
 });
+
+describe('Entrée et infobulle (enterButton, clickHint)', () => {
+  const first = (d: Destination) => cardParts(d)[0]!;
+
+  it('trajet avec Zaap : Entrée = clic gauche, infobulle à deux variantes', () => {
+    const d = dest({ command: '/zaap 1 1;/travel 2 2' });
+    expect(enterButton(d, first(d))).toBe('left');
+    expect(clickHint(d, first(d))).toBe('both');
+  });
+
+  it('/zaap seul hors carte Zaap : Entrée = clic droit, seul le clic droit copie', () => {
+    const d = dest({ category: 'npc', command: '/zaap 1 1' });
+    expect(enterButton(d, first(d))).toBe('right');
+    expect(clickHint(d, first(d))).toBe('rightOnly');
+  });
+
+  it('carte Zaap : Entrée = clic gauche, même texte des deux clics', () => {
+    const d = dest({ category: 'zaap', command: '/zaap 1 1' });
+    expect(enterButton(d, first(d))).toBe('left');
+    expect(clickHint(d, first(d))).toBe('same');
+  });
+
+  it('sans Zaap ou commande vide : même texte, Entrée = clic gauche', () => {
+    for (const command of ['/travel 1 1', '']) {
+      const d = dest({ command });
+      expect(enterButton(d, first(d))).toBe('left');
+      expect(clickHint(d, first(d))).toBe('same');
+    }
+    expect(clickHint(dest({}), undefined)).toBe('same');
+  });
+});
+

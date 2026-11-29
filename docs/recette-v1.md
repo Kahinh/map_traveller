@@ -7,8 +7,8 @@ Préparer : un Windows 11 propre (ou un compte neuf), le jeu en mode fenêtré, 
 ## Installation et données
 
 - [ ] Installation neuve sans droits administrateur ; avertissement SmartScreen noté (texte, boutons) ; WebView2 installé s'il manquait.
-- [ ] Premier lancement : 355 cartes, avec leurs images ; dossier `images/` rempli.
-- [ ] Mise à jour depuis une installation existante (0.9.0) : les entrées livrées absentes s'ajoutent, les cartes de l'utilisateur restent intactes.
+- [ ] Premier lancement : 855 cartes, avec leurs images ; dossier `images/` rempli ; onglet Zaaps présent.
+- [ ] Mise à jour depuis une installation existante (1.2.0) : les zaaps, PNJ et lieux-dits nouveaux s'ajoutent avec leurs images, les cartes de l'utilisateur restent intactes, le catalogue est réécrit au schéma 4.
 - [ ] Supprimer une carte livrée, relancer : elle ne revient pas (`official.json`).
 - [ ] Remplacer une image livrée dans `images/`, relancer : le fichier n'est pas écrasé.
 - [ ] Écriture réelle de `catalog.json`, `favorites.json`, `settings.json`, `aliases.json` et de leurs `.bak` ; aucun fichier `*.tmp` restant.
@@ -42,6 +42,8 @@ Préparer : un Windows 11 propre (ou un compte neuf), le jeu en mode fenêtré, 
 - [ ] Survol réel des cartes et des triangles (voile, contour), étoile qui apparaît au survol.
 - [ ] Clavier : Tab parcourt les cartes affichées ; panneau ouvert (Farm, Paramètres) : le focus va au bouton retour et revient à l'élément d'origine à la fermeture.
 - [ ] Copie réelle dans le presse-papiers Windows, collage dans le chat du jeu (quelques cartes livrées : la commande est-elle acceptée par le jeu ?).
+- [ ] Carte Zaap : clic gauche et clic droit copient `/zaap X Y` ; la commande fonctionne en jeu depuis un zaap.
+- [ ] Quelques PNJ et lieux-dits livrés (Mériana, Maître des clefs, Tour des Voyageurs, bateau vers l'île du Minotoror) : le `/travel` mène bien au PNJ ou au lieu ; noter ceux dont le zaap choisi est inutilisable (mer, obstacle).
 
 ## Zone de notification
 

@@ -6,11 +6,18 @@ Les numéros entre parenthèses renvoient aux issues et pull requests du dépôt
 
 **Pour l'utilisateur**
 
+- Nouvel onglet **Zaaps** : les 48 zaaps, chacun sur sa carte. Clic gauche ou droit copie `/zaap X Y` tel quel ; dans la palette, une seule commande, sans choix avec / sans Zaap (« Zaap Bonta » donne le zaap de Bonta).
+- Catalogue livré : 855 destinations au lieu de 355. 262 PNJ de quête (Mériana, Oto Mustam, le Maître des clefs…) et 190 lieux-dits (Tour des Voyageurs, Malles aux Trésors, Kolizéum, bateaux, transporteurs, portails…), toujours avec le zaap le plus proche puis `/travel`. Une installation existante les reçoit au premier lancement ; ses cartes ne sont pas touchées.
+- Le Sanctuaire de l'Almanax est livré en lieu-dit (une installation existante le garde dans PNJ).
+
 - Palette, `proche X,Y` : `Entrée` copie la commande du zaap seule. Le `/travel` vers la position tapée n'est plus ajouté (il ramenait à la position de départ).
 - Parcours Farm : nouveau raccourci global « Farm : position suivante » (`Ctrl+Alt+N`, réglable dans Paramètres › Raccourcis). Fenêtre du parcours affichée, il copie la position qui suit la dernière cliquée et la met en évidence ; après la dernière, il revient à la première.
 
 **Sous le capot**
 
+- Catalogue au **schéma 4** (catégorie `zaap`) ; les catalogues v2 et v3 sont lus tels quels. Une version 1.2.0 ou antérieure refuse un catalogue v4.
+- Règle de copie des cartes Zaap isolée (`isZaapCard`, `cardPartCommand`, `cardPartVariants`) ; les autres catégories sont inchangées.
+- Générateur du catalogue : PNJ choisis par les objectifs de quête, lieux-dits par les repères de la carte, cartes Zaap tirées de `resources/zaaps.json` ; découpe d'image dans le manifeste (`crop`).
 - `shortcuts.rs` gère trois actions (`farmNext` ajoutée ; en conflit au démarrage, elle seule revient à sa valeur par défaut). Événement `farm:next` émis vers la fenêtre `farm` affichée ; texte copié par `farmNextCopy` (pur, testé).
 
 ## 1.1.0 — 2026-11-20

@@ -30,9 +30,9 @@ Préférer une cible du menu à une commande reconstruite : elles portent les bo
 |---|---|
 | Pendant le travail | `npm run check` (typecheck + lint + tests) |
 | Un seul fichier de test | `npm test -- tests/<fichier>.test.ts` |
-| Avant de rendre la main | `npm run check:full` (ajoute le build des deux pages et le budget JS de chaque page) |
+| Avant de rendre la main | `npm run check:full` (ajoute le build des trois pages et le budget JS de chaque page) |
 | Rust (dans `src-tauri/`) | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` |
-| Interface dans le navigateur | `npm run dev` (http://localhost:1420, palette : `/palette.html`), puis `npm run dev:stop` |
+| Interface dans le navigateur | `npm run dev` (http://localhost:1420, palette : `/palette.html`, parcours Farm : `/farm.html`), puis `npm run dev:stop` |
 | Application complète (Windows) | `npm run tauri dev` |
 | Après un push | `npm run ci:watch` (attend le build GitHub et résume ses erreurs) |
 
@@ -53,14 +53,22 @@ Arborescence commentée : [CLAUDE.md, « Architecture »](../CLAUDE.md#architect
 
 ## Régénérer le catalogue livré
 
-`resources/catalog.seed.json` et `resources/images/` sont **générés** : ne jamais les éditer à la main (un hook Claude Code le bloque). Pour changer une entrée, changer le générateur.
+`resources/catalog.seed.json` et `resources/images/` sont **générés** : ne jamais les éditer à la main (un hook Claude Code le bloque). Pour changer une entrée, changer le générateur (`scripts/catalog/build-official-catalog.mjs`).
 
-1. Télécharger, depuis la publication citée en tête de `scripts/catalog/build-official-catalog.mjs` (dépôt dofus-sqlite), les fichiers JSON listés dans ce même en-tête, dans un dossier à part, et les archives `images-*.zip`.
-2. `node scripts/catalog/build-official-catalog.mjs <dossier> <manifeste-images.json>` : écrit le catalogue et la liste des images à convertir.
-3. `python -I scripts/catalog/convert-images.py <manifeste-images.json> <dossier des archives> resources/images` (Pillow requis) : WebP de 256 px au plus.
-4. `npm run check` : `tests/officialCatalog.test.ts` recalcule chaque commande (zaap le plus proche puis `/travel`). Les identifiants `officiel-…` ne doivent jamais changer : une entrée supprimée par un utilisateur reviendrait.
+1. Télécharger, depuis la publication citée en tête du générateur (dépôt dofus-sqlite), dans un dossier à part :
+   - les fichiers JSON listés dans l'en-tête du générateur ;
+   - les archives d'images `images-item.zip`, `images-monster.zip`, `images-class.zip`, `images-job.zip`, `images-guidebook.zip` et `images-uidarkstone.zip`.
+2. `node --max-old-space-size=8000 scripts/catalog/build-official-catalog.mjs <dossier> <manifeste-images.json>` : écrit le catalogue et la liste des images à convertir (archive, membre, découpe éventuelle). Le journal liste les entrées écartées et pourquoi.
+3. `python -I scripts/catalog/convert-images.py <manifeste-images.json> <dossier des archives> resources/images` (Pillow requis) : WebP de 256 px au plus, jamais agrandi.
+4. `npm run check` : `tests/officialCatalog.test.ts` recalcule chaque commande (zaap le plus proche puis `/travel`), vérifie qu'une image livrée sert à au moins une entrée, et simule la mise à jour d'une installation existante.
 
-Le référentiel des zaaps (`resources/zaaps.json`) n'est pas généré : une entrée ne s'y ajoute qu'avec sa source.
+Règles du générateur :
+
+- Les identifiants `officiel-…` ne changent jamais : une entrée supprimée par un utilisateur reviendrait. Une nouvelle source d'entrées prend un préfixe à elle (`officiel-pnj-<id du PNJ>`, `officiel-lieu-<id du repère>`, `officiel-zaap-…`).
+- Une entrée déjà livrée peut être modifiée (catégorie, commande) : cela ne vaut que pour les nouvelles installations, une installation existante garde sa version.
+- Ce qui se choisit (seuil de quêtes des PNJ, icônes des lieux publics retenus, icônes d'objet sans illustration à écarter) est une constante commentée du générateur.
+
+Le référentiel des zaaps (`resources/zaaps.json`) n'est pas généré : une entrée ne s'y ajoute qu'avec sa source. Comparé aux repères « Zaap » des données du jeu, 43 positions sur 48 concordent ; les 5 autres n'ont pas de repère comparable.
 
 ## Régénérer l'icône de l'application
 
@@ -77,5 +85,5 @@ Le dossier `.claude/` paramètre Claude Code pour ce dépôt ; [AGENTS.md](../AG
 - **Agents** (`.claude/agents/`) : `architecte` (cadrage, lecture seule) → `implementation` → `reviewer` (lecture seule) ; spécialistes `tauri-rust` et `ui-da`.
 - **Hooks** (`.claude/hooks/`, CommonJS : `.claude/package.json`) : blocage de l'édition des fichiers générés (lockfiles, builds, catalogue livré), typecheck après l'édition d'un fichier TypeScript, synchronisation CodeGraph au démarrage.
 - **Plugins** activés dans `.claude/settings.json` : `frontend-design`, `code-review`, `code-simplifier`, `typescript-lsp`.
-- **CodeGraph** : index local du code (`.codegraph/`, configuration `.codegraph/config.json` : TypeScript, JavaScript, Rust), à créer sur chaque machine (`codegraph init -i`) ; skill `codegraph-sync`.
+- **CodeGraph** : index local du code (`.codegraph/`, configuration `.codegraph/config.json` : TypeScript, JavaScript, Rust ; la base n'est pas commitée). Sur chaque machine : `npm i -g @colbymchenry/codegraph`, `codegraph telemetry off`, puis `codegraph init -i` à la racine (si la commande réécrit `.codegraph/.gitignore`, rétablir la version du dépôt). Mise à jour : skill `codegraph-sync`, et le hook de démarrage.
 - **Frictions passées** : [agent-notes.md](agent-notes.md) ; contrôles manuels avant publication : [recette-v1.md](recette-v1.md).

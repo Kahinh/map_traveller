@@ -15,8 +15,8 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 ## Premiers pas
 
-1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (donjons, PNJ, hôtels des ventes, ateliers et zaaps).
-2. Taper quelques lettres (`bijou`, `temple`…) : la grille se filtre aussitôt.
+1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (855 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
+2. Taper quelques lettres (`bijou`, `meriana`, `zaap bonta`…) : la grille se filtre aussitôt.
 3. **Clic gauche** sur une carte : la commande sans le `/zaap` initial est copiée. **Clic droit** : la commande complète.
 4. Dans le jeu, coller (`Ctrl+V`) dans le chat et valider.
 5. Depuis le jeu, `Ctrl+Alt+Espace` ouvre la **palette de recherche** : taper, `Entrée`, la commande est copiée et la palette se referme.
@@ -55,12 +55,12 @@ Les positions sont repérées par leur numéro : un parcours qui repasse par les
 | `←` `→` | sur une ligne à deux cases, passer de « sans Zaap » à « avec Zaap » |
 | `Échap` | fermer sans copier |
 
-- **Recherche tolérante** (aussi dans la fenêtre principale) : par nom, alias, tag, zone ou catégorie (`donjon …`, `farm …`). Elle ignore les accents, les majuscules, la ponctuation, les mots de liaison (« de », « du », « l' »…) et l'ordre des mots. Si rien ne correspond exactement, elle tolère une faute de frappe (deux à partir de 8 lettres) sur les mots de 4 lettres et plus.
+- **Recherche tolérante** (aussi dans la fenêtre principale) : par nom, alias, tag, zone ou catégorie (`donjon …`, `zaap …`, `farm …`). Elle ignore les accents, les majuscules, la ponctuation, les mots de liaison (« de », « du », « l' »…) et l'ordre des mots. Si rien ne correspond exactement, elle tolère une faute de frappe (deux à partir de 8 lettres) sur les mots de 4 lettres et plus.
 - **Ordre des résultats**, du meilleur au moins bon : alias exact, nom exact, début du nom ou d'un alias, tous les mots trouvés, initiales (`rdv` ou `rv` pour « Reine des Voleurs »), mot trouvé à l'intérieur d'un autre, faute de frappe ; à égalité, les favoris puis l'ordre du catalogue.
 - **Alias** : deux sortes. Le **dictionnaire** (Paramètres › Alias) vaut pour toutes les destinations : un mot y remplace sa signification (`hdv` pour « hôtel des ventes »), un mot de plus affine (`hdv bonta`). Les **alias d'une fiche** (formulaire, Plus d'options) ne désignent qu'elle : un alias déjà porté par une autre destination est refusé. Voir [Paramètres](#paramètres).
 - Les modifications du catalogue et des alias sont prises en compte dès l'enregistrement, sans redémarrer ni rouvrir la palette.
 - **Une ligne par étape** : une carte à deux étapes donne « — Étape 1 » et « — Étape 2 », l'une sous l'autre.
-- **Avec ou sans Zaap** : sur une ligne qui commence par `/zaap`, deux cases à droite, *sans Zaap* et *avec Zaap* ; la case en surbrillance est celle qu'`Entrée` copie, un clic sur une case copie la sienne. La case par défaut se règle dans Paramètres › Palette.
+- **Avec ou sans Zaap** : sur une ligne qui commence par `/zaap` suivi d'un trajet, deux cases à droite, *sans Zaap* et *avec Zaap* ; la case en surbrillance est celle qu'`Entrée` copie, un clic sur une case copie la sienne. La case par défaut se règle dans Paramètres › Palette. Une carte Zaap n'a qu'une commande, donc pas de cases.
 - **Farm** : une seule ligne par parcours ; `Entrée` ou un clic ouvre la fenêtre du parcours (voir plus haut) au lieu de copier.
 - **Zaap le plus proche** : `proche -20,-20` (ou `proche -20 -20`) liste les trois zaaps les plus proches de cette position. `Entrée` (ou un clic) copie la commande du zaap seule : aucun `/travel` vers la position tapée n'est ajouté. `proche incarnam 2,-4` cherche parmi les zaaps d'Incarnam. La distance est comptée en cartes, à vol d'oiseau : la mer et les obstacles ne sont pas pris en compte.
 
@@ -68,7 +68,7 @@ Les positions sont repérées par leur numéro : un parcours qui repasse par les
 
 - **`+`** (à droite des onglets) : « Nouvelle destination ». La catégorie de l'onglet actif est présélectionnée.
 - **Crayon** (« Gérer les destinations ») : un crayon apparaît sur chaque carte et ouvre son formulaire. Les clics gauche et droit des cartes copient toujours. `Échap` quitte ce mode.
-- Formulaire : **Nom**, **Catégorie** (PNJ, Donjon, Lieu-dit, Farm), **Image** (facultative, « Choisir… » : PNG, JPEG ou WebP, 10 Mo au plus, copiée dans vos données), **Trajet en deux étapes** (PNJ et Donjons, affiche « Commande 1 » et « Commande 2 »), **Commande** (enregistrée exactement telle que saisie), **Plus d'options** (zone, alias, tags, ordre d'affichage). L'aperçu montre ce que copiera chaque clic, ou les positions reconnues d'un parcours Farm.
+- Formulaire : **Nom**, **Catégorie** (PNJ, Donjon, Lieu-dit, Zaap, Farm), **Image** (facultative, « Choisir… » : PNG, JPEG ou WebP, 10 Mo au plus, copiée dans vos données), **Trajet en deux étapes** (PNJ et Donjons, affiche « Commande 1 » et « Commande 2 »), **Commande** (enregistrée exactement telle que saisie), **Plus d'options** (zone, alias, tags, ordre d'affichage). L'aperçu montre ce que copiera chaque clic, ou les positions reconnues d'un parcours Farm.
 - **Enregistrer** (`Ctrl+Entrée`) écrit aussitôt sur le disque. **Dupliquer** crée une copie (sans les alias, propres à chaque fiche) ; **Supprimer** demande une confirmation et retire aussi la carte des favoris. **Annuler** ou `Échap` ferme le formulaire (confirmation s'il reste des modifications).
 - « Retirer » enlève l'image d'une carte sans supprimer le fichier : aucun fichier image n'est jamais supprimé automatiquement.
 
@@ -141,7 +141,19 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 
 ## Catalogue livré
 
-855 destinations réelles : 126 donjons, 293 PNJ (temples de classe, banques, et les PNJ que les quêtes font rencontrer le plus souvent, comme Mériana, Oto Mustam ou le Maître des clefs), 388 lieux-dits (hôtels des ventes, ateliers, Almanax, Tour des Voyageurs, Malle aux Trésors, bateaux, transporteurs, portails, milices, bibliothèques…) et 48 zaaps, avec 233 images. Elles sont **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)), jamais saisies à la main. La commande est celle du zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze devient une carte à deux étapes. Un PNJ de quête est retenu s'il apparaît dans au moins 3 quêtes ; sa position est la carte où les objectifs de quête le font rencontrer le plus souvent. Les données du jeu n'ont pas de portrait de PNJ : l'image est sa figurine ou le monstre qui porte son nom quand il en existe un, sinon l'icône des quêtes. Les transports (bateaux, transporteurs, portails, foreuses…) et une sélection de lieux publics viennent des repères de la carte du jeu, avec leur icône. Les cartes Zaap reprennent le référentiel des zaaps, avec l'illustration du zaap du guide du jeu.
+855 destinations réelles, avec 233 images, **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)) : rien n'est saisi à la main.
+
+| Onglet | Nombre | Contenu |
+|---|---:|---|
+| PNJ | 293 | temples de classe, banques, et les PNJ que les quêtes font rencontrer le plus souvent (au moins 3 quêtes : Mériana, Oto Mustam, Kerubim Crépin, le Maître des clefs…) |
+| Donjons | 126 | l'entrée de chaque donjon ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze est une carte à deux étapes |
+| Lieux-dits | 388 | hôtels des ventes, ateliers, Sanctuaire de l'Almanax, Tour des Voyageurs, Malles aux Trésors, Kolizéum, temples des guildes et des alliances, milices, bibliothèques, enclos ; tous les transports (bateaux, transporteurs, portails, diligences, foreuses…) |
+| Zaaps | 48 | un zaap par carte, commande `/zaap X Y` seule |
+
+- **Commande** : le zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible.
+- **Position d'un PNJ** : la carte où les objectifs de quête le font rencontrer le plus souvent. Un PNJ sans position connue ou dans un monde sans zaap n'est pas livré.
+- **Images** : les données du jeu n'ont pas de portrait de PNJ ; l'image est sa figurine ou le monstre de même nom quand il en existe un, sinon l'icône des quêtes. Les lieux-dits ont l'icône de leur repère sur la carte du jeu, les zaaps l'illustration du guide du jeu.
+- **Mise à jour** : les destinations ajoutées par une nouvelle version arrivent chez vous au premier lancement (voir [Vos données](#vos-données)).
 
 **Ces commandes n'ont pas été testées en jeu.** Le zaap choisi peut être de l'autre côté de la mer ou d'un obstacle : corrigez la carte dans le formulaire si besoin, votre version sera conservée.
 
@@ -159,7 +171,9 @@ Map Traveller est un projet personnel, **sans affiliation avec Ankama**. Dofus e
 
 Licence : à préciser.
 
-## Après la 1.0
+## Pistes
+
+Le projet est complet pour son usage. Pistes possibles, sans engagement :
 
 - Import / export ZIP de vos données (catalogue, images, favoris, réglages), et import JSON seul.
 - Nettoyage explicite des images orphelines.

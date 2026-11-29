@@ -3532,24 +3532,6 @@
       "command": "/zaap 10 22;/travel 7 25"
     },
     {
-      "aliases": [
-        "almanax",
-        "offrande"
-      ],
-      "tags": [
-        "almanax",
-        "Plaine des Porkass"
-      ],
-      "enabled": true,
-      "sortOrder": 10,
-      "id": "officiel-almanax",
-      "name": "Sanctuaire de l'Almanax",
-      "category": "npc",
-      "zone": "Plaines de Cania",
-      "image": "images/almanax.webp",
-      "command": "/zaap -5 -23;/travel -4 -24"
-    },
-    {
       "aliases": [],
       "tags": [
         "pnj",
@@ -6855,6 +6837,981 @@
       "command": "/zaap 20 -29;/travel 23 -29"
     },
     {
+      "aliases": [],
+      "tags": [
+        "kanojedo",
+        "Village des Dragoeufs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3015",
+      "name": "Ancien Kanojedo",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-406.webp",
+      "command": "/zaap -1 24;/travel -4 24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "arène",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2784",
+      "name": "Arène · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-411.webp",
+      "command": "/zaap -31 -56;/travel -32 -59"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "arène",
+        "La Cuirasse"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2737",
+      "name": "Arène · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-411.webp",
+      "command": "/zaap -26 37;/travel -25 36"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3669",
+      "name": "Barque vers Akwadala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 20 -29;/travel 19 -27"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Marches Magmatiques"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3761",
+      "name": "Barque vers la plage de l'Ouest",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -46 18;/travel -38 23"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Territoire des Bandits"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3759",
+      "name": "Barque vers le Bassin des Muldos",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 10 22;/travel 15 19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de givre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3650",
+      "name": "Barque vers le phare",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -78 -41;/travel -81 -39"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Champs de glace"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3649",
+      "name": "Barque vers le Port de givre",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -78 -41;/travel -85 -36"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Bassin des Muldos"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3760",
+      "name": "Barque vers le Territoire des Bandits",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 10 22;/travel 19 18"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Akwadala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3670",
+      "name": "Barque vers le village",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 15 -20;/travel 21 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Route des Roulottes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3762",
+      "name": "Barque vers les falaises de l'Ouest",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -25 12;/travel -27 10"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Côte d'Asse"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3403",
+      "name": "Bateau Ouginak · Côte d'Asse",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-180.webp",
+      "command": "/zaap 5 7;/travel 12 3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Gorge des Vents Hurlants"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3404",
+      "name": "Bateau Ouginak · Gorge des Vents Hurlants",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-180.webp",
+      "command": "/zaap 15 -58;/travel 7 -66"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Ephedrya"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3606",
+      "name": "Bateau vers Albuera · Ephedrya",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 39 -82;/travel 22 -80"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Ereboria"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3608",
+      "name": "Bateau vers Albuera · Ereboria",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 39 -82;/travel 32 -69"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3593",
+      "name": "Bateau vers Albuera · Port de Madrestam",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 10 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Sakaï"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3132",
+      "name": "Bateau vers Amakna",
+      "category": "place",
+      "zone": "Île de Sakaï",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -27 -36;/travel -51 -38"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de givre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3688",
+      "name": "Bateau vers Bonta · Port de givre",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -78 -41;/travel -79 -37"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3679",
+      "name": "Bateau vers Bonta · Port de Madrestam",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 14 1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3680",
+      "name": "Bateau vers Brâkmar · Port de Madrestam",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 13 -1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port des Ravageurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3544",
+      "name": "Bateau vers Brâkmar · Port des Ravageurs",
+      "category": "place",
+      "zone": "Atoll des Possédés",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 40 -44;/travel 40 -53"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3542",
+      "name": "Bateau vers Brâkmar · Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 13 26;/travel 17 27"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Nouvelle Albuera"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3601",
+      "name": "Bateau vers Ephedrya",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 39 -82;/travel 38 -76"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Nouvelle Albuera"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3600",
+      "name": "Bateau vers Ereboria",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 39 -82;/travel 36 -76"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3171",
+      "name": "Bateau vers l'archipel de Vulkania",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 8 -5"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3541",
+      "name": "Bateau vers l'Atoll des Possédés · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -26 37;/travel -22 41"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Mont des Tombeaux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3528",
+      "name": "Bateau vers l'Atoll des Possédés · Mont des Tombeaux",
+      "category": "place",
+      "zone": "Île de Grobe",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 40 -44;/travel 41 -45"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3170",
+      "name": "Bateau vers l'île d'Otomaï",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 13 26;/travel 15 28"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Baie de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3134",
+      "name": "Bateau vers l'île de Frigost · Baie de Cania",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -34 -8;/travel -34 -16"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Havres d'ivoire"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3682",
+      "name": "Bateau vers l'île de Frigost · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -31 -56;/travel -36 -55"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Roc des Salbatroces"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3308",
+      "name": "Bateau vers l'île de Frigost · Roc des Salbatroces",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -77 -73;/travel -83 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port des Ravageurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3529",
+      "name": "Bateau vers l'île de Grobe · Port des Ravageurs",
+      "category": "place",
+      "zone": "Atoll des Possédés",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 40 -44;/travel 41 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Terrdala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3500",
+      "name": "Bateau vers l'île de Grobe · Terrdala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 20 -29;/travel 27 -27"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3525",
+      "name": "Bateau vers l'île de Nowel",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 8 -6"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Cimetière de Grobe"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3501",
+      "name": "Bateau vers l'île de Pandala · Cimetière de Grobe",
+      "category": "place",
+      "zone": "Île de Grobe",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 40 -44;/travel 34 -40"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3504",
+      "name": "Bateau vers l'île de Pandala · Port de Madrestam",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 10 -5"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2796",
+      "name": "Bateau vers l'île des Wabbits",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 9 -2"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Baie de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2786",
+      "name": "Bateau vers l'île du Minotoror",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -34 -8;/travel -36 -10"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Île du Minotoror"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3261",
+      "name": "Bateau vers la Baie de Cania · Île du Minotoror",
+      "category": "place",
+      "zone": "Île du Minotoror",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -34 -8;/travel -43 -16"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Mer Kantil"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3096",
+      "name": "Bateau vers la Baie de Cania · Mer Kantil",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -78 -41;/travel -81 -37"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Berceau d'Alma"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3424",
+      "name": "Bateau vers la Mer Kantil",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -67 -77;/travel -53 -73"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Akwadala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3259",
+      "name": "Bateau vers le Port de Madrestam · Akwadala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 15 -20;/travel 21 -20"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Havres d'ivoire"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3681",
+      "name": "Bateau vers le Port de Madrestam · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -31 -56;/travel -36 -55"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3545",
+      "name": "Bateau vers le Port de Madrestam · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -26 37;/travel -20 40"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Havre de Nowel"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3186",
+      "name": "Bateau vers le Port de Madrestam · Havre de Nowel",
+      "category": "place",
+      "zone": "Île de Nowel",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -31 -56;/travel -30 -84"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Île de la Cawotte"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3258",
+      "name": "Bateau vers le Port de Madrestam · Île de la Cawotte",
+      "category": "place",
+      "zone": "Île des Wabbits",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 25 -4;/travel 24 -2"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Nouvelle Albuera"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3599",
+      "name": "Bateau vers le Port de Madrestam · Nouvelle Albuera",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 39 -82;/travel 37 -76"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Sarakech"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3386",
+      "name": "Bateau vers le Port de Madrestam · Port de Sarakech",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 15 -58;/travel 14 -55"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village de Vulkania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3172",
+      "name": "Bateau vers le Port de Madrestam · Village de Vulkania",
+      "category": "place",
+      "zone": "Archipel de Vulkania",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -46 18;/travel -48 44"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de givre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3307",
+      "name": "Bateau vers le Roc des Salbatroces",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -78 -41;/travel -84 -40"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3236",
+      "name": "Bateau vers le temple des alliances",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 13 26;/travel 16 29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3385",
+      "name": "Bateau vers Saharach",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 12 -6"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Madrestam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3133",
+      "name": "Bateau vers Sakaï",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 7 -4;/travel 12 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3546",
+      "name": "Bateau vers Sufokia · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -26 37;/travel -21 40"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Temple des alliances"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3238",
+      "name": "Bateau vers Sufokia · Temple des alliances",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap 13 35;/travel 15 37"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village côtier"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3260",
+      "name": "Bateau vers Sufokia · Village côtier",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -46 18;/travel -44 21"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Ancienne Albuera"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3597",
+      "name": "Bibliothèque · Ancienne Albuera",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 39 -82;/travel 34 -83"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3458",
+      "name": "Bibliothèque · Astrub",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 5 -18;/travel 7 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2800",
+      "name": "Bibliothèque · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap -31 -56;/travel -35 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2799",
+      "name": "Bibliothèque · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap -26 37;/travel -24 39"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Route des âmes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3345",
+      "name": "Bibliothèque · Incarnam",
+      "category": "place",
+      "zone": "Incarnam",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 2 -5;/travel 2 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3102",
+      "name": "Bibliothèque · La Bourgade",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap -78 -41;/travel -79 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3199",
+      "name": "Bibliothèque · Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 13 26;/travel 20 25"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2797",
+      "name": "Bibliothèque · Village d'Amakna",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 3 -5;/travel 4 1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2789",
+      "name": "Bibliothèque · Village de Pandala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap 20 -29;/travel 21 -27"
+    },
+    {
       "aliases": [
         "Atelier des bijoutiers"
       ],
@@ -7382,6 +8339,66 @@
       "command": "/zaap 10 22;/travel 10 25"
     },
     {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Clairière de Brouce Boulgoure"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2985",
+      "name": "Canon pour l'île de Moon",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-439.webp",
+      "command": "/zaap 5 7;/travel 11 10"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Gorge des Vents Hurlants"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3396",
+      "name": "Char à voile · Gorge des Vents Hurlants",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 15 -58;/travel 11 -70"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Port de Sarakech"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3390",
+      "name": "Char à voile · Port de Sarakech",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 15 -58;/travel 16 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Territoire Cacterre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3391",
+      "name": "Char à voile · Territoire Cacterre",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 15 -58;/travel 12 -63"
+    },
+    {
       "aliases": [
         "Atelier des chasseurs"
       ],
@@ -7516,6 +8533,36 @@
       "zone": "Baie de Sufokia",
       "image": "images/metier-chasseur.webp",
       "command": "/zaap 10 22;/travel 11 24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Château d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3332",
+      "name": "Château",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap 3 -5;/travel 4 -6"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3477",
+      "name": "Cloche vers l'île de Pwâk",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-449.webp",
+      "command": "/zaap 3 -5;/travel 1 -4"
     },
     {
       "aliases": [
@@ -7654,6 +8701,145 @@
       "command": "/zaap 20 -29;/travel 22 -27"
     },
     {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Cimetière des Héros"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3295",
+      "name": "Diligence · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-445.webp",
+      "command": "/zaap -31 -56;/travel -21 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Cimetière des Torturés"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3296",
+      "name": "Diligence · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-445.webp",
+      "command": "/zaap -15 25;/travel -10 36"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Routes Rocailleuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3294",
+      "name": "Diligence · Routes Rocailleuses",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-445.webp",
+      "command": "/zaap -34 -8;/travel -29 -15"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Forêt d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3293",
+      "name": "Diligence d'Astrub",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-445.webp",
+      "command": "/zaap 5 -18;/travel 0 -18"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Ancienne Albuera"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3605",
+      "name": "Dirigeable Forgelance · Ancienne Albuera",
+      "category": "place",
+      "zone": "Archipel de Valonia",
+      "image": "images/lieu-470.webp",
+      "command": "/zaap 39 -82;/travel 32 -83"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Montagne basse des Craqueleurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3604",
+      "name": "Dirigeable Forgelance · Montagne basse des Craqueleurs",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-470.webp",
+      "command": "/zaap -2 0;/travel -2 4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "dojo",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3009",
+      "name": "Dojo",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-414.webp",
+      "command": "/zaap 20 -29;/travel 20 -31"
+    },
+    {
+      "aliases": [
+        "mariage"
+      ],
+      "tags": [
+        "église",
+        "Campagne d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2798",
+      "name": "Église · Campagne d'Amakna",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-403.webp",
+      "command": "/zaap 5 7;/travel 6 3"
+    },
+    {
+      "aliases": [
+        "mariage"
+      ],
+      "tags": [
+        "église",
+        "Village enseveli"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3152",
+      "name": "Église · Village enseveli",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-403.webp",
+      "command": "/zaap -77 -73"
+    },
+    {
       "aliases": [
         "Atelier des éleveurs"
       ],
@@ -7771,6 +8957,108 @@
       "zone": "Île de Nowel",
       "image": "images/atelier-emballage-de-cadeaux.webp",
       "command": "/zaap -31 -56;/travel -32 -86"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3745",
+      "name": "Enclos de l'apprenti",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -20 0"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3746",
+      "name": "Enclos de l'initié",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -20 2"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3748",
+      "name": "Enclos de maître",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -18 2"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3743",
+      "name": "Enclos du débutant",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -18 0"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3744",
+      "name": "Enclos du novice",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -19 0"
+    },
+    {
+      "aliases": [
+        "élevage"
+      ],
+      "tags": [
+        "enclos",
+        "Village des Éleveurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3747",
+      "name": "Enclos du vétéran",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-419.webp",
+      "command": "/zaap -16 1;/travel -19 2"
     },
     {
       "aliases": [
@@ -7909,6 +9197,21 @@
       "command": "/zaap 20 -29;/travel 23 -28"
     },
     {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Marches Magmatiques"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3431",
+      "name": "Falaises de l'Ouest",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -46 18;/travel -38 21"
+    },
+    {
       "aliases": [
         "Atelier des fées d'artifice"
       ],
@@ -7924,6 +9227,201 @@
       "zone": "Plaines de Cania",
       "image": "images/atelier-fees-d-artifice.webp",
       "command": "/zaap -15 -23;/travel -13 -20"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Baie de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3248",
+      "name": "Foreuse · Baie de Cania",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -34 -8;/travel -29 -12"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Dents de Pierre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3288",
+      "name": "Foreuse · Dents de Pierre",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 0 -56;/travel -4 -53"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Désolation de Sidimote"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3250",
+      "name": "Foreuse · Désolation de Sidimote",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -25 12;/travel -23 21"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Feuillage de l'arbre Hakam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3247",
+      "name": "Foreuse · Feuillage de l'arbre Hakam",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -53 18;/travel -53 17"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Forêt des pins perdus"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3254",
+      "name": "Foreuse · Forêt des pins perdus",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -67 -77;/travel -55 -64"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Milifutaie"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3246",
+      "name": "Foreuse · Milifutaie",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 5 7;/travel 2 4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plage de la Tortue"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3245",
+      "name": "Foreuse · Plage de la Tortue",
+      "category": "place",
+      "zone": "Île de Moon",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 35 12;/travel 36 4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Souterrains"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3252",
+      "name": "Foreuse · Souterrains -3,9",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -1 13;/travel -3 9"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Souterrains"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3251",
+      "name": "Foreuse · Souterrains 5,19",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 10 22;/travel 5 19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Terrdala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3244",
+      "name": "Foreuse · Terrdala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 20 -29;/travel 27 -26"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Territoire des Porcos"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3249",
+      "name": "Foreuse · Territoire des Porcos",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -1 24;/travel 0 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Tunnel de Kartonpath"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3256",
+      "name": "Foreuse · Tunnel de Kartonpath",
+      "category": "place",
+      "zone": "Îlots de la mer d'Asse",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap 5 7;/travel 18 11"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Vallée de la Morh'Kitu"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3253",
+      "name": "Foreuse · Vallée de la Morh'Kitu",
+      "category": "place",
+      "zone": "Montagne des Koalaks",
+      "image": "images/lieu-438.webp",
+      "command": "/zaap -25 12;/travel -18 14"
     },
     {
       "aliases": [
@@ -8230,6 +9728,111 @@
       "zone": "Amakna",
       "image": "images/metier-forgeron.webp",
       "command": "/zaap -2 0;/travel -1 2"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Akwadala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3737",
+      "name": "Hall de guilde · Akwadala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap 20 -29;/travel 19 -26"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3734",
+      "name": "Hall de guilde · Astrub",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap 5 -18;/travel 1 -15"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3733",
+      "name": "Hall de guilde · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap -31 -56;/travel -35 -61"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "L'Enclume"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3732",
+      "name": "Hall de guilde · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap -26 37;/travel -29 37"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Port de givre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3738",
+      "name": "Hall de guilde · Port de givre",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap -78 -41;/travel -76 -34"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3736",
+      "name": "Hall de guilde · Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap 13 26;/travel 23 23"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3735",
+      "name": "Hall de guilde · Village d'Amakna",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-476.webp",
+      "command": "/zaap -2 0;/travel -1 -1"
     },
     {
       "aliases": [
@@ -8997,6 +10600,330 @@
       "command": "/zaap 20 -29;/travel 17 -29"
     },
     {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3105",
+      "name": "Hôtel de ville",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap -78 -41;/travel -77 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "métiers",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2936",
+      "name": "Hôtel des métiers · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-418.webp",
+      "command": "/zaap -31 -56;/travel -32 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "métiers",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3014",
+      "name": "Hôtel des métiers · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-418.webp",
+      "command": "/zaap -26 37;/travel -24 38"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "kanojedo",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2930",
+      "name": "Kanojedo",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-406.webp",
+      "command": "/zaap -2 0;/travel 0 0"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Bordure de Brâkmar"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3672",
+      "name": "Kart de Satanusse · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-905.webp",
+      "command": "/zaap -26 37;/travel -24 29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Désolation de Sidimote"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3675",
+      "name": "Kart de Satanusse · Désolation de Sidimote -22,21",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-904.webp",
+      "command": "/zaap -15 25;/travel -22 21"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Désolation de Sidimote"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3673",
+      "name": "Kart de Satanusse · Désolation de Sidimote -24,17",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-905.webp",
+      "command": "/zaap -25 12;/travel -24 17"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Hauts des Hurlements"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3678",
+      "name": "Kart de Satanusse · Hauts des Hurlements -23,-7",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-904.webp",
+      "command": "/zaap -34 -8;/travel -23 -7"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Hauts des Hurlements"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3677",
+      "name": "Kart de Satanusse · Hauts des Hurlements -26,0",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-904.webp",
+      "command": "/zaap -16 1;/travel -26 0"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Route des Roulottes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3676",
+      "name": "Kart de Satanusse · Route des Roulottes -24,12",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-904.webp",
+      "command": "/zaap -25 12;/travel -24 12"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Route des Roulottes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3674",
+      "name": "Kart de Satanusse · Route des Roulottes -27,4",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-905.webp",
+      "command": "/zaap -25 12;/travel -27 4"
+    },
+    {
+      "aliases": [
+        "koli",
+        "kolizéum"
+      ],
+      "tags": [
+        "kolizéum",
+        "Massif de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3625",
+      "name": "Kolizéum et Arènes de Goultard",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-429.webp",
+      "command": "/zaap -13 -28;/travel -13 -29"
+    },
+    {
+      "aliases": [
+        "chasse au trésor",
+        "chasses aux trésors"
+      ],
+      "tags": [
+        "chasse au trésor",
+        "Champs de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3292",
+      "name": "Malle aux Trésors · Champs de Cania -24,-36",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-444.webp",
+      "command": "/zaap -27 -36;/travel -24 -36"
+    },
+    {
+      "aliases": [
+        "chasse au trésor",
+        "chasses aux trésors"
+      ],
+      "tags": [
+        "chasse au trésor",
+        "Champs de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3290",
+      "name": "Malle aux Trésors · Champs de Cania -25,-36",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-444.webp",
+      "command": "/zaap -27 -36;/travel -25 -36"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3272",
+      "name": "Milice · Astrub",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap 5 -18;/travel 5 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3016",
+      "name": "Milice · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap -31 -56;/travel -32 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "La Cuirasse"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3017",
+      "name": "Milice · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap -26 37;/travel -25 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Château d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2738",
+      "name": "Milice · Château d'Amakna",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap 3 -5;/travel 5 -6"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Champs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3344",
+      "name": "Milice · Incarnam",
+      "category": "place",
+      "zone": "Incarnam",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap -1 -3;/travel 0 -4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3109",
+      "name": "Milice · La Bourgade",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap -78 -41;/travel -76 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Village enseveli"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3146",
+      "name": "Milice · Village enseveli",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap -77 -73;/travel -75 -74"
+    },
+    {
       "aliases": [
         "Atelier des mineurs"
       ],
@@ -9199,6 +11126,81 @@
       "zone": "Amakna",
       "image": "images/metier-mineur.webp",
       "command": "/zaap -2 0;/travel -2 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Nimotopia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3407",
+      "name": "Muldobus vers Cania",
+      "category": "place",
+      "zone": "Nimotopia",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -67 29;/travel -65 34"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Routes Rocailleuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3406",
+      "name": "Muldobus vers Nimotopia",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -27 -36;/travel -28 -31"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3506",
+      "name": "Palais de bambou",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap 20 -29;/travel 22 -29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3333",
+      "name": "Palais de Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap -31 -56;/travel -36 -60"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3378",
+      "name": "Palais de Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap 13 26;/travel 23 24"
     },
     {
       "aliases": [
@@ -9711,6 +11713,354 @@
       "command": "/zaap 13 26;/travel 15 26"
     },
     {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Rives iridescentes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3548",
+      "name": "Péniche vers Bonta · Bonta -24,-57",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -31 -56;/travel -24 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Rives iridescentes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3549",
+      "name": "Péniche vers Bonta · Bonta -35,-50",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -31 -56;/travel -35 -50"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Faubourgs des artisans"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3538",
+      "name": "Péniche vers le Cimetière",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -31 -56;/travel -28 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Havres d'ivoire"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3539",
+      "name": "Péniche vers les Champs",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -31 -56;/travel -34 -53"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Marches Magmatiques"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3428",
+      "name": "Pic des Marches",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -25 12;/travel -33 15"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Montagne des Craqueleurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3373",
+      "name": "Plate-forme Huppermage",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-170.webp",
+      "command": "/zaap -2 0;/travel -4 -2"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Marches Magmatiques"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3429",
+      "name": "Pont Décharné",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -46 18;/travel -33 22"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3327",
+      "name": "Portail Eliotrope · Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-160.webp",
+      "command": "/zaap 13 26;/travel 14 26"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3326",
+      "name": "Portail Eliotrope · Village d'Amakna",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-160.webp",
+      "command": "/zaap 3 -5;/travel 4 0"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Route des âmes"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2963",
+      "name": "Portail vers Astrub",
+      "category": "place",
+      "zone": "Incarnam",
+      "image": "images/lieu-447.webp",
+      "command": "/zaap 3 0;/travel 4 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3465",
+      "name": "Portail vers Incarnam",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-447.webp",
+      "command": "/zaap 5 -18;/travel 6 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3801",
+      "name": "Portail vers la Source",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-447.webp",
+      "command": "/zaap -2 0;/travel -2 -2"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3205",
+      "name": "Quai de la bricole",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 10 22;/travel 8 25"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3207",
+      "name": "Quai de la voie du temple",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 13 26;/travel 22 23"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3206",
+      "name": "Quai des bandits",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 10 22;/travel 15 22"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3203",
+      "name": "Quai des gelées",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 13 26;/travel 12 29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3572",
+      "name": "Quai des marchands",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 13 26;/travel 18 24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3640",
+      "name": "Quai du port",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap 13 26;/travel 16 28"
+    },
+    {
+      "aliases": [
+        "almanax",
+        "offrande"
+      ],
+      "tags": [
+        "almanax",
+        "Plaine des Porkass"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-almanax",
+      "name": "Sanctuaire de l'Almanax",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/almanax.webp",
+      "command": "/zaap -5 -23;/travel -4 -24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plaines herbeuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3320",
+      "name": "Scaéroplanes · Plaines herbeuses -49,14",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-446.webp",
+      "command": "/zaap -46 18;/travel -49 14"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plaines herbeuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3319",
+      "name": "Scaéroplanes · Plaines herbeuses -56,22",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-446.webp",
+      "command": "/zaap -53 18;/travel -56 22"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plaines herbeuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3321",
+      "name": "Scaéroplanes · Plaines herbeuses -57,4",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-446.webp",
+      "command": "/zaap -54 16;/travel -57 4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Village de la Canopée"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3322",
+      "name": "Scaéroplanes · Village de la Canopée",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-446.webp",
+      "command": "/zaap -53 18;/travel -54 19"
+    },
+    {
       "aliases": [
         "Atelier des sculpteurs"
       ],
@@ -9898,6 +12248,66 @@
       "command": "/zaap 10 22;/travel 14 20"
     },
     {
+      "aliases": [],
+      "tags": [
+        "milice",
+        "Port de Sarakech"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3393",
+      "name": "Shérif",
+      "category": "place",
+      "zone": "Saharach",
+      "image": "images/lieu-407.webp",
+      "command": "/zaap 15 -58;/travel 15 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Rivière Kawaii"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3212",
+      "name": "Sous-marin Steamer · Rivière Kawaii",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-150.webp",
+      "command": "/zaap 7 -4;/travel 9 1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3325",
+      "name": "Sous-marin Steamer · Sufokia",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-150.webp",
+      "command": "/zaap 10 22;/travel 22 19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Marches Magmatiques"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3430",
+      "name": "Surplomb de la Désolation",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -25 12;/travel -30 20"
+    },
+    {
       "aliases": [
         "Atelier des tailleurs"
       ],
@@ -10032,6 +12442,471 @@
       "zone": "Île de Pandala",
       "image": "images/metier-tailleur.webp",
       "command": "/zaap 20 -29;/travel 22 -27"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "L'Ancre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3559",
+      "name": "Téléphérique · Brâkmar -22,41",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -26 37;/travel -22 41"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Haras de Brâkmar"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3560",
+      "name": "Téléphérique · Brâkmar -23,42",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-433.webp",
+      "command": "/zaap -26 37;/travel -23 42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "alliance",
+        "Temple des alliances"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3237",
+      "name": "Temple des alliances",
+      "category": "place",
+      "zone": "Baie de Sufokia",
+      "image": "images/lieu-437.webp",
+      "command": "/zaap 13 35;/travel 13 34"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "guilde",
+        "Montagne des Craqueleurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2960",
+      "name": "Temple des guildes",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-405.webp",
+      "command": "/zaap -5 -8;/travel 0 -8"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Gisgoul"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3416",
+      "name": "Tour de Gisgoul",
+      "category": "place",
+      "zone": "Landes de Sidimote",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap -12 19;/travel -16 17"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "bibliothèque",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3103",
+      "name": "Tour des archives",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-417.webp",
+      "command": "/zaap -78 -41;/travel -78 -43"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2962",
+      "name": "Tour des ordres · Bonta",
+      "category": "place",
+      "zone": "Bonta",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap -31 -56;/travel -34 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "La Marmite"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2957",
+      "name": "Tour des ordres · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap -26 37;/travel -22 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "voyageurs",
+        "Routes Rocailleuses"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3291",
+      "name": "Tour des Voyageurs",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-443.webp",
+      "command": "/zaap -20 -20;/travel -22 -24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "édifice",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3365",
+      "name": "Tour du Conseil",
+      "category": "place",
+      "zone": "Astrub",
+      "image": "images/lieu-416.webp",
+      "command": "/zaap 5 -18;/travel 4 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Aerdala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2959",
+      "name": "Transporteur brigandin · Aerdala",
+      "category": "place",
+      "zone": "Île de Pandala",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap 20 -29;/travel 21 -37"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Bordure de Brâkmar"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3090",
+      "name": "Transporteur brigandin · Brâkmar",
+      "category": "place",
+      "zone": "Brâkmar",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -26 37;/travel -26 29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Champs de Cania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2745",
+      "name": "Transporteur brigandin · Champs de Cania",
+      "category": "place",
+      "zone": "Plaines de Cania",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -31 -56;/travel -31 -48"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Champs de glace"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3234",
+      "name": "Transporteur brigandin · Champs de glace",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -78 -41;/travel -70 -33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Île de la Cawotte"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2813",
+      "name": "Transporteur brigandin · Île de la Cawotte",
+      "category": "place",
+      "zone": "Île des Wabbits",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap 25 -4;/travel 23 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Île du Minotoror"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2956",
+      "name": "Transporteur brigandin · Île du Minotoror",
+      "category": "place",
+      "zone": "Île du Minotoror",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -34 -8;/travel -41 -18"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Montagne basse des Craqueleurs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2836",
+      "name": "Transporteur brigandin · Montagne basse des Craqueleurs",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -1 13;/travel -1 8"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Péninsule des gelées"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3198",
+      "name": "Transporteur brigandin · Péninsule des gelées",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap 13 26;/travel 11 30"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plage de Corail"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3233",
+      "name": "Transporteur brigandin · Plage de Corail",
+      "category": "place",
+      "zone": "Île d'Otomaï",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -54 16;/travel -57 1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plage de la Tortue"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2958",
+      "name": "Transporteur brigandin · Plage de la Tortue",
+      "category": "place",
+      "zone": "Île de Moon",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap 35 12;/travel 35 4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Presqu'île des Dragoeufs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2817",
+      "name": "Transporteur brigandin · Presqu'île des Dragoeufs",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -1 24;/travel -3 27"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Rivière Kawaii"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-2818",
+      "name": "Transporteur brigandin · Rivière Kawaii",
+      "category": "place",
+      "zone": "Amakna",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap 7 -4;/travel 6 -1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Berceau d'Alma"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3127",
+      "name": "Transporteur frigostien · Berceau d'Alma",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -67 -77;/travel -56 -74"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Champs de glace"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3120",
+      "name": "Transporteur frigostien · Champs de glace",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -78 -41;/travel -68 -34"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Crevasse Perge"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3129",
+      "name": "Transporteur frigostien · Crevasse Perge",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -77 -73;/travel -78 -82"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Crocs de verre"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3145",
+      "name": "Transporteur frigostien · Crocs de verre",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -67 -77;/travel -66 -65"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Forêt pétrifiée"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3144",
+      "name": "Transporteur frigostien · Forêt pétrifiée",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -77 -73;/travel -76 -66"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Larmes d'Ouronigride"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3128",
+      "name": "Transporteur frigostien · Larmes d'Ouronigride",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -67 -77;/travel -69 -87"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Mont Torrideau"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3155",
+      "name": "Transporteur frigostien · Mont Torrideau",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -67 -77;/travel -63 -72"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Plaine de Sakaï"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3232",
+      "name": "Transporteur frigostien · Plaine de Sakaï",
+      "category": "place",
+      "zone": "Île de Sakaï",
+      "image": "images/lieu-412.webp",
+      "command": "/zaap -78 -41;/travel -55 -41"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "transport",
+        "Mer Kantil"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-lieu-3425",
+      "name": "Vers les Épaves Silencieuses",
+      "category": "place",
+      "zone": "Île de Frigost",
+      "image": "images/lieu-413.webp",
+      "command": "/zaap -67 -77;/travel -48 -78"
     },
     {
       "aliases": [],

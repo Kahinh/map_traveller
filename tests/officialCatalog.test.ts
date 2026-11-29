@@ -23,7 +23,7 @@ describe('catalogue livré', () => {
   it('est valide, au schéma 4, avec des identifiants livrés stables', () => {
     expect(checked.ok).toBe(true);
     expect(seed.schemaVersion).toBe(4);
-    expect(destinations.length).toBeGreaterThan(600);
+    expect(destinations.length).toBeGreaterThan(800);
     for (const d of destinations) expect(d.id).toMatch(/^officiel-[a-z0-9-]+$/);
   });
 
@@ -32,7 +32,7 @@ describe('catalogue livré', () => {
     expect(count('npc')).toBeGreaterThan(250);
     expect(count('zaap')).toBe(DEFAULT_ZAAPS.zaaps.length);
     expect(count('dungeon')).toBeGreaterThan(100);
-    expect(count('place')).toBeGreaterThan(150);
+    expect(count('place')).toBeGreaterThan(350);
   });
 
   it('chaque entrée a une image livrée, et chaque image livrée sert', () => {
@@ -138,6 +138,24 @@ describe('catalogue livré', () => {
       const [first] = searchPalette(index, query, { limit: 10 }).entries;
       expect(first?.destinationId, query).toBe(`officiel-${bonta?.id}`);
       expect(first?.variants, query).toEqual([{ kind: 'withZaap', text: bonta?.command }]);
+    }
+  });
+
+  it('lieux-dits importants : transports et lieux publics, trouvés par leur nom', () => {
+    const index = buildPaletteIndex(destinations);
+    const cases: [string, RegExp][] = [
+      ['tour des voyageurs', /^Tour des Voyageurs$/],
+      ['bateau minotoror', /^Bateau vers l'île du Minotoror$/],
+      ['almanax', /^Sanctuaire de l'Almanax$/],
+      ['chasse au trésor', /^Malle aux Trésors/],
+      ['bateau pandala', /^Bateau vers l'île de Pandala/],
+    ];
+    for (const [query, name] of cases) {
+      const [first] = searchPalette(index, query, { limit: 5 }).entries;
+      expect(first?.title, query).toMatch(name);
+      const d = destinations.find((x) => x.id === first?.destinationId);
+      expect(d?.category, query).toBe('place');
+      expect(d?.command, query).toMatch(/^\/zaap -?\d+ -?\d+(;\/travel -?\d+ -?\d+)?$/);
     }
   });
 });

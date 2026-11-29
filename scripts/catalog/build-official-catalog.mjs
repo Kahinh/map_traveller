@@ -341,7 +341,8 @@ hintEntries(
   (h, where, _at, command) => ({
     id: 'officiel-almanax',
     name: "Sanctuaire de l'Almanax",
-    category: 'npc',
+    // Un lieu (livré en PNJ jusqu'à la 1.2.0 : une installation existante garde sa carte).
+    category: 'place',
     zone: where.area,
     aliases: ['almanax', 'offrande'],
     tags: unique(['almanax', where.subarea]),
@@ -446,6 +447,58 @@ for (const { npc, name, quests } of npcCandidates) {
     command: trip(world, map.posX, map.posY),
   });
 }
+
+// --- Lieux-dits : transports et lieux publics ------------------------------------------------
+// Repères de la carte du jeu, par icône (`gfx` de `hintsdata`, même icône que sur la carte :
+// `hints/<gfx>.png`). Transports : toute la catégorie des transports, sauf les zaaps (catégorie
+// à part). Lieux publics : une sélection ; sont laissés de côté les tavernes, attitudes, sorts,
+// mini-jeux et passages entre deux cartes voisines.
+const HINT_TRANSPORT = 9;
+const PUBLIC_PLACES = new Map([
+  [443, { tag: 'voyageurs' }], // Tour des Voyageurs, avant-postes
+  [444, { tag: 'chasse au trésor', aliases: ['chasse au trésor', 'chasses aux trésors'] }], // Malle aux Trésors
+  [429, { tag: 'kolizéum', aliases: ['koli', 'kolizéum'] }],
+  [405, { tag: 'guilde' }], // Temple des guildes
+  [476, { tag: 'guilde' }], // Hall de guilde
+  [437, { tag: 'alliance' }], // Temple des alliances
+  [418, { tag: 'métiers' }], // Hôtel des métiers
+  [407, { tag: 'milice' }], // Milice, Shérif
+  [406, { tag: 'kanojedo' }],
+  [414, { tag: 'dojo' }],
+  [416, { tag: 'édifice' }], // Tour des ordres, Hôtel de ville, palais
+  [417, { tag: 'bibliothèque' }], // Bibliothèque, Tour des archives
+  [411, { tag: 'arène' }],
+  [403, { tag: 'église', aliases: ['mariage'] }],
+  [419, { tag: 'enclos', aliases: ['élevage'] }],
+]);
+const ZAAP_GFX = 410;
+/** Icônes absentes des images extraites : celle d'un repère voisin (475 Portail vers la Source → 447 portail). */
+const GFX_FALLBACK = new Map([[475, 447]]);
+const placeHints = hints.filter(
+  (h) => (h.categoryId === HINT_TRANSPORT && h.gfx !== ZAAP_GFX) || (h.categoryId === HINT.misc && PUBLIC_PLACES.has(h.gfx)),
+);
+/** Nombre de repères de chaque nom (dans les mondes des zaaps) : un nom répété prend son lieu. */
+const placeNameCount = new Map();
+for (const h of placeHints) {
+  if (!hintTarget(h)) continue;
+  const n = fold(text(h.nameId));
+  placeNameCount.set(n, (placeNameCount.get(n) ?? 0) + 1);
+}
+hintEntries(placeHints, (h, where, at, command) => {
+  const full = text(h.nameId);
+  const transport = h.categoryId === HINT_TRANSPORT;
+  const extra = PUBLIC_PLACES.get(h.gfx);
+  return {
+    id: `officiel-lieu-${h.id}`,
+    name: placeNameCount.get(fold(full)) > 1 ? `${full} · ${at}` : full,
+    category: 'place',
+    zone: where.area,
+    aliases: unique(extra?.aliases ?? [], [full]),
+    tags: unique([transport ? 'transport' : extra.tag, where.subarea]),
+    image: ((gfx) => image(`lieu-${gfx}`, 'images-uidarkstone.zip', `hints/${gfx}.png`))(GFX_FALLBACK.get(h.gfx) ?? h.gfx),
+    command,
+  };
+});
 
 // --- Zaaps -----------------------------------------------------------------------------------
 // Une carte par zaap du référentiel : sa commande telle quelle, sans /travel. Illustration : le

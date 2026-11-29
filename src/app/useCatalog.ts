@@ -13,7 +13,7 @@ import { initImages } from '../lib/tauri/images';
 import { loadCatalog, loadOfficialState, saveCatalog, saveOfficialState } from '../lib/tauri/storage';
 
 /**
- * Catalogue livré (seed, ≈ 160 Ko), validé par `tests/officialCatalog.test.ts`. Importé à la
+ * Catalogue livré (seed, ≈ 210 Ko), validé par `tests/officialCatalog.test.ts`. Importé à la
  * demande : la fenêtre principale, recréée à chaque retour de la zone de notification, s'affiche
  * sans l'attendre. Le module est mis en cache par le chargeur : un seul téléchargement.
  */

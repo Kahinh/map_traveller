@@ -2,6 +2,18 @@
 
 Les numéros entre parenthèses renvoient aux issues et pull requests du dépôt. Seules les versions taguées ont une Release téléchargeable ; 0.7.0 et 0.8.0 ont été numérotées sans être taguées : leur contenu est arrivé aux utilisateurs avec la 0.9.0.
 
+## 1.3.1 — 2026-11-29
+
+**Pour l'utilisateur**
+
+- Catalogue livré : 615 PNJ au lieu de 293. S'ajoutent tous les PNJ des quêtes principales, des grandes quêtes et des quêtes d'entrée de zone, même cités dans une seule quête (Hibaba, Capitaine Kradoc, Pandiwan Kenobi…), toujours avec le zaap le plus proche puis `/travel`. Une installation existante les reçoit au premier lancement.
+- Plus de portraits de PNJ : monstre ou compagnon de même nom, figurine, ou monstre de même apparence exacte (182 PNJ illustrés au lieu de 58).
+
+**Sous le capot**
+
+- Générateur : quêtes du fil principal (`questsdata.type` 1, 2, 3) ; vérification de chaque image dans son archive zip (lecture du répertoire central) ; un portrait déjà livré ne change jamais de contenu.
+- Mesures sur 1 176 destinations : recherche sous la milliseconde par frappe, index en 12 ms (docs/perf-palette.md) ; aucune optimisation nécessaire.
+
 ## 1.3.0 — 2026-11-29
 
 **Pour l'utilisateur**

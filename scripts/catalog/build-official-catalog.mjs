@@ -6,10 +6,13 @@
  * Source : publication `v6.0_3.7.13.17` de github.com/ledouxm/dofus-sqlite (fichiers JSON par
  * classe de données et `i18n_fr.json`). Fichiers attendus dans <dossier> :
  *   dungeonsdata, hintsdata, mapsinformationdata, subareasdata, areasdata, worldmapsdata,
- *   jobsdata, breedsdata, monstersdata, questobjectivesdata, queststepsdata, npcsdata, itemsdata,
- *   i18n_fr (.json)
+ *   jobsdata, breedsdata, monstersdata, questobjectivesdata, queststepsdata, questsdata, npcsdata,
+ *   itemsdata, companionsdata, i18n_fr (.json)
  *
- * Usage : node scripts/catalog/build-official-catalog.mjs <dossier> [sortie-du-manifeste-images]
+ * Usage : node scripts/catalog/build-official-catalog.mjs <dossier> [sortie-du-manifeste-images] [dossier des archives]
+ *
+ * Avec le dossier des archives `images-*.zip`, chaque image retenue est vérifiée dans son archive :
+ * une image de PNJ absente fait passer à la source suivante, toute autre image absente arrête tout.
  *
  * Règle des commandes : la commande du zaap le plus proche (référentiel `resources/zaaps.json`,
  * distance de Manhattan, même monde, ex aequo par nom puis identifiant : la règle de
@@ -26,7 +29,7 @@
  * quelle archive `images-*.zip` de la même publication et quel membre convertir, et
  * éventuellement quelle partie en garder (`crop`) (`scripts/catalog/convert-images.py`).
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { closeSync, openSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -39,6 +42,42 @@ if (!dir) {
   process.exit(2);
 }
 const manifestPath = process.argv[3] ?? join(dir, 'images.manifest.json');
+const archivesDir = process.argv[4] ?? null;
+
+/** Noms des membres d'une archive zip, lus dans son répertoire central (sans tout décompresser). */
+function zipMembers(path) {
+  const fd = openSync(path, 'r');
+  try {
+    const size = statSync(path).size;
+    const tailLength = Math.min(size, 65_557);
+    const tail = Buffer.alloc(tailLength);
+    readSync(fd, tail, 0, tailLength, size - tailLength);
+    const end = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    if (end < 0) throw new Error(`${path} : archive zip illisible`);
+    const count = tail.readUInt16LE(end + 10);
+    const cdSize = tail.readUInt32LE(end + 12);
+    const cdOffset = tail.readUInt32LE(end + 16);
+    const cd = Buffer.alloc(cdSize);
+    readSync(fd, cd, 0, cdSize, cdOffset);
+    const names = new Set();
+    for (let at = 0, n = 0; n < count; n++) {
+      if (cd.readUInt32LE(at) !== 0x02014b50) throw new Error(`${path} : répertoire central illisible`);
+      const nameLength = cd.readUInt16LE(at + 28);
+      names.add(cd.toString('utf8', at + 46, at + 46 + nameLength));
+      at += 46 + nameLength + cd.readUInt16LE(at + 30) + cd.readUInt16LE(at + 32);
+    }
+    return names;
+  } finally {
+    closeSync(fd);
+  }
+}
+const archiveMembers = new Map();
+/** Vrai si `member` est dans `archive` ; toujours vrai sans dossier des archives (non vérifié). */
+function hasImage(archive, member) {
+  if (!archivesDir) return true;
+  if (!archiveMembers.has(archive)) archiveMembers.set(archive, zipMembers(join(archivesDir, archive)));
+  return archiveMembers.get(archive).has(member);
+}
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 /** Enregistrements d'un fichier de données (sérialisation Unity : `references.RefIds[].data`). */
@@ -123,6 +162,7 @@ function image(name, archive, member, crop) {
   if (known && (known.archive !== archive || known.member !== member || String(known.crop) !== String(crop))) {
     throw new Error(`Image ${file} en conflit`);
   }
+  if (!hasImage(archive, member)) throw new Error(`Image ${file} : ${member} absent de ${archive}`);
   images[file] = crop ? { archive, member, crop } : { archive, member };
   return file;
 }
@@ -189,7 +229,7 @@ function hintEntries(list, make) {
 }
 
 // --- Donjons ---------------------------------------------------------------------------------
-const monsters = byId(records('monstersdata').map(({ id, nameId, gfxId }) => ({ id, nameId, gfxId })));
+const monsters = byId(records('monstersdata').map(({ id, nameId, gfxId, look }) => ({ id, nameId, gfxId, look })));
 const dungeonHints = new Map(hints.filter((h) => h.categoryId === HINT.dungeons).map((h) => [fold(text(h.nameId)), h]));
 
 for (const d of records('dungeonsdata')) {
@@ -364,10 +404,14 @@ hintEntries(
 // PNJ de quête : ceux que les quêtes font rencontrer le plus souvent. Un objectif « Aller voir »,
 // « Montrer à », « Ramener à », « Retourner voir » ou « Rapporter une âme à » (types 1, 2, 3, 9,
 // 12 de `questobjectivetypesdata`) désigne le PNJ par `parameter0` et dit sur quelle carte le
-// trouver. Un PNJ est retenu s'il figure dans au moins `MIN_NPC_QUESTS` quêtes distinctes ;
-// sa position est la carte la plus citée par ces objectifs (ex aequo : la plus petite carte).
+// trouver. Un PNJ est retenu s'il figure dans au moins `MIN_NPC_QUESTS` quêtes distinctes, ou
+// dans une seule quête d'un des grands fils du jeu (`MAIN_QUEST_TYPES`, champ `type` de
+// `questsdata` : 1 quêtes principales des zones, 2 grandes quêtes, 3 quête d'entrée d'une zone ;
+// 0 = quête ordinaire). Sa position est la carte la plus citée par ces objectifs (ex aequo : la
+// plus petite carte).
 const NPC_OBJECTIVE_TYPES = new Set([1, 2, 3, 9, 12]);
 const MIN_NPC_QUESTS = 3;
+const MAIN_QUEST_TYPES = new Set([1, 2, 3]);
 const QUEST_NPC_ORDER = 20;
 /** PNJ toujours retenus, avec l'image choisie avant cette sélection (identifiants livrés stables). */
 const NAMED_NPCS = new Map([
@@ -377,25 +421,24 @@ const NAMED_NPCS = new Map([
 
 const objectives = records('questobjectivesdata');
 const questOfStep = new Map(records('queststepsdata').map((st) => [st.id, st.questId]));
-const npcRecords = byId(records('npcsdata').map(({ id, nameId }) => ({ id, nameId })));
+const questType = new Map(records('questsdata').map((q) => [q.id, q.type]));
+const npcRecords = byId(records('npcsdata').map(({ id, nameId, look }) => ({ id, nameId, look })));
 const npcQuests = new Map();
 const npcMaps = new Map();
+const npcInMainQuest = new Set();
 for (const o of objectives) {
   if (!NPC_OBJECTIVE_TYPES.has(o.typeId)) continue;
   const npc = o.parameters.parameter0;
   if (!npcRecords.has(npc)) continue;
   if (!npcQuests.has(npc)) npcQuests.set(npc, new Set());
   npcQuests.get(npc).add(questOfStep.get(o.stepId) ?? `étape ${o.stepId}`);
+  if (MAIN_QUEST_TYPES.has(questType.get(questOfStep.get(o.stepId)))) npcInMainQuest.add(npc);
   if (!o.mapId) continue;
   if (!npcMaps.has(npc)) npcMaps.set(npc, new Map());
   const count = npcMaps.get(npc);
   count.set(o.mapId, (count.get(o.mapId) ?? 0) + 1);
 }
 
-/**
- * Image d'un PNJ (les données extraites n'ont pas de portrait) : l'objet qui porte exactement son
- * nom (sa figurine), sinon le monstre qui porte exactement son nom, sinon l'icône des quêtes.
- */
 /** Par nom normalisé, l'enregistrement de plus petit identifiant (noms sans texte ignorés). */
 function firstByName(list) {
   const byName = new Map();
@@ -409,21 +452,51 @@ function firstByName(list) {
 }
 const itemByName = firstByName(records('itemsdata').map(({ id, nameId, iconId }) => ({ id, nameId, iconId })));
 const monsterByName = firstByName(monsters.values());
+/** Apparence sans l'échelle finale (`{os|peaux|couleurs|échelle}`) : même rendu, taille près. */
+const lookKey = (look) => (typeof look === 'string' ? look.replace(/\|\|\|\d+\}$/, '}').replace(/\s/g, '') : '');
+/** Monstre de même apparence exacte (plus petit identifiant) : son image est celle du PNJ. */
+const monsterByLook = new Map();
+for (const m of [...monsters.values()].sort((a, b) => a.id - b.id)) {
+  const key = lookKey(m.look);
+  if (key && !monsterByLook.has(key) && hasImage('images-monster.zip', `2x/${m.gfxId}.png`)) monsterByLook.set(key, m);
+}
+const companionByName = firstByName(records('companionsdata').map(({ id, nameId, assetId }) => ({ id, nameId, assetId })));
+/**
+ * Portraits déjà livrés (1.3.0) tirés d'une figurine : une image livrée n'est jamais remplacée chez
+ * l'utilisateur, son contenu ne doit donc pas changer d'une version à l'autre.
+ */
+const SHIPPED_ITEM_PORTRAITS = new Set(['pnj-captain-amakna', 'pnj-judas-sticau', 'pnj-korbax', 'pnj-linter-prette', 'pnj-skale']);
 /** Icônes d'objet qui ne montrent qu'une silhouette vide (pas d'illustration) : écartées. */
 const PLACEHOLDER_ICONS = new Set([32154, 32159]);
+/**
+ * Image d'un PNJ. Les données extraites n'ont pas de portrait de PNJ : on prend, dans l'ordre, ce
+ * qui porte exactement son nom (normalisé) : un monstre (même personnage en combat), un compagnon
+ * (portrait), un objet (sa figurine, hors icônes vides) ; sinon un monstre de même apparence
+ * exacte (`look`, échelle exceptée) ; sinon l'icône des quêtes.
+ */
 function npcImage(npc, name) {
   const named = NAMED_NPCS.get(npc);
   if (named) return itemImage(named[0], named[1]);
-  const item = itemByName.get(fold(name));
-  if (item && !PLACEHOLDER_ICONS.has(item.iconId)) return itemImage(`pnj-${slug(name)}`, item.iconId);
-  const monster = monsterByName.get(fold(name));
-  if (monster) return image(`pnj-${slug(name)}`, 'images-monster.zip', `2x/${monster.gfxId}.png`);
+  const key = fold(name);
+  const file = `pnj-${slug(name)}`;
+  const item = itemByName.get(key);
+  const itemOk = item && !PLACEHOLDER_ICONS.has(item.iconId) && hasImage('images-item.zip', `2x/${item.iconId}.png`);
+  const monsterImage = (m) => m && hasImage('images-monster.zip', `2x/${m.gfxId}.png`);
+  // Les PNJ déjà livrés avec l'image d'un objet la gardent (fichier de même nom, même contenu).
+  if (itemOk && SHIPPED_ITEM_PORTRAITS.has(file)) return itemImage(file, item.iconId);
+  const monster = monsterByName.get(key);
+  if (monsterImage(monster)) return image(file, 'images-monster.zip', `2x/${monster.gfxId}.png`);
+  const companion = companionByName.get(key);
+  if (companion && hasImage('images-companion.zip', `2x/square_${companion.assetId}.png`)) return image(file, 'images-companion.zip', `2x/square_${companion.assetId}.png`);
+  if (itemOk) return itemImage(file, item.iconId);
+  const lookAlike = monsterByLook.get(lookKey(npcRecords.get(npc)?.look));
+  if (monsterImage(lookAlike)) return image(file, 'images-monster.zip', `2x/${lookAlike.gfxId}.png`);
   return image('pnj', 'images-uidarkstone.zip', 'hints/questPrincipale.png');
 }
 
 const npcCandidates = [...npcQuests.entries()]
   .map(([npc, quests]) => ({ npc, quests: quests.size, name: text(npcRecords.get(npc).nameId) }))
-  .filter((c) => c.quests >= MIN_NPC_QUESTS || NAMED_NPCS.has(c.npc))
+  .filter((c) => c.quests >= MIN_NPC_QUESTS || npcInMainQuest.has(c.npc) || NAMED_NPCS.has(c.npc))
   // Plusieurs PNJ de même nom : celui des quêtes les plus nombreuses (puis le plus petit identifiant).
   .sort((a, b) => b.quests - a.quests || a.npc - b.npc);
 const npcNamesTaken = new Set();

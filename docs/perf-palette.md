@@ -20,7 +20,7 @@ Mesures de l'issue n°24, reproductibles par `npm run bench:palette` (`bench/pal
 | Requêtes courantes | < 10 ms | 6,8 ms au pire (une lettre) |
 | Mise à jour visible, raccourci → focus, Entrée → copie | 50 ms, 100 ms, immédiat | non mesurables ici : recette Windows |
 
-Catalogue livré réel (855 destinations, même type de machine, à froid, 2026-11-29) : `rdv` 0,7 à 2,0 ms → « Trône de la Cour Sombre » seul ; `hdv` 0,8 à 1,2 ms ; `hdv bonta` 0,2 ms ; `melou donjon` 1,0 à 2,1 ms (faute de frappe) ; construction de l'index 7 à 10 ms. (À 355 destinations, catalogue de la 1.0 : `rdv` 3,3 ms, construction ~13 ms.)
+Catalogue livré réel (1 176 destinations, 1.3.1, à froid) : construction de l'index 12 ms ; `searchPalette` p95 de 0,03 à 0,9 ms (pire cas : une lettre) ; grille p95 0,2 ms au plus ; validation du catalogue 1,2 ms. Catalogue de 855 destinations (même type de machine, à froid, 2026-11-29) : `rdv` 0,7 à 2,0 ms → « Trône de la Cour Sombre » seul ; `hdv` 0,8 à 1,2 ms ; `hdv bonta` 0,2 ms ; `melou donjon` 1,0 à 2,1 ms (faute de frappe) ; construction de l'index 7 à 10 ms. (À 355 destinations, catalogue de la 1.0 : `rdv` 3,3 ms, construction ~13 ms.)
 
 ## Avant / après (#24)
 

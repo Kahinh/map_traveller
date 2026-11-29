@@ -25,13 +25,13 @@ describe('catalogue livré', () => {
   it('est valide, au schéma 4, avec des identifiants livrés stables', () => {
     expect(checked.ok).toBe(true);
     expect(seed.schemaVersion).toBe(4);
-    expect(destinations.length).toBeGreaterThan(800);
+    expect(destinations.length).toBeGreaterThan(1100);
     for (const d of destinations) expect(d.id).toMatch(/^officiel-[a-z0-9-]+$/);
   });
 
   it('couvre PNJ, donjons, lieux (HDV, ateliers) et zaaps', () => {
     const count = (c: string) => destinations.filter((d) => d.category === c).length;
-    expect(count('npc')).toBeGreaterThan(250);
+    expect(count('npc')).toBeGreaterThan(550);
     expect(count('zaap')).toBe(DEFAULT_ZAAPS.zaaps.length);
     expect(count('dungeon')).toBeGreaterThan(100);
     expect(count('place')).toBeGreaterThan(350);
@@ -95,6 +95,8 @@ describe('catalogue livré', () => {
     for (const id of FIRST_SHIPPED_NPCS) expect(npcs.some((d) => d.id === id), id).toBe(true);
     expect(npcs.find((d) => d.id === 'officiel-pnj-2205')?.name).toBe('Mériana');
     expect(npcs.find((d) => d.id === 'officiel-pnj-813')?.name).toBe('Maître des clefs');
+    // PNJ d'une seule quête du fil principal (quêtes de type 1, 2 ou 3) : retenus aussi.
+    for (const name of ['Hibaba', 'Capitaine Kradoc', 'Pandiwan Kenobi']) expect(npcs.some((d) => d.name === name), name).toBe(true);
   });
 
   it('deux étapes : entrée par zaap, puis un /travel dans l\'autre monde', () => {

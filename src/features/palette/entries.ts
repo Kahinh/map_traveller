@@ -8,7 +8,7 @@
 import { EMPTY_DICTIONARY, type AliasDictionary } from '../aliases/aliases';
 import type { Destination } from '../catalog/schema';
 import { buildSearchIndex, searchIndexRank } from '../catalog/searchIndex';
-import { cardParts, orderVariants, partVariants, type PartIndex, type VariantKind } from '../commands/cardParts';
+import { cardParts, cardPartVariants, orderVariants, type PartIndex, type VariantKind } from '../commands/cardParts';
 import { parseFarmRoute, type FarmRoute } from '../farm/farmRoute';
 import {
   paletteKey,
@@ -80,7 +80,7 @@ export function cardEntries(d: Destination, favorite: boolean, defaultVariant: V
     subtitle: split ? `${subtitleBase(d)} · ${STEP_NAMES[part.index]}` : subtitleBase(d),
     image: d.image,
     favorite,
-    variants: orderVariants(partVariants(part), defaultVariant),
+    variants: orderVariants(cardPartVariants(d, part), defaultVariant),
   }));
 }
 

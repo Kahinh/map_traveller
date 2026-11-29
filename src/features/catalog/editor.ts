@@ -9,7 +9,7 @@
  *   concernées gardent leur identité (cache de recherche et mémoïsation des cartes).
  * - En modification, l'identifiant ne change jamais (les favoris y sont rattachés).
  */
-import { cardParts, isTwoStep, partCommand, type PartIndex } from '../commands/cardParts';
+import { cardPartCommand, cardParts, isTwoStep, type PartIndex } from '../commands/cardParts';
 import { isValidFarmRoute, parseFarmRoute, type FarmRoute } from '../farm/farmRoute';
 import {
   isSafeImagePath,
@@ -51,6 +51,7 @@ export const CATEGORY_FORM_LABELS: Record<Category, string> = {
   npc: 'PNJ',
   dungeon: 'Donjon',
   place: 'Lieu-dit',
+  zaap: 'Zaap',
   farm: 'Farm',
 };
 
@@ -252,13 +253,17 @@ export interface PreviewPart {
 export type DraftPreview = { kind: 'classic'; parts: PreviewPart[] } | { kind: 'farm'; route: FarmRoute };
 
 /**
- * Aperçu des clics, calculé avec les règles existantes (`cardParts`, `partCommand`,
+ * Aperçu des clics, calculé avec les règles existantes (`cardParts`, `cardPartCommand`,
  * `parseFarmRoute`) : aucune règle de copie n'est réécrite ici.
  */
 export function draftPreview(draft: DestinationDraft): DraftPreview {
   if (draft.category === 'farm') return { kind: 'farm', route: parseFarmRoute(draft.command) };
   return {
     kind: 'classic',
-    parts: cardParts(draft).map((p) => ({ index: p.index, left: partCommand(p, 'left'), right: partCommand(p, 'right') })),
+    parts: cardParts(draft).map((p) => ({
+      index: p.index,
+      left: cardPartCommand(draft, p, 'left'),
+      right: cardPartCommand(draft, p, 'right'),
+    })),
   };
 }

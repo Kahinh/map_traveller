@@ -70,6 +70,27 @@ export function partVariants(part: CardPart): CopyVariant[] {
   ];
 }
 
+/**
+ * Carte Zaap (catégorie `zaap`) : sa commande EST le trajet vers le zaap. Elle se copie telle
+ * quelle, clic gauche comme clic droit, sans variante : retirer le `/zaap` initial n'y aurait
+ * aucun sens. Seul endroit de la règle.
+ */
+export function isZaapCard(d: Pick<Destination, 'category'>): boolean {
+  return d.category === 'zaap';
+}
+
+/** Texte à copier pour une zone d'une carte : `partCommand`, sauf carte Zaap (commande intégrale). */
+export function cardPartCommand(d: Pick<Destination, 'category'>, part: CardPart, button: ClickButton): string | null {
+  return partCommand(part, isZaapCard(d) ? 'right' : button);
+}
+
+/** Variantes d'une zone d'une carte : `partVariants`, sauf carte Zaap (une seule, la commande intégrale). */
+export function cardPartVariants(d: Pick<Destination, 'category'>, part: CardPart): CopyVariant[] {
+  if (!isZaapCard(d)) return partVariants(part);
+  const full = partCommand(part, 'right');
+  return full === null ? [] : [{ kind: 'withZaap', text: full }];
+}
+
 /** Variantes dans l'ordre d'affichage : la variante préférée d'abord quand il y en a deux. */
 export function orderVariants<T extends { kind: string }>(variants: readonly T[], preferred: VariantKind): T[] {
   if (variants.length !== 2 || variants[0]?.kind === preferred) return [...variants];

@@ -1,7 +1,16 @@
 // Coordonnées FICTIVES : elles illustrent les règles, ce ne sont pas des trajets réels.
 import { describe, expect, it } from 'vitest';
 import type { Destination } from '../src/features/catalog/schema';
-import { cardParts, isTwoStep, orderVariants, partCommand, partVariants } from '../src/features/commands/cardParts';
+import {
+  cardPartCommand,
+  cardParts,
+  cardPartVariants,
+  isTwoStep,
+  isZaapCard,
+  orderVariants,
+  partCommand,
+  partVariants,
+} from '../src/features/commands/cardParts';
 import { leftClickCommand, rightClickCommand } from '../src/features/commands/copyRules';
 import { allowsTwoStep } from '../src/features/catalog/schema';
 import { makeDestination } from './helpers/destination';
@@ -62,8 +71,8 @@ describe('carte à deux étapes', () => {
     }
   });
 
-  it('twoStep ignoré hors PNJ et Donjons (Lieux-dits, Farm)', () => {
-    for (const category of ['place', 'farm'] as const) {
+  it('twoStep ignoré hors PNJ et Donjons (Lieux-dits, Zaaps, Farm)', () => {
+    for (const category of ['place', 'zaap', 'farm'] as const) {
       const d = dest({ category, twoStep: true, command2: '/travel 2 2' });
       expect(isTwoStep(d)).toBe(false);
       expect(cardParts(d)).toHaveLength(1);
@@ -122,5 +131,42 @@ describe('partVariants (issue n°11) : déduites de partCommand, aucune règle r
     const one = partVariants(part('/travel 2 2'));
     expect(orderVariants(one, 'withZaap')).toEqual(one);
     expect(two.map((v) => v.kind)).toEqual(['withoutZaap', 'withZaap']);
+  });
+});
+
+describe('carte Zaap (catégorie zaap)', () => {
+  const zaap = (command: string) => dest({ category: 'zaap', command });
+
+  it('clic gauche et clic droit : la commande intégrale, texte brut', () => {
+    const d = zaap(' /zaap 1 -1 ');
+    const p = cardParts(d)[0]!;
+    expect(isZaapCard(d)).toBe(true);
+    expect(cardPartCommand(d, p, 'left')).toBe(' /zaap 1 -1 ');
+    expect(cardPartCommand(d, p, 'right')).toBe(' /zaap 1 -1 ');
+  });
+
+  it('une seule variante, la commande intégrale (pas de choix avec / sans Zaap)', () => {
+    const d = zaap('/zaap 1 1');
+    expect(cardPartVariants(d, cardParts(d)[0]!)).toEqual([{ kind: 'withZaap', text: '/zaap 1 1' }]);
+    // Même avec un /travel saisi à la main : une seule variante, rien n'est retiré.
+    const t = zaap('/zaap 1 1;/travel 2 2');
+    expect(cardPartVariants(t, cardParts(t)[0]!)).toEqual([{ kind: 'withZaap', text: '/zaap 1 1;/travel 2 2' }]);
+  });
+
+  it('commande vide : rien à copier', () => {
+    const d = zaap('  ');
+    const p = cardParts(d)[0]!;
+    expect(cardPartCommand(d, p, 'left')).toBeNull();
+    expect(cardPartVariants(d, p)).toEqual([]);
+  });
+
+  it('autres catégories : règles inchangées (non-régression)', () => {
+    for (const category of ['npc', 'dungeon', 'place'] as const) {
+      const d = dest({ category, command: '/zaap 1 1' });
+      const p = cardParts(d)[0]!;
+      expect(cardPartCommand(d, p, 'left')).toBeNull();
+      expect(cardPartCommand(d, p, 'right')).toBe('/zaap 1 1');
+      expect(cardPartVariants(d, p)).toEqual(partVariants(p));
+    }
   });
 });

@@ -1,7 +1,14 @@
 import { memo, type MouseEvent } from 'react';
 import type { FeedbackKind } from '../app/useCopyFeedback';
 import type { Destination } from '../features/catalog/schema';
-import { cardParts, partVariants, type CardPart, type ClickButton, type PartIndex } from '../features/commands/cardParts';
+import {
+  cardParts,
+  cardPartVariants,
+  isZaapCard,
+  type CardPart,
+  type ClickButton,
+  type PartIndex,
+} from '../features/commands/cardParts';
 import { CheckIcon, PencilIcon, StarIcon } from './icons';
 import { SplitCardArt } from './SplitCardArt';
 import { CardVisual } from './Thumb';
@@ -27,13 +34,14 @@ const STEP_LABELS: Record<PartIndex, string> = {
 
 /**
  * Infobulle d'une zone de copie, exacte pour sa commande : deux variantes seulement si les deux
- * clics copient des textes différents (`partVariants`, mêmes règles que la copie).
+ * clics copient des textes différents (`cardPartVariants`, mêmes règles que la copie).
  */
-const copyHint = (part: CardPart | undefined): string => {
-  const variants = part ? partVariants(part) : [];
+const copyHint = (d: Destination, part: CardPart | undefined): string => {
+  const variants = part ? cardPartVariants(d, part) : [];
   if (variants.length === 2) return 'Clic gauche : sans Zaap · clic droit : avec Zaap';
-  // `/zaap` seul : le clic gauche retire le Zaap et n'a donc rien à copier (invariant 2).
-  if (variants[0]?.kind === 'withZaap') return 'Clic droit : copier le Zaap · clic gauche : rien';
+  // `/zaap` seul : le clic gauche retire le Zaap et n'a donc rien à copier (invariant 2), sauf
+  // sur une carte Zaap, qui copie sa commande des deux clics.
+  if (variants[0]?.kind === 'withZaap' && !isZaapCard(d)) return 'Clic droit : copier le Zaap · clic gauche : rien';
   return 'Clic : copier';
 };
 
@@ -111,7 +119,7 @@ export const CompactCard = memo(function CompactCard({
             key={p}
             type="button"
             className={`card__zone card__zone--${p}`}
-            title={`${d.name} — ${STEP_LABELS[p]}\n${copyHint(parts[p - 1])}`}
+            title={`${d.name} — ${STEP_LABELS[p]}\n${copyHint(d, parts[p - 1])}`}
             aria-label={`Copier l'étape ${p} de ${d.name}`}
             onClick={() => onAction(d, p, 'left')}
             onContextMenu={contextMenu(p)}
@@ -131,7 +139,7 @@ export const CompactCard = memo(function CompactCard({
     );
   }
 
-  const hint = isFarm ? 'Clic : ouvrir le parcours' : copyHint(parts[0]);
+  const hint = isFarm ? 'Clic : ouvrir le parcours' : copyHint(d, parts[0]);
 
   return (
     <div className={`card${feedback ? ` is-${feedback}` : ''}`} data-id={d.id}>

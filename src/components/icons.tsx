@@ -190,6 +190,15 @@ const PlaceIcon = () => (
   </Icon>
 );
 
+/** Catégorie Zaap : une arche de pierre et son portail. */
+const ZaapArchIcon = () => (
+  <Icon>
+    <path d="M2.75 14V8a5.25 5.25 0 0 1 10.5 0v6" />
+    <path d="M5.5 14V8.25a2.5 2.5 0 0 1 5 0V14" />
+    <path d="M1.75 14h12.5" />
+  </Icon>
+);
+
 /** Farm : un parcours qui relie deux positions. */
 const FarmIcon = () => (
   <Icon>
@@ -203,6 +212,7 @@ const CATEGORY_ICONS: Record<Category, () => ReactNode> = {
   npc: NpcIcon,
   dungeon: DungeonIcon,
   place: PlaceIcon,
+  zaap: ZaapArchIcon,
   farm: FarmIcon,
 };
 

@@ -15,7 +15,7 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 ## Premiers pas
 
-1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (donjons, PNJ, hôtels des ventes et ateliers).
+1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (donjons, PNJ, hôtels des ventes, ateliers et zaaps).
 2. Taper quelques lettres (`bijou`, `temple`…) : la grille se filtre aussitôt.
 3. **Clic gauche** sur une carte : la commande sans le `/zaap` initial est copiée. **Clic droit** : la commande complète.
 4. Dans le jeu, coller (`Ctrl+V`) dans le chat et valider.
@@ -32,6 +32,8 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 Exemple (coordonnées fictives) : `/zaap 5 -18;/travel 1 1;/travel 2 2` donne `/travel 1 1;/travel 2 2` au clic gauche et la commande entière au clic droit. Seul le **premier** segment est retiré, et seulement s'il s'agit d'un `/zaap` ; le reste est copié exactement tel quel. Une commande vide ne copie rien et un message le signale.
 
 L'infobulle d'une carte dit ce que font ses clics : « Clic gauche : sans Zaap · clic droit : avec Zaap » quand la commande commence par un `/zaap` suivi d'autre chose, « Clic droit : copier le Zaap · clic gauche : rien » pour une commande réduite à un `/zaap`, sinon « Clic : copier » (les deux clics copient alors la même commande). Dans la recherche, Entrée copie la première carte comme un clic gauche, ou comme un clic droit si le clic gauche n'a rien à copier. Après une copie, la bulle en bas de la fenêtre affiche « Copié sans Zaap », « Copié avec Zaap » ou « Copié », suivi de la commande copiée.
+
+**Cartes Zaap** (onglet Zaaps). Une carte Zaap porte la seule commande `/zaap X Y` du zaap : clic gauche et clic droit la copient telle quelle, sans `/travel` (infobulle « Clic : copier »). Dans la palette, sa ligne n'a qu'une commande, sans choix avec / sans Zaap. Exemple : taper « Zaap Bonta » propose le zaap de Bonta en premier.
 
 **Cartes à deux étapes** (PNJ et Donjons). Pour un trajet qui demande un passage manuel (portail, PNJ, entrée d'une dimension), la carte est coupée en deux triangles par une diagonale : le triangle haut-gauche (repère « 1 ») copie le trajet jusqu'à l'accès, le triangle bas-droite (repère « 2 ») le trajet sur place. Chaque triangle suit les mêmes règles de clic. Franchir le passage reste à faire soi-même.
 
@@ -139,7 +141,7 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 
 ## Catalogue livré
 
-355 destinations réelles : 126 donjons, 32 PNJ (temples de classe, banques, Almanax…) et 197 hôtels des ventes et ateliers, avec 173 images. Elles sont **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)), jamais saisies à la main. La commande est celle du zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze devient une carte à deux étapes.
+446 destinations réelles : 126 donjons, 75 PNJ (temples de classe, banques, Almanax, et les PNJ que les quêtes font rencontrer le plus souvent, comme Mériana ou Oto Mustam), 197 hôtels des ventes et ateliers et 48 zaaps, avec 179 images. Elles sont **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)), jamais saisies à la main. La commande est celle du zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze devient une carte à deux étapes. Un PNJ de quête est retenu s'il apparaît dans au moins 8 quêtes ; sa position est la carte où les objectifs de quête le font rencontrer le plus souvent. Les données du jeu n'ont pas de portrait de PNJ : l'image est sa figurine ou le monstre qui porte son nom quand il en existe un, sinon l'icône des quêtes. Les cartes Zaap reprennent le référentiel des zaaps, avec l'illustration du zaap du guide du jeu.
 
 **Ces commandes n'ont pas été testées en jeu.** Le zaap choisi peut être de l'autre côté de la mer ou d'un obstacle : corrigez la carte dans le formulaire si besoin, votre version sera conservée.
 
@@ -149,7 +151,7 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 - **Je ne trouve pas l'icône.** Windows range souvent une nouvelle icône parmi les icônes cachées (flèche `^` de la barre des tâches) ; on peut la faire glisser à côté de l'horloge.
 - **SmartScreen bloque l'installation.** L'installateur n'est pas signé par un certificat Windows : « Informations complémentaires », puis « Exécuter quand même ».
 - **Le zaap « proche » est de l'autre côté de la mer.** La distance est comptée à vol d'oiseau, sans tenir compte du terrain : choisir un autre des trois zaaps proposés, ou corriger la carte.
-- **Revenir à une version antérieure.** Les mises à jour ne reviennent jamais en arrière. Sauvegarder d'abord `%APPDATA%\MapTraveller\`, puis installer à la main l'installateur de la version voulue depuis la page des Releases (comportement de l'installateur dans ce sens : à vérifier). Une version 0.1.x refuse un catalogue au schéma 3, sans le modifier.
+- **Revenir à une version antérieure.** Les mises à jour ne reviennent jamais en arrière. Sauvegarder d'abord `%APPDATA%\MapTraveller\`, puis installer à la main l'installateur de la version voulue depuis la page des Releases (comportement de l'installateur dans ce sens : à vérifier). Une version plus ancienne refuse un catalogue d'un schéma plus récent, sans le modifier : une version 1.2.0 ou antérieure ne lit pas le catalogue au schéma 4 (catégorie Zaap).
 
 ## Confidentialité et droits
 

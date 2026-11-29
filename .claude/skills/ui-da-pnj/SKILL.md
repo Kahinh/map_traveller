@@ -61,7 +61,7 @@ Le jaune-vert est réservé à trois usages : **sélection ou état actif** (ong
 
 ## Disposition
 
-Barre de titre custom (zone de déplacement, `MarkIcon` compris) : pictogramme `MarkIcon`, « Map Traveller », paramètres (engrenage), épingle, réduire, fermer — ordre du code (`WindowHeader.tsx`) → recherche compacte → onglets Tout / PNJ / Donjons / Lieux-dits / Farm / Favoris + bouton `+` + crayon (mode gestion) → grille `auto-fill` à défilement vertical.
+Barre de titre custom (zone de déplacement, `MarkIcon` compris) : pictogramme `MarkIcon`, « Map Traveller », paramètres (engrenage), épingle, réduire, fermer — ordre du code (`WindowHeader.tsx`) → recherche compacte → onglets Tout / PNJ / Donjons / Lieux-dits / Zaaps / Farm / Favoris + bouton `+` + crayon (mode gestion) → grille `auto-fill` à défilement vertical.
 
 ## Carte
 

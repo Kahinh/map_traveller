@@ -1,6 +1,66 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "destinations": [
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-4310",
+      "name": "Aisling",
+      "category": "npc",
+      "zone": "Astrub",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 -18;/travel 7 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1251",
+      "name": "Albert Paisse",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -80 -45"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6309",
+      "name": "Amayiro",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -32 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-4323",
+      "name": "Badufron",
+      "category": "npc",
+      "zone": "Astrub",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 -18;/travel 5 -19"
+    },
     {
       "aliases": [
         "banquier"
@@ -175,6 +235,306 @@
       "aliases": [],
       "tags": [
         "pnj",
+        "Champs de glace"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1241",
+      "name": "Bisale Vinlenta",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -72 -31"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-57",
+      "name": "Bowisse",
+      "category": "npc",
+      "zone": "Amakna",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 7;/travel 5 1"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Champs"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-2880",
+      "name": "Capitaine des Kerubims",
+      "category": "npc",
+      "zone": "Incarnam",
+      "image": "images/pnj.webp",
+      "command": "/zaap -1 -3;/travel 0 -4"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1253",
+      "name": "Clyde Parker",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -76 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-5560",
+      "name": "Daimya Hikomi",
+      "category": "npc",
+      "zone": "Île de Pandala",
+      "image": "images/pnj.webp",
+      "command": "/zaap 20 -29;/travel 22 -29"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6364",
+      "name": "Danathor",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -36 -60"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Marmite"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6398",
+      "name": "Divad Dleifrepok",
+      "category": "npc",
+      "zone": "Brâkmar",
+      "image": "images/pnj.webp",
+      "command": "/zaap -26 37;/travel -22 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Sufokia"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1590",
+      "name": "Docteur Hou",
+      "category": "npc",
+      "zone": "Baie de Sufokia",
+      "image": "images/pnj.webp",
+      "command": "/zaap 13 26;/travel 20 25"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6311",
+      "name": "Ebru of El",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -34 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Lantamaï"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1606",
+      "name": "Elmouth Arde",
+      "category": "npc",
+      "zone": "Archipel de Vulkania",
+      "image": "images/pnj.webp",
+      "command": "/zaap -46 18;/travel -49 47"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Promontoire des cieux"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6312",
+      "name": "Elviana Tirips",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -34 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-4355",
+      "name": "Envoyée des Douze",
+      "category": "npc",
+      "zone": "Astrub",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 -18;/travel 6 -19"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1260",
+      "name": "Éric Azaraille",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -81 -44"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Village d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1232",
+      "name": "Félix Nowel",
+      "category": "npc",
+      "zone": "Amakna",
+      "image": "images/pnj.webp",
+      "command": "/zaap 3 -5;/travel 4 0"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Kohrog"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1607",
+      "name": "Franklin Gon",
+      "category": "npc",
+      "zone": "Archipel de Vulkania",
+      "image": "images/pnj.webp",
+      "command": "/zaap -53 18;/travel -54 34"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Gisgoul"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1013",
+      "name": "Grassimore",
+      "category": "npc",
+      "zone": "Landes de Sidimote",
+      "image": "images/pnj.webp",
+      "command": "/zaap -12 19;/travel -16 17"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Havre de Nowel"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1416",
+      "name": "Groocse",
+      "category": "npc",
+      "zone": "Île de Nowel",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -32 -86"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Bois des Arak-haï"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-176",
+      "name": "Hel Munster",
+      "category": "npc",
+      "zone": "Forêt des Abraknydes",
+      "image": "images/pnj.webp",
+      "command": "/zaap -5 -8;/travel -5 -13"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Château d'Amakna"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-897",
+      "name": "Intendant San Lavalss",
+      "category": "npc",
+      "zone": "Amakna",
+      "image": "images/pnj.webp",
+      "command": "/zaap 3 -5;/travel 4 -6"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Marmite"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6393",
+      "name": "Kaffra Kyper",
+      "category": "npc",
+      "zone": "Brâkmar",
+      "image": "images/pnj.webp",
+      "command": "/zaap -26 37;/travel -22 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
         "Cité d'Astrub"
       ],
       "enabled": true,
@@ -190,6 +550,201 @@
       "aliases": [],
       "tags": [
         "pnj",
+        "Faubourgs des artisans"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-256",
+      "name": "Kosuke Ichazum",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -30 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Marmite"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6397",
+      "name": "Ledrob Terceséc",
+      "category": "npc",
+      "zone": "Brâkmar",
+      "image": "images/pnj.webp",
+      "command": "/zaap -26 37;/travel -22 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Île de la Cawotte"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-140",
+      "name": "Lilou la Lenalde",
+      "category": "npc",
+      "zone": "Île des Wabbits",
+      "image": "images/pnj.webp",
+      "command": "/zaap 25 -4;/travel 24 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1246",
+      "name": "Lucette Brifian",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -77 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-726",
+      "name": "Mage Ax",
+      "category": "npc",
+      "zone": "Astrub",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 -18;/travel 3 -21"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Hauts du Kramdam"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-3046",
+      "name": "Maha Shoja",
+      "category": "npc",
+      "zone": "Île de Rok",
+      "image": "images/pnj.webp",
+      "command": "/zaap 27 -14;/travel 38 -20"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Bourgade"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1237",
+      "name": "Maire Cantile",
+      "category": "npc",
+      "zone": "Île de Frigost",
+      "image": "images/pnj.webp",
+      "command": "/zaap -78 -41;/travel -77 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Village de Pandala"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-5583",
+      "name": "Maître du Pandawushu",
+      "category": "npc",
+      "zone": "Île de Pandala",
+      "image": "images/pnj-maitre-du-pandawushu.webp",
+      "command": "/zaap 20 -29;/travel 20 -31"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Marécages nauséabonds"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-2205",
+      "name": "Mériana",
+      "category": "npc",
+      "zone": "Montagne des Koalaks",
+      "image": "images/pnj-meriana.webp",
+      "command": "/zaap -5 -8;/travel -6 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Faubourgs des artisans"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6365",
+      "name": "Merlan l'Enchaîneur",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -29 -54"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "L'Enclume"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-365",
+      "name": "Mulic Bere",
+      "category": "npc",
+      "zone": "Brâkmar",
+      "image": "images/pnj.webp",
+      "command": "/zaap -26 37;/travel -28 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Village de Vulkania"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1458",
+      "name": "Nevark le Chasseur",
+      "category": "npc",
+      "zone": "Archipel de Vulkania",
+      "image": "images/pnj.webp",
+      "command": "/zaap -46 18;/travel -47 42"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "La Cuirasse"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-6401",
+      "name": "Oto Mustam",
+      "category": "npc",
+      "zone": "Brâkmar",
+      "image": "images/pnj-oto-mustam.webp",
+      "command": "/zaap -26 37;/travel -25 33"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
         "Village de la Canopée"
       ],
       "enabled": true,
@@ -200,6 +755,21 @@
       "zone": "Île d'Otomaï",
       "image": "images/otomai.webp",
       "command": "/zaap -54 16;/travel -55 15"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cité d'Astrub"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1574",
+      "name": "Prim",
+      "category": "npc",
+      "zone": "Astrub",
+      "image": "images/pnj.webp",
+      "command": "/zaap 5 -18;/travel 7 -19"
     },
     {
       "aliases": [
@@ -218,6 +788,21 @@
       "zone": "Plaines de Cania",
       "image": "images/almanax.webp",
       "command": "/zaap -5 -23;/travel -4 -24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Base des Justiciers"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-2202",
+      "name": "Skale",
+      "category": "npc",
+      "zone": "Amakna",
+      "image": "images/pnj-skale.webp",
+      "command": "/zaap 5 7;/travel 4 4"
     },
     {
       "aliases": [
@@ -560,6 +1145,66 @@
       "zone": "Amakna",
       "image": "images/temple-zobal.webp",
       "command": "/zaap 3 -5;/travel 1 -8"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Plaine des Porkass"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-1625",
+      "name": "Théodoran Ax",
+      "category": "npc",
+      "zone": "Plaines de Cania",
+      "image": "images/pnj.webp",
+      "command": "/zaap -5 -23;/travel -4 -24"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Cœur immaculé"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-233",
+      "name": "Ture Inge",
+      "category": "npc",
+      "zone": "Bonta",
+      "image": "images/pnj.webp",
+      "command": "/zaap -31 -56;/travel -32 -57"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Gisgoul"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-3223",
+      "name": "Uk'Not'Allag'",
+      "category": "npc",
+      "zone": "Landes de Sidimote",
+      "image": "images/pnj.webp",
+      "command": "/zaap -12 19;/travel -16 17"
+    },
+    {
+      "aliases": [],
+      "tags": [
+        "pnj",
+        "Repaire des roublards"
+      ],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-pnj-84",
+      "name": "Vil Smisse",
+      "category": "npc",
+      "zone": "Amakna",
+      "image": "images/pnj.webp",
+      "command": "/zaap 10 22;/travel 10 15"
     },
     {
       "aliases": [
@@ -6102,6 +6747,582 @@
       "zone": "Île de Pandala",
       "image": "images/metier-tailleur.webp",
       "command": "/zaap 20 -29;/travel 22 -27"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-arche-de-vili",
+      "name": "Arche de Vili",
+      "category": "zaap",
+      "zone": "Profondeurs d'Astrub",
+      "image": "images/zaap.webp",
+      "command": "/zaap 15 -20"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-bord-de-la-foret-malefique",
+      "name": "Bord de la forêt maléfique",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap -1 13"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-champs-de-cania",
+      "name": "Champs de Cania",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -27 -36"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-chateau-d-amakna",
+      "name": "Château d'Amakna",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap 3 -5"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-cimetiere",
+      "name": "Cimetière",
+      "category": "zaap",
+      "zone": "Incarnam",
+      "image": "images/zaap.webp",
+      "command": "/zaap 3 0"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-cimetiere-primitif",
+      "name": "Cimetière primitif",
+      "category": "zaap",
+      "zone": "Montagne des Koalaks",
+      "image": "images/zaap.webp",
+      "command": "/zaap -12 19"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-cite-d-astrub",
+      "name": "Cité d'Astrub",
+      "category": "zaap",
+      "zone": "Astrub",
+      "image": "images/zaap.webp",
+      "command": "/zaap 5 -18"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-coeur-immacule",
+      "name": "Cœur immaculé",
+      "category": "zaap",
+      "zone": "Bonta",
+      "image": "images/zaap.webp",
+      "command": "/zaap -31 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-coin-des-bouftous",
+      "name": "Coin des Bouftous",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap 5 7"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-crocuzko",
+      "name": "Crocuzko",
+      "category": "zaap",
+      "zone": "Archipel des Écailles",
+      "image": "images/zaap.webp",
+      "command": "/zaap -83 -15"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-dunes-des-ossements",
+      "name": "Dunes des ossements",
+      "category": "zaap",
+      "zone": "Saharach",
+      "image": "images/zaap.webp",
+      "command": "/zaap 15 -58"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-entree-du-chateau-de-harebourg",
+      "name": "Entrée du château de Harebourg",
+      "category": "zaap",
+      "zone": "Île de Frigost",
+      "image": "images/zaap.webp",
+      "command": "/zaap -67 -77"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-foire-du-trool",
+      "name": "Foire du Trool",
+      "category": "zaap",
+      "zone": "Foire du Trool",
+      "image": "images/zaap.webp",
+      "command": "/zaap -11 -36"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-futaie-enneigee",
+      "name": "Futaie enneigée",
+      "category": "zaap",
+      "zone": "Archipel de Valonia",
+      "image": "images/zaap.webp",
+      "command": "/zaap 39 -82"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-ile-de-la-cawotte",
+      "name": "Île de la Cawotte",
+      "category": "zaap",
+      "zone": "Île des Wabbits",
+      "image": "images/zaap.webp",
+      "command": "/zaap 25 -4"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-la-bourgade",
+      "name": "La Bourgade",
+      "category": "zaap",
+      "zone": "Île de Frigost",
+      "image": "images/zaap.webp",
+      "command": "/zaap -78 -41"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-la-cuirasse",
+      "name": "La Cuirasse",
+      "category": "zaap",
+      "zone": "Brâkmar",
+      "image": "images/zaap.webp",
+      "command": "/zaap -26 37"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-laboratoires-abandonnes",
+      "name": "Laboratoires abandonnés",
+      "category": "zaap",
+      "zone": "Île des Wabbits",
+      "image": "images/zaap.webp",
+      "command": "/zaap 27 -14"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-lac-de-cania",
+      "name": "Lac de Cania",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -3 -42"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-lac-originel",
+      "name": "Lac originel",
+      "category": "zaap",
+      "zone": "La Source",
+      "image": "images/zaap.webp",
+      "command": "/zaap 20 67"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-massif-de-cania",
+      "name": "Massif de Cania",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -13 -28"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-mont-des-tombeaux",
+      "name": "Mont des Tombeaux",
+      "category": "zaap",
+      "zone": "Île de Grobe",
+      "image": "images/zaap.webp",
+      "command": "/zaap 40 -44"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-montagne-des-craqueleurs",
+      "name": "Montagne des Craqueleurs",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap -5 -8"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-nimotopia",
+      "name": "Nimotopia",
+      "category": "zaap",
+      "zone": "Nimotopia",
+      "image": "images/zaap.webp",
+      "command": "/zaap -67 29"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-paturages",
+      "name": "Pâturages",
+      "category": "zaap",
+      "zone": "Incarnam",
+      "image": "images/zaap.webp",
+      "command": "/zaap 2 -5"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-plage-de-la-tortue",
+      "name": "Plage de la Tortue",
+      "category": "zaap",
+      "zone": "Île de Moon",
+      "image": "images/zaap.webp",
+      "command": "/zaap 35 12"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-plaine-des-porkass",
+      "name": "Plaine des Porkass",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -5 -23"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-plaine-des-scarafeuilles",
+      "name": "Plaine des Scarafeuilles",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap -1 24"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-plaines-rocheuses",
+      "name": "Plaines Rocheuses",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -17 -47"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-port-de-madrestam",
+      "name": "Port de Madrestam",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap 7 -4"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-rivage-sufokien",
+      "name": "Rivage sufokien",
+      "category": "zaap",
+      "zone": "Baie de Sufokia",
+      "image": "images/zaap.webp",
+      "command": "/zaap 10 22"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-route-des-ames",
+      "name": "Route des âmes",
+      "category": "zaap",
+      "zone": "Incarnam",
+      "image": "images/zaap.webp",
+      "command": "/zaap -1 -3"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-route-des-roulottes",
+      "name": "Route des Roulottes",
+      "category": "zaap",
+      "zone": "Landes de Sidimote",
+      "image": "images/zaap.webp",
+      "command": "/zaap -25 12"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-routes-rocailleuses",
+      "name": "Routes Rocailleuses",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -20 -20"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-sufokia",
+      "name": "Sufokia",
+      "category": "zaap",
+      "zone": "Baie de Sufokia",
+      "image": "images/zaap.webp",
+      "command": "/zaap 13 26"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-tainela",
+      "name": "Tainéla",
+      "category": "zaap",
+      "zone": "Astrub",
+      "image": "images/zaap.webp",
+      "command": "/zaap 1 -32"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-temple-des-alliances",
+      "name": "Temple des alliances",
+      "category": "zaap",
+      "zone": "Baie de Sufokia",
+      "image": "images/zaap.webp",
+      "command": "/zaap 13 35"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-terres-desacrees",
+      "name": "Terres Désacrées",
+      "category": "zaap",
+      "zone": "Landes de Sidimote",
+      "image": "images/zaap.webp",
+      "command": "/zaap -15 25"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-cotier",
+      "name": "Village côtier",
+      "category": "zaap",
+      "zone": "Île d'Otomaï",
+      "image": "images/zaap.webp",
+      "command": "/zaap -46 18"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-d-amakna",
+      "name": "Village d'Amakna",
+      "category": "zaap",
+      "zone": "Amakna",
+      "image": "images/zaap.webp",
+      "command": "/zaap -2 0"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-de-la-canopee",
+      "name": "Village de la Canopée",
+      "category": "zaap",
+      "zone": "Île d'Otomaï",
+      "image": "images/zaap.webp",
+      "command": "/zaap -54 16"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-de-pandala",
+      "name": "Village de Pandala",
+      "category": "zaap",
+      "zone": "Île de Pandala",
+      "image": "images/zaap.webp",
+      "command": "/zaap 20 -29"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-des-brigandins",
+      "name": "Village des Brigandins",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -15 -23"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-des-dopeuls",
+      "name": "Village des Dopeuls",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap -34 -8"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-des-eleveurs",
+      "name": "Village des Éleveurs",
+      "category": "zaap",
+      "zone": "Montagne des Koalaks",
+      "image": "images/zaap.webp",
+      "command": "/zaap -16 1"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-des-kanigs",
+      "name": "Village des Kanigs",
+      "category": "zaap",
+      "zone": "Plaines de Cania",
+      "image": "images/zaap.webp",
+      "command": "/zaap 0 -56"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-des-zoths",
+      "name": "Village des Zoths",
+      "category": "zaap",
+      "zone": "Île d'Otomaï",
+      "image": "images/zaap.webp",
+      "command": "/zaap -53 18"
+    },
+    {
+      "aliases": [],
+      "tags": [],
+      "enabled": true,
+      "sortOrder": 10,
+      "id": "officiel-zaap-village-enseveli",
+      "name": "Village enseveli",
+      "category": "zaap",
+      "zone": "Île de Frigost",
+      "image": "images/zaap.webp",
+      "command": "/zaap -77 -73"
     }
   ]
 }

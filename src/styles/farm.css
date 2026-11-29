@@ -1,5 +1,7 @@
 /* Fenêtre d'un parcours Farm (`farm.html`) : barre de titre de la fenêtre principale, puis les
-   cases du parcours (`.grid--steps`, `.step` de app.css). Couleurs : tokens.css uniquement. */
+   cases du parcours (`.grid--steps`, `.step` de app.css). Couleurs : tokens.css uniquement.
+   app.css est importé ici, et non par `main.tsx` : la page n'a qu'une feuille (voir vite.config). */
+@import './app.css';
 
 .farm-window .titlebar {
   gap: var(--mt-space-1);

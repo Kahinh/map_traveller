@@ -27,14 +27,18 @@ async function officialEntries(): Promise<readonly Destination[]> {
 /**
  * Ajoute les entrées livrées jamais proposées (`mergeOfficial`) : catalogue écrit d'abord, puis
  * `official.json`. Un échec n'empêche pas l'ouverture : le catalogue reste celui du disque, et
- * l'ajout est retenté au prochain lancement (idempotent).
+ * l'ajout est retenté au prochain lancement (idempotent). `official` : le catalogue livré, dont
+ * le chargement a commencé en même temps que la lecture du disque.
  */
-async function withOfficialEntries(catalog: Catalog): Promise<Catalog> {
+async function withOfficialEntries(
+  catalog: Catalog,
+  official: Promise<readonly Destination[] | null>,
+): Promise<Catalog> {
   const state = await loadOfficialState();
   if (!state.ok) return catalog;
-  const official = await officialEntries().catch(() => null);
-  if (official === null) return catalog;
-  const merge = mergeOfficial(catalog, official, state.known);
+  const shipped = await official;
+  if (shipped === null) return catalog;
+  const merge = mergeOfficial(catalog, shipped, state.known);
   try {
     if (merge.added.length > 0) await saveCatalog(merge.catalog);
   } catch {
@@ -61,12 +65,14 @@ export function useCatalog() {
 
   useEffect(() => {
     void (async () => {
+      // Catalogue livré chargé et validé pendant la lecture du disque (aucune écriture ici).
+      const official = officialEntries().catch(() => null);
       const [cat] = await Promise.all([loadCatalog(loadSeed), initImages()]);
       if (!cat.ok) {
         setLoad({ status: 'error', message: formatValidationErrors(cat.errors, ' · ') });
         return;
       }
-      const catalog = await withOfficialEntries(cat.catalog);
+      const catalog = await withOfficialEntries(cat.catalog, official);
       catalogRef.current = catalog;
       setDestinations(catalog.destinations);
       setLoad({ status: 'ready' });

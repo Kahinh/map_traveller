@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { memo, useEffect, useRef, type ReactNode } from 'react';
 import type { LoadState } from '../app/useCatalog';
 import { useGridWindow } from '../app/useGridWindow';
 import type { FeedbackKind } from '../app/useCopyFeedback';
@@ -67,9 +67,10 @@ function Empty({ title, hint, children }: { title: string; hint?: string; childr
 /**
  * Grille de cartes à défilement vertical : états vides, fenêtrage (seules les rangées visibles
  * plus une marge sont dans le DOM) et mise à l'écran d'une carte enregistrée.
- * Les cartes sont mémoïsées : les gestionnaires reçus doivent être stables.
+ * Les cartes sont mémoïsées : les gestionnaires reçus doivent être stables. Mémoïsée elle aussi :
+ * le rendu urgent d'une frappe (champ de recherche) ne la re-rend pas.
  */
-export function CatalogGrid({
+export const CatalogGrid = memo(function CatalogGrid({
   id,
   load,
   hasDestinations,
@@ -149,4 +150,4 @@ export function CatalogGrid({
       </div>
     </main>
   );
-}
+});

@@ -31,7 +31,9 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'react', test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 2 },
-            { name: 'shared', minShareCount: 2, priority: 1 },
+            // JS seulement : une feuille partagée (app.css, commune à la fenêtre principale et à
+            // la fenêtre Farm) suivrait le JS commun jusque dans la palette.
+            { name: 'shared', test: /\.[cm]?[jt]sx?$/, minShareCount: 2, priority: 1 },
           ],
         },
       },

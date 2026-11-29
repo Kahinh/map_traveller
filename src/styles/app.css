@@ -1193,11 +1193,6 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* Coordonnées : chasse fixe partout où elles s'affichent. */
-.coords {
-  font-family: var(--mt-font-mono);
-}
-
 .farm-panel__issues {
   margin: 0 var(--mt-space-2) var(--mt-space-1);
   padding: var(--mt-space-1) var(--mt-space-2);

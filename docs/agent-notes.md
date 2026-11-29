@@ -22,6 +22,10 @@ Ce fichier garde la trace des frictions rencontrées pendant le développement, 
 
 ## Notes
 
+### 2026-11-29 — `outil-trompeur` — Feuille de la grille chargée par la palette, en production seulement
+Depuis la fenêtre Farm, app.css était importé par deux pages : le groupe `shared` de `vite.config.ts` l'emportait avec le JS commun, et `palette.html` chargeait la feuille de la grille (icône des vignettes décalée d'1 px). `npm run dev` ne découpe pas les paquets : invisible au contrôle habituel, trouvé en revue sur `dist/`.
+**Garde-fou :** groupe `shared` limité au JS ; farm.css importe app.css ; `scripts/bundle-budget.mjs` échoue si `palette.html` charge une autre feuille que la sienne (`npm run check:full`, CI).
+
 ### 2026-11-29 — `outil-trompeur` — Rust impossible à compiler dans le conteneur cloud
 Le toolchain épinglé `1.97.0` y est cassé (`cargo +stable` contourne), les dépôts Ubuntu répondaient 503 (pas de bibliothèques GTK pour `cargo test`), et `cargo check --target x86_64-pc-windows-msvc` échoue sur `ring` (compilateur C). Seul `rustfmt` a pu tourner.
 **Garde-fou :** aucun, à surveiller ; tout changement Rust fait ici est vérifié par la CI avant fusion (`npm run ci:watch`), et le dire dans le rapport.

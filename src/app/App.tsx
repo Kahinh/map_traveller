@@ -198,6 +198,8 @@ export function App() {
 
   const onToggleFavorite = useCallback((d: Destination) => toggleFavorite(d.id), [toggleFavorite]);
 
+  const onShowAll = useCallback(() => setView('all'), [setView]);
+
   const onEdit = useCallback((d: Destination) => openEditor(draftFromDestination(d)), [openEditor]);
 
   const onNew = useCallback(() => openEditor(emptyDraft(isCategory(view) ? view : undefined)), [openEditor, view]);
@@ -280,7 +282,7 @@ export function App() {
         view={view}
         query={deferredQuery}
         allMatches={allMatches}
-        onShowAll={() => setView('all')}
+        onShowAll={onShowAll}
         favorites={favorites}
         feedback={feedback}
         manageMode={manageMode}

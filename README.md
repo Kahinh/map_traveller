@@ -15,7 +15,7 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 ## Premiers pas
 
-1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (854 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
+1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (1 176 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
 2. Taper quelques lettres (`bijou`, `meriana`, `zaap bonta`…) : la grille se filtre aussitôt.
 3. **Clic gauche** sur une carte : la commande sans le `/zaap` initial est copiée. **Clic droit** : la commande complète.
 4. Dans le jeu, coller (`Ctrl+V`) dans le chat et valider.
@@ -141,18 +141,18 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 
 ## Catalogue livré
 
-854 destinations réelles, avec 233 images, **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)) : rien n'est saisi à la main.
+1 176 destinations réelles, avec 357 images, **générées** depuis les données extraites du client du jeu (publication `v6.0_3.7.13.17` de [dofus-sqlite](https://github.com/ledouxm/dofus-sqlite)) : rien n'est saisi à la main.
 
 | Onglet | Nombre | Contenu |
 |---|---:|---|
-| PNJ | 293 | temples de classe, banques, et les PNJ que les quêtes font rencontrer le plus souvent (au moins 3 quêtes : Mériana, Oto Mustam, Kerubim Crépin, le Maître des clefs…) |
+| PNJ | 615 | temples de classe, banques, les PNJ que les quêtes font rencontrer le plus souvent (au moins 3 quêtes : Mériana, Oto Mustam, Kerubim Crépin, le Maître des clefs…) et tous ceux des quêtes principales, des grandes quêtes et des quêtes d'entrée de zone, même pour une seule quête (Hibaba, Capitaine Kradoc, Pandiwan Kenobi…) |
 | Donjons | 126 | l'entrée de chaque donjon ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze est une carte à deux étapes |
 | Lieux-dits | 387 | hôtels des ventes, ateliers, Sanctuaire de l'Almanax, Tour des Voyageurs, Malles aux Trésors, Kolizéum, temples des guildes et des alliances, milices, bibliothèques, enclos ; tous les transports (bateaux, transporteurs, portails, diligences, foreuses…) |
 | Zaaps | 48 | un zaap par carte, commande `/zaap X Y` seule |
 
 - **Commande** : le zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible.
 - **Position d'un PNJ** : la carte où les objectifs de quête le font rencontrer le plus souvent. Un PNJ sans position connue ou dans un monde sans zaap n'est pas livré.
-- **Images** : les données du jeu n'ont pas de portrait de PNJ ; l'image est sa figurine ou le monstre de même nom quand il en existe un, sinon l'icône des quêtes. Les lieux-dits ont l'icône de leur repère sur la carte du jeu, les zaaps l'illustration du guide du jeu.
+- **Images** : les données du jeu n'ont pas de portrait de PNJ ; l'image est le monstre ou le compagnon de même nom, sa figurine, ou un monstre de même apparence exacte, quand il en existe un (environ un PNJ sur trois), sinon l'icône des quêtes. Les lieux-dits ont l'icône de leur repère sur la carte du jeu, les zaaps l'illustration du guide du jeu.
 - **Mise à jour** : les destinations ajoutées par une nouvelle version arrivent chez vous au premier lancement (voir [Vos données](#vos-données)).
 
 **Ces commandes n'ont pas été testées en jeu.** Le zaap choisi peut être de l'autre côté de la mer ou d'un obstacle : corrigez la carte dans le formulaire si besoin, votre version sera conservée.

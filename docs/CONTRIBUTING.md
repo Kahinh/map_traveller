@@ -57,8 +57,8 @@ Arborescence commentée : [CLAUDE.md, « Architecture »](../CLAUDE.md#architect
 
 1. Télécharger, depuis la publication citée en tête du générateur (dépôt dofus-sqlite), dans un dossier à part :
    - les fichiers JSON listés dans l'en-tête du générateur ;
-   - les archives d'images `images-item.zip`, `images-monster.zip`, `images-class.zip`, `images-job.zip`, `images-guidebook.zip` et `images-uidarkstone.zip`.
-2. `node --max-old-space-size=8000 scripts/catalog/build-official-catalog.mjs <dossier> <manifeste-images.json>` : écrit le catalogue et la liste des images à convertir (archive, membre, découpe éventuelle). Le journal liste les entrées écartées et pourquoi.
+   - les archives d'images `images-item.zip`, `images-monster.zip`, `images-companion.zip`, `images-class.zip`, `images-job.zip`, `images-guidebook.zip` et `images-uidarkstone.zip`, dans un dossier à part.
+2. `node --max-old-space-size=8000 scripts/catalog/build-official-catalog.mjs <dossier> <manifeste-images.json> <dossier des archives>` : écrit le catalogue et la liste des images à convertir (archive, membre, découpe éventuelle). Avec le dossier des archives, chaque image est vérifiée dans son archive (une image de PNJ absente fait passer à la source suivante). Le journal liste les entrées écartées et pourquoi.
 3. `python -I scripts/catalog/convert-images.py <manifeste-images.json> <dossier des archives> resources/images` (Pillow requis) : WebP de 256 px au plus, jamais agrandi.
 4. `npm run check` : `tests/officialCatalog.test.ts` recalcule chaque commande (zaap le plus proche puis `/travel`), vérifie qu'une image livrée sert à au moins une entrée, et simule la mise à jour d'une installation existante.
 

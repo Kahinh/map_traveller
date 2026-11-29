@@ -23,7 +23,7 @@ Ce fichier garde la trace des frictions rencontrées pendant le développement, 
 ## Notes
 
 ### 2026-11-29 — `non-vérifié` — Catégorie Zaap et PNJ de quête (catalogue livré)
-Les 43 nouveaux PNJ sont placés sur la carte où les objectifs de quête les font rencontrer le plus souvent, et le zaap choisi est le plus proche à vol d'oiseau : rien n'a été essayé en jeu (îles comme Nowel ou Vulkania jointes depuis un zaap du continent). Les sources demandées par l'utilisateur (dofuspourlesnoobs.com, refusé par le réseau de la session ; « projet de Huz », introuvable) n'ont pas été consultées. Les données du jeu n'ont pas de portrait de PNJ : 38 PNJ sur 43 ont l'icône générique des quêtes.
+Les 262 nouveaux PNJ (seuil de 3 quêtes, choisi par l'utilisateur) sont placés sur la carte où les objectifs de quête les font rencontrer le plus souvent, et le zaap choisi est le plus proche à vol d'oiseau : rien n'a été essayé en jeu (îles comme Nowel ou Vulkania jointes depuis un zaap du continent). Les sources demandées par l'utilisateur (dofuspourlesnoobs.com, refusé par le réseau de la session ; « projet de Huz », introuvable) n'ont pas été consultées. Les données du jeu n'ont pas de portrait de PNJ : plus de 230 des 262 nouveaux PNJ ont l'icône générique des quêtes ; les icônes d'objet « silhouette vide » sont écartées (`PLACEHOLDER_ICONS`).
 **Garde-fou :** `tests/officialCatalog.test.ts` (commandes recalculées, zaaps = référentiel, mise à jour d'une installation existante) ; le reste est à vérifier en jeu.
 
 ### 2026-11-20 — `correction-humaine` — Le jeu n'enchaîne pas plusieurs `/travel`

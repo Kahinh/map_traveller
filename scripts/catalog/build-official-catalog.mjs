@@ -356,7 +356,7 @@ hintEntries(
 // trouver. Un PNJ est retenu s'il figure dans au moins `MIN_NPC_QUESTS` quêtes distinctes ;
 // sa position est la carte la plus citée par ces objectifs (ex aequo : la plus petite carte).
 const NPC_OBJECTIVE_TYPES = new Set([1, 2, 3, 9, 12]);
-const MIN_NPC_QUESTS = 8;
+const MIN_NPC_QUESTS = 3;
 /** PNJ toujours retenus, avec l'image choisie avant cette sélection (identifiants livrés stables). */
 const NAMED_NPCS = new Map([
   [1901, ['kerubim-crepin', 157058]], // figurine Kerubim Crépin
@@ -398,11 +398,13 @@ for (const m of monsters.values()) {
   const key = fold(t.trim());
   if (!monsterByName.has(key) || m.id < monsterByName.get(key).id) monsterByName.set(key, m);
 }
+/** Icônes d'objet qui ne montrent qu'une silhouette vide (pas d'illustration) : écartées. */
+const PLACEHOLDER_ICONS = new Set([32154, 32159]);
 function npcImage(npc, name) {
   const named = NAMED_NPCS.get(npc);
   if (named) return itemImage(named[0], named[1]);
   const item = itemByName.get(fold(name));
-  if (item) return itemImage(`pnj-${slug(name)}`, item.iconId);
+  if (item && !PLACEHOLDER_ICONS.has(item.iconId)) return itemImage(`pnj-${slug(name)}`, item.iconId);
   const monster = monsterByName.get(fold(name));
   if (monster) return image(`pnj-${slug(name)}`, 'images-monster.zip', `2x/${monster.gfxId}.png`);
   return image('pnj', 'images-uidarkstone.zip', 'hints/questPrincipale.png');

@@ -23,13 +23,13 @@ describe('catalogue livré', () => {
   it('est valide, au schéma 4, avec des identifiants livrés stables', () => {
     expect(checked.ok).toBe(true);
     expect(seed.schemaVersion).toBe(4);
-    expect(destinations.length).toBeGreaterThan(400);
+    expect(destinations.length).toBeGreaterThan(600);
     for (const d of destinations) expect(d.id).toMatch(/^officiel-[a-z0-9-]+$/);
   });
 
   it('couvre PNJ, donjons, lieux (HDV, ateliers) et zaaps', () => {
     const count = (c: string) => destinations.filter((d) => d.category === c).length;
-    expect(count('npc')).toBeGreaterThan(60);
+    expect(count('npc')).toBeGreaterThan(250);
     expect(count('zaap')).toBe(DEFAULT_ZAAPS.zaaps.length);
     expect(count('dungeon')).toBeGreaterThan(100);
     expect(count('place')).toBeGreaterThan(150);
@@ -87,6 +87,7 @@ describe('catalogue livré', () => {
     expect(new Set(npcs.map((d) => d.name)).size).toBe(npcs.length);
     for (const id of ['officiel-pnj-1901', 'officiel-pnj-914']) expect(npcs.some((d) => d.id === id), id).toBe(true);
     expect(npcs.find((d) => d.id === 'officiel-pnj-2205')?.name).toBe('Mériana');
+    expect(npcs.find((d) => d.id === 'officiel-pnj-813')?.name).toBe('Maître des clefs');
   });
 
   it('deux étapes : entrée par zaap, puis un /travel dans l\'autre monde', () => {

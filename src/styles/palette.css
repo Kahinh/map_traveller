@@ -234,6 +234,11 @@ button {
   object-fit: cover;
 }
 
+/* Pictogramme : entier, jamais rogné. */
+.palette__thumb .card__img.is-icon {
+  object-fit: contain;
+}
+
 .palette__thumb .card__placeholder {
   position: absolute;
   inset: 0;
@@ -294,7 +299,9 @@ button {
 
 /* Aperçu de ce qu'Entrée copiera (texte brut, tronqué à l'affichage seulement). */
 .palette__preview {
-  flex: 0 1 38%;
+  /* Largeur du texte, 38 % au plus : un titre long garde la place qu'une commande courte laisse. */
+  flex: 0 0 auto;
+  max-width: 38%;
   min-width: 0;
   text-align: right;
   font-family: var(--mt-font-mono);

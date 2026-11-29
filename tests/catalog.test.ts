@@ -49,24 +49,47 @@ describe('validation du catalogue (invariant 5)', () => {
     expect(r.ok && r.catalog.destinations[0]?.command).toBe(command);
   });
 
-  it('le seed livré est au schéma 3 et contient un exemple deux étapes', () => {
+  it('le seed livré est au schéma 4 et contient un exemple deux étapes', () => {
     const r = validateCatalog(seed);
     expect(r.ok && r.catalog.schemaVersion).toBe(SCHEMA_VERSION);
-    expect(seed.schemaVersion).toBe(3);
+    expect(seed.schemaVersion).toBe(4);
     expect(r.ok && r.catalog.destinations.some((d) => d.twoStep)).toBe(true);
   });
 
-  it('catalogue v2 sans les nouveaux champs : valide, twoStep faux, command2 vide, sortie en v3', () => {
+  it('catalogue v2 sans les nouveaux champs : valide, twoStep faux, command2 vide, sortie au schéma courant', () => {
     const r = validateCatalog({
       schemaVersion: 2,
       destinations: [{ id: 'a', name: 'A', category: 'dungeon', command: '/travel 1 1' }],
     });
     expect(r.ok).toBe(true);
     if (r.ok) {
-      expect(r.catalog.schemaVersion).toBe(3);
+      expect(r.catalog.schemaVersion).toBe(SCHEMA_VERSION);
       expect(r.catalog.destinations[0]?.twoStep).toBe(false);
       expect(r.catalog.destinations[0]?.command2).toBe('');
     }
+  });
+
+  it('schéma 4 : catégorie zaap acceptée ; un catalogue v3 reste lisible, sortie en v4', () => {
+    expect(SCHEMA_VERSION).toBe(4);
+    const v3 = validateCatalog({
+      schemaVersion: 3,
+      destinations: [{ id: 'a', name: 'A', category: 'place', command: '/travel 1 1' }],
+    });
+    expect(v3.ok && v3.catalog.schemaVersion).toBe(4);
+    const zaap = validateCatalog({
+      schemaVersion: 4,
+      destinations: [{ id: 'z', name: 'Z', category: 'zaap', command: '/zaap 1 1' }],
+    });
+    expect(zaap.ok && zaap.catalog.destinations[0]?.category).toBe('zaap');
+    expect(zaap.ok && zaap.catalog.destinations[0]?.command).toBe('/zaap 1 1');
+  });
+
+  it('zaap : pas de trajet en deux étapes', () => {
+    const r = validateCatalog({
+      schemaVersion: 4,
+      destinations: [{ id: 'z', name: 'Z', category: 'zaap', command: '/zaap 1 1', twoStep: true, command2: '/travel 2 2' }],
+    });
+    expect(r.ok).toBe(false);
   });
 
   it('twoStep et command2 de mauvais type : erreur avec le bon chemin', () => {

@@ -179,6 +179,7 @@ describe('catégories', () => {
     dest('antre', 'Antre fictive', { category: 'dungeon' }),
     dest('colline', 'Colline', { category: 'place' }),
     dest('garde', 'Garde fictif', { category: 'npc' }),
+    dest('arche', 'Arche fictive', { category: 'zaap' }),
   ];
 
   it('une simple inclusion ne suffit pas : « on » et « jon » ne ramènent pas les donjons, « di » pas les lieux-dits', () => {
@@ -186,6 +187,13 @@ describe('catégories', () => {
     expect(search('jon', new Map(), list)).toEqual([]);
     expect(ids(filterDestinations(list, 'all', 'on', new Set()))).toEqual([]);
     expect(search('di', new Map(), list)).toEqual([]);
+  });
+
+  it('« zaap », « zaaps » et « za » désignent les zaaps ; une seule lettre, non', () => {
+    expect(search('zaap', new Map(), list)).toEqual(['arche']);
+    expect(search('zaaps', new Map(), list)).toEqual(['arche']);
+    expect(search('za', new Map(), list)).toEqual(['arche']);
+    expect(search('z', new Map(), list)).toEqual([]);
   });
 
   it('« dit », « lieu-dit » et « lieux-dits » désignent les lieux-dits', () => {

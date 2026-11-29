@@ -22,6 +22,8 @@
 //! - Après chaque `save_store` réussi, `store:changed` est émis vers la seule palette : elle relit
 //!   le fichier et reconstruit son index pendant qu'elle est masquée (issue n°24).
 
+use std::collections::HashSet;
+use std::ffi::OsString;
 use std::fs::{self, File};
 use std::io::{self, ErrorKind, Write};
 use std::path::{Path, PathBuf};
@@ -251,10 +253,28 @@ fn needs_bundled_copy(target: &Path) -> bool {
     }
 }
 
+/// Noms des fichiers de `dest` à laisser tels quels (même règle que `needs_bundled_copy`), en une
+/// seule lecture du dossier plutôt qu'un appel par image livrée à chaque lancement. `None` si le
+/// dossier ne se lit pas : chaque image est alors examinée à part.
+fn kept_names(dest: &Path) -> Option<HashSet<OsString>> {
+    let entries = fs::read_dir(dest).ok()?;
+    Some(
+        entries
+            .flatten()
+            .filter(|e| match e.metadata() {
+                Ok(meta) => !meta.is_file() || meta.len() > 0,
+                Err(_) => true,
+            })
+            .map(|e| e.file_name())
+            .collect(),
+    )
+}
+
 /// Copie dans `dest` les images de `src` qui y manquent (`needs_bundled_copy`). Ne remplace
 /// jamais un fichier non vide. Renvoie le nombre de fichiers copiés.
 fn copy_missing_images(src: &Path, dest: &Path) -> Result<usize, String> {
     let entries = fs::read_dir(src).map_err(|e| format!("Lecture de {} impossible : {e}", src.display()))?;
+    let kept = kept_names(dest);
     let mut copied = 0;
     for entry in entries.flatten() {
         let name = entry.file_name();
@@ -263,7 +283,11 @@ fn copy_missing_images(src: &Path, dest: &Path) -> Result<usize, String> {
             continue;
         }
         let target = dest.join(name);
-        if !needs_bundled_copy(&target) {
+        let skip = match &kept {
+            Some(kept) => kept.contains(entry.file_name().as_os_str()),
+            None => !needs_bundled_copy(&target),
+        };
+        if skip {
             continue;
         }
         // Jamais d'image tronquée sous son vrai nom (images livrées : quelques Ko chacune). Pas de

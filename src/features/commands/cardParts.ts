@@ -70,6 +70,47 @@ export function partVariants(part: CardPart): CopyVariant[] {
   ];
 }
 
+/**
+ * Carte Zaap (catégorie `zaap`) : sa commande EST le trajet vers le zaap. Elle se copie telle
+ * quelle, clic gauche comme clic droit, sans variante : retirer le `/zaap` initial n'y aurait
+ * aucun sens. Seul endroit de la règle.
+ */
+export function isZaapCard(d: Pick<Destination, 'category'>): boolean {
+  return d.category === 'zaap';
+}
+
+/** Texte à copier pour une zone d'une carte : `partCommand`, sauf carte Zaap (commande intégrale). */
+export function cardPartCommand(d: Pick<Destination, 'category'>, part: CardPart, button: ClickButton): string | null {
+  return partCommand(part, isZaapCard(d) ? 'right' : button);
+}
+
+/** Variantes d'une zone d'une carte : `partVariants`, sauf carte Zaap (une seule, la commande intégrale). */
+export function cardPartVariants(d: Pick<Destination, 'category'>, part: CardPart): CopyVariant[] {
+  if (!isZaapCard(d)) return partVariants(part);
+  const full = partCommand(part, 'right');
+  return full === null ? [] : [{ kind: 'withZaap', text: full }];
+}
+
+/**
+ * Bouton équivalent à `Entrée` (recherche de la fenêtre principale) : le clic gauche, sauf si
+ * seul le clic droit copie quelque chose (commande réduite à un `/zaap`, comme la palette).
+ */
+export function enterButton(d: Pick<Destination, 'category'>, part: CardPart): ClickButton {
+  return cardPartCommand(d, part, 'left') === null && cardPartCommand(d, part, 'right') !== null ? 'right' : 'left';
+}
+
+/**
+ * Ce que disent les clics d'une zone, pour son infobulle : deux variantes (`both`), seul le clic
+ * droit copie (`rightOnly` : `/zaap` seul hors carte Zaap), ou un même texte des deux clics (`same`).
+ */
+export type ClickHint = 'both' | 'rightOnly' | 'same';
+
+export function clickHint(d: Pick<Destination, 'category'>, part: CardPart | undefined): ClickHint {
+  const variants = part ? cardPartVariants(d, part) : [];
+  if (variants.length === 2) return 'both';
+  return variants[0]?.kind === 'withZaap' && !isZaapCard(d) ? 'rightOnly' : 'same';
+}
+
 /** Variantes dans l'ordre d'affichage : la variante préférée d'abord quand il y en a deux. */
 export function orderVariants<T extends { kind: string }>(variants: readonly T[], preferred: VariantKind): T[] {
   if (variants.length !== 2 || variants[0]?.kind === preferred) return [...variants];

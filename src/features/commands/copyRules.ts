@@ -1,5 +1,6 @@
 /**
- * Règles de copie des destinations classiques (PNJ, Donjons, Lieux-dits).
+ * Règles de copie des destinations classiques (PNJ, Donjons, Lieux-dits ; une carte Zaap copie
+ * sa commande intégrale des deux clics, voir `cardPartCommand`).
  * Invariants 1 et 2 de `CLAUDE.md`. Fonctions pures : aucun accès système.
  *
  * Le champ `command` est la source de vérité : texte brut saisi par l'utilisateur,

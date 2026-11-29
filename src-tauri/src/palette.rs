@@ -27,7 +27,7 @@ use tauri::{
     App, AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, WebviewWindow, WebviewWindowBuilder, Window,
 };
 
-use crate::{spawn_logged, window_config};
+use crate::{set_webview_visible, spawn_logged, window_config};
 
 /// Libellé de la fenêtre : cible des capabilities (`capabilities/palette.json`) et exclue
 /// du plugin qui mémorise la position des fenêtres.
@@ -114,25 +114,6 @@ pub fn on_close_requested(window: &Window) {
         eprintln!("{e}");
     }
 }
-
-/// Met la WebView au repos (ou la réveille) : WebView2 cesse de peindre et d'animer une page
-/// invisible. Sans objet hors Windows.
-#[cfg(windows)]
-fn set_webview_visible(window: &WebviewWindow, visible: bool) {
-    let result = window.with_webview(move |webview| {
-        // SAFETY : appel COM sur le contrôleur WebView2 de cette fenêtre, que Tauri exécute sur
-        // le fil de l'interface, propriétaire du contrôleur.
-        if let Err(e) = unsafe { webview.controller().SetIsVisible(visible) } {
-            eprintln!("Visibilité de la WebView de la palette non modifiée : {e}");
-        }
-    });
-    if let Err(e) = result {
-        eprintln!("WebView de la palette inaccessible : {e}");
-    }
-}
-
-#[cfg(not(windows))]
-fn set_webview_visible(_window: &WebviewWindow, _visible: bool) {}
 
 /// Crée la palette, masquée, si elle n'existe pas encore. Appelée dans `setup` (fil principal,
 /// avant la boucle d'événements). Un échec n'empêche pas le démarrage ; la palette sera alors

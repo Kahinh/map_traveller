@@ -6,7 +6,8 @@
  * Source : publication `v6.0_3.7.13.17` de github.com/ledouxm/dofus-sqlite (fichiers JSON par
  * classe de données et `i18n_fr.json`). Fichiers attendus dans <dossier> :
  *   dungeonsdata, hintsdata, mapsinformationdata, subareasdata, areasdata, worldmapsdata,
- *   jobsdata, breedsdata, monstersdata, questobjectivesdata, npcsdata, i18n_fr (.json)
+ *   jobsdata, breedsdata, monstersdata, questobjectivesdata, queststepsdata, npcsdata, itemsdata,
+ *   i18n_fr (.json)
  *
  * Usage : node scripts/catalog/build-official-catalog.mjs <dossier> [sortie-du-manifeste-images]
  *
@@ -18,9 +19,12 @@
  * taper sur place. Un donjon d'un autre monde dont l'entrée est marquée sur la carte du Monde
  * des Douze devient une carte à deux étapes : l'entrée, puis le donjon dans ce monde.
  *
+ * Zaaps : une entrée par zaap du référentiel `resources/zaaps.json`, sa commande telle quelle
+ * (catégorie `zaap`, aucun `/travel`).
+ *
  * Les images ne sont pas fabriquées ici : le manifeste dit, pour chaque fichier `images/…`,
- * quelle archive `images-*.zip` de la même publication et quel membre convertir
- * (`scripts/catalog/convert-images.py`).
+ * quelle archive `images-*.zip` de la même publication et quel membre convertir, et
+ * éventuellement quelle partie en garder (`crop`) (`scripts/catalog/convert-images.py`).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -92,7 +96,8 @@ function place(subAreaId) {
 /** Monde des zaaps d'une position d'intérieur : celui de sa zone (Incarnam), sinon les Douze. */
 const indoorWorld = (subAreaId) => (place(subAreaId).area === 'Incarnam' ? 'incarnam' : 'douze');
 
-const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+// Même collateur que l'application (`src/features/shared/collator.ts`) : même départage des ex aequo.
+const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
 const compareIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 function nearestZaap(world, x, y) {
   const list = zaaps
@@ -111,11 +116,14 @@ function trip(world, x, y) {
 }
 
 const images = {};
-function image(name, archive, member) {
+/** `crop` (facultatif) : [gauche, haut, droite, bas] en pixels du membre, la partie gardée. */
+function image(name, archive, member, crop) {
   const file = `images/${name}.webp`;
   const known = images[file];
-  if (known && (known.archive !== archive || known.member !== member)) throw new Error(`Image ${file} en conflit`);
-  images[file] = { archive, member };
+  if (known && (known.archive !== archive || known.member !== member || String(known.crop) !== String(crop))) {
+    throw new Error(`Image ${file} en conflit`);
+  }
+  images[file] = crop ? { archive, member, crop } : { archive, member };
   return file;
 }
 const itemImage = (name, iconId) => image(name, 'images-item.zip', `2x/${iconId}.png`);
@@ -131,6 +139,9 @@ const unique = (list, except = []) => {
   const seen = new Set(except.map(fold));
   return list.filter((s) => s && !seen.has(fold(s)) && seen.add(fold(s)));
 };
+/** Tags d'un lieu : `tags`, puis sa sous-zone, sans répéter la zone (champ à part) ni le nom. */
+const placeTags = (tags, where, name = '') => unique([...tags, where.subarea], [where.area, name]);
+const skipped = [];
 
 /** Ville ou région affichée dans le nom : la région pour les capitales, sinon la sous-zone. */
 const CITY_AREAS = new Set(['Bonta', 'Brâkmar', 'Astrub', 'Incarnam']);
@@ -144,14 +155,26 @@ function hintTarget(h) {
 
 /**
  * Lieux marqués sur la carte du jeu (une entrée par indice). Plusieurs lieux de même nom au même
- * endroit (même étiquette) sont distingués par leurs coordonnées.
+ * endroit (même étiquette) sont distingués par leurs coordonnées ; deux repères de même nom aux
+ * mêmes coordonnées ne font qu'une entrée (le premier).
  */
 function hintEntries(list, make) {
+  const seen = new Set();
   const entries = list
     .map((h) => ({ h, where: place(h.subareaId), target: hintTarget(h) }))
     .filter((e) => {
-      if (!e.target) skipped.push(`${text(e.h.nameId)} (monde ${e.h.worldMapId}, ${e.h.x},${e.h.y}) : monde sans zaap`);
-      return e.target;
+      const name = text(e.h.nameId);
+      if (!e.target) {
+        skipped.push(`${name} (monde ${e.h.worldMapId}, ${e.h.x},${e.h.y}) : monde sans zaap`);
+        return false;
+      }
+      const key = `${fold(name)}|${e.target.world}|${e.target.x},${e.target.y}`;
+      if (seen.has(key)) {
+        skipped.push(`${name} (${e.h.id}) : même lieu qu'un repère déjà retenu`);
+        return false;
+      }
+      seen.add(key);
+      return true;
     });
   const count = new Map();
   for (const e of entries) {
@@ -165,14 +188,8 @@ function hintEntries(list, make) {
   }
 }
 
-const skipped = [];
-
 // --- Donjons ---------------------------------------------------------------------------------
-const monsters = byId(
-  readJson(join(dir, 'monstersdata.json'))
-    .references.RefIds.map((r) => r.data)
-    .map(({ id, nameId, gfxId }) => ({ id, nameId, gfxId })),
-);
+const monsters = byId(records('monstersdata').map(({ id, nameId, gfxId }) => ({ id, nameId, gfxId })));
 const dungeonHints = new Map(hints.filter((h) => h.categoryId === HINT.dungeons).map((h) => [fold(text(h.nameId)), h]));
 
 for (const d of records('dungeonsdata')) {
@@ -197,15 +214,14 @@ for (const d of records('dungeonsdata')) {
   let twoStep = null;
   let zone = where.area;
   const world = ZAAP_WORLD.get(entrance.worldMap);
+  const h = hint && hintTarget(hint);
   if (world) {
     command = trip(world, entrance.posX, entrance.posY);
   } else if (entrance.worldMap === INDOOR) {
-    const h = hint && hintTarget(hint);
     command = h ? trip(h.world, h.x, h.y) : trip(indoorWorld(entrance.subAreaId), entrance.posX, entrance.posY);
   } else {
     // Donjon dans un autre monde : son entrée sur la carte des Douze, s'il y en a une.
     const inside = `/travel ${entrance.posX} ${entrance.posY}`;
-    const h = hint && hintTarget(hint);
     const worldName = text(worldmaps.get(entrance.worldMap).nameId);
     zone = worldName;
     if (h) {
@@ -254,7 +270,7 @@ hintEntries(
       category: 'place',
       zone: where.area,
       aliases: [full],
-      tags: unique(['hôtel de vente', where.subarea]),
+      tags: placeTags(['hôtel de vente'], where),
       image: itemImage(`hdv-${slug(kind)}`, icon),
       command,
     };
@@ -273,19 +289,20 @@ hintEntries(
   (h, where, at, command) => {
     const full = text(h.nameId);
     const plural = full.replace(/^Atelier des /, '');
+    const short = full.replace(/^Atelier (des |d')/, '');
     const job = jobs.find((j) => fold(`${j.name}s`) === fold(plural));
     let img;
     if (job) img = image(`metier-${slug(job.name)}`, 'images-job.zip', `2x/${job.iconId}.png`);
-    else if (WORKSHOP_ICON[full]) img = itemImage(`atelier-${slug(full.replace(/^Atelier (des |d')/, ''))}`, WORKSHOP_ICON[full]);
+    else if (WORKSHOP_ICON[full]) img = itemImage(`atelier-${slug(short)}`, WORKSHOP_ICON[full]);
     else throw new Error(`Atelier sans image : ${full}`);
     return {
       id: `officiel-atelier-${h.id}`,
       // Nom court (la carte n'en montre que deux lignes) : le métier, puis le lieu.
-      name: `${job ? job.name : capitalize(full.replace(/^Atelier (des |d')/, ''))} · ${at}`,
+      name: `${job ? job.name : capitalize(short)} · ${at}`,
       category: 'place',
       zone: where.area,
       aliases: [full],
-      tags: unique(['atelier', where.subarea]),
+      tags: placeTags(['atelier'], where),
       image: img,
       command,
     };
@@ -307,7 +324,7 @@ hintEntries(
       category: 'npc',
       zone: where.area,
       aliases: [breed.name, 'maître de classe'],
-      tags: unique(['temple de classe', where.subarea]),
+      tags: placeTags(['temple de classe'], where, full),
       image: image(`temple-${slug(breed.name)}`, 'images-class.zip', `godsOmega/LevelUp${breed.id}.png`),
       command,
     };
@@ -324,7 +341,7 @@ hintEntries(
     category: 'npc',
     zone: where.area,
     aliases: ['banquier'],
-    tags: unique(['banque', where.subarea]),
+    tags: placeTags(['banque'], where),
     image: itemImage('banque', 100056), // Sac de Kamas
     command,
   }),
@@ -334,51 +351,190 @@ hintEntries(
   (h, where, _at, command) => ({
     id: 'officiel-almanax',
     name: "Sanctuaire de l'Almanax",
-    category: 'npc',
+    // Un lieu (livré en PNJ jusqu'à la 1.2.0 : une installation existante garde sa carte).
+    category: 'place',
     zone: where.area,
     aliases: ['almanax', 'offrande'],
-    tags: unique(['almanax', where.subarea]),
+    tags: placeTags(['almanax'], where),
     image: itemImage('almanax', 23018), // Dolmanax
     command,
   }),
 );
 
-// PNJ nommés : la carte où les objectifs de quête les font rencontrer (la plus citée).
+// PNJ de quête : ceux que les quêtes font rencontrer le plus souvent. Un objectif « Aller voir »,
+// « Montrer à », « Ramener à », « Retourner voir » ou « Rapporter une âme à » (types 1, 2, 3, 9,
+// 12 de `questobjectivetypesdata`) désigne le PNJ par `parameter0` et dit sur quelle carte le
+// trouver. Un PNJ est retenu s'il figure dans au moins `MIN_NPC_QUESTS` quêtes distinctes ;
+// sa position est la carte la plus citée par ces objectifs (ex aequo : la plus petite carte).
+const NPC_OBJECTIVE_TYPES = new Set([1, 2, 3, 9, 12]);
+const MIN_NPC_QUESTS = 3;
+const QUEST_NPC_ORDER = 20;
+/** PNJ toujours retenus, avec l'image choisie avant cette sélection (identifiants livrés stables). */
+const NAMED_NPCS = new Map([
+  [1901, ['kerubim-crepin', 157058]], // figurine Kerubim Crépin
+  [914, ['otomai', 23030]], // Offrande d'Otomaï
+]);
+
 const objectives = records('questobjectivesdata');
-const npcNames = new Map(records('npcsdata').map((n) => [n.id, n.nameId]));
-const NAMED_NPCS = [
-  { npc: 1901, image: ['kerubim-crepin', 157058] }, // figurine Kerubim Crépin
-  { npc: 914, image: ['otomai', 23030] }, // Offrande d'Otomaï
-];
-for (const { npc, image: [file, icon] } of NAMED_NPCS) {
-  const count = new Map();
-  for (const o of objectives) {
-    if (o.parameters.parameter0 !== npc || !o.mapId) continue;
-    count.set(o.mapId, (count.get(o.mapId) ?? 0) + 1);
+const questOfStep = new Map(records('queststepsdata').map((st) => [st.id, st.questId]));
+const npcRecords = byId(records('npcsdata').map(({ id, nameId }) => ({ id, nameId })));
+const npcQuests = new Map();
+const npcMaps = new Map();
+for (const o of objectives) {
+  if (!NPC_OBJECTIVE_TYPES.has(o.typeId)) continue;
+  const npc = o.parameters.parameter0;
+  if (!npcRecords.has(npc)) continue;
+  if (!npcQuests.has(npc)) npcQuests.set(npc, new Set());
+  npcQuests.get(npc).add(questOfStep.get(o.stepId) ?? `étape ${o.stepId}`);
+  if (!o.mapId) continue;
+  if (!npcMaps.has(npc)) npcMaps.set(npc, new Map());
+  const count = npcMaps.get(npc);
+  count.set(o.mapId, (count.get(o.mapId) ?? 0) + 1);
+}
+
+/**
+ * Image d'un PNJ (les données extraites n'ont pas de portrait) : l'objet qui porte exactement son
+ * nom (sa figurine), sinon le monstre qui porte exactement son nom, sinon l'icône des quêtes.
+ */
+/** Par nom normalisé, l'enregistrement de plus petit identifiant (noms sans texte ignorés). */
+function firstByName(list) {
+  const byName = new Map();
+  for (const r of list) {
+    const t = i18n[String(r.nameId)];
+    if (typeof t !== 'string') continue;
+    const key = fold(t.trim());
+    if (!byName.has(key) || r.id < byName.get(key).id) byName.set(key, r);
   }
-  const best = [...count.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+  return byName;
+}
+const itemByName = firstByName(records('itemsdata').map(({ id, nameId, iconId }) => ({ id, nameId, iconId })));
+const monsterByName = firstByName(monsters.values());
+/** Icônes d'objet qui ne montrent qu'une silhouette vide (pas d'illustration) : écartées. */
+const PLACEHOLDER_ICONS = new Set([32154, 32159]);
+function npcImage(npc, name) {
+  const named = NAMED_NPCS.get(npc);
+  if (named) return itemImage(named[0], named[1]);
+  const item = itemByName.get(fold(name));
+  if (item && !PLACEHOLDER_ICONS.has(item.iconId)) return itemImage(`pnj-${slug(name)}`, item.iconId);
+  const monster = monsterByName.get(fold(name));
+  if (monster) return image(`pnj-${slug(name)}`, 'images-monster.zip', `2x/${monster.gfxId}.png`);
+  return image('pnj', 'images-uidarkstone.zip', 'hints/questPrincipale.png');
+}
+
+const npcCandidates = [...npcQuests.entries()]
+  .map(([npc, quests]) => ({ npc, quests: quests.size, name: text(npcRecords.get(npc).nameId) }))
+  .filter((c) => c.quests >= MIN_NPC_QUESTS || NAMED_NPCS.has(c.npc))
+  // Plusieurs PNJ de même nom : celui des quêtes les plus nombreuses (puis le plus petit identifiant).
+  .sort((a, b) => b.quests - a.quests || a.npc - b.npc);
+const npcNamesTaken = new Set();
+for (const { npc, name, quests } of npcCandidates) {
+  const best = [...(npcMaps.get(npc) ?? new Map()).entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
   const map = best && maps.get(best[0]);
-  if (!map) throw new Error(`Position du PNJ ${npc} introuvable`);
+  if (!map) {
+    if (NAMED_NPCS.has(npc)) throw new Error(`Position du PNJ ${npc} introuvable`);
+    skipped.push(`PNJ ${name} (${npc}, ${quests} quêtes) : aucune carte`);
+    continue;
+  }
   const world = ZAAP_WORLD.get(map.worldMap) ?? (map.worldMap === INDOOR ? indoorWorld(map.subAreaId) : null);
-  if (!world) throw new Error(`PNJ ${npc} hors des mondes des zaaps`);
+  if (!world) {
+    if (NAMED_NPCS.has(npc)) throw new Error(`PNJ ${npc} hors des mondes des zaaps`);
+    skipped.push(`PNJ ${name} (${npc}, ${quests} quêtes) : monde ${map.worldMap} sans zaap`);
+    continue;
+  }
+  if (npcNamesTaken.has(fold(name))) {
+    skipped.push(`PNJ ${name} (${npc}, ${quests} quêtes) : nom déjà retenu`);
+    continue;
+  }
+  npcNamesTaken.add(fold(name));
   const where = place(map.subAreaId);
-  const name = text(npcNames.get(npc));
   add({
     id: `officiel-pnj-${npc}`,
     name,
     category: 'npc',
+    // PNJ de quête après les temples, banques et PNJ nommés (ordre d'affichage, puis du nom).
+    ...(NAMED_NPCS.has(npc) ? {} : { sortOrder: QUEST_NPC_ORDER }),
     zone: where.area,
-    tags: unique(['pnj', where.subarea]),
-    image: itemImage(file, icon),
+    tags: placeTags(['pnj'], where, name),
+    image: npcImage(npc, name),
     command: trip(world, map.posX, map.posY),
   });
 }
 
+// --- Lieux-dits : transports et lieux publics ------------------------------------------------
+// Repères de la carte du jeu, par icône (`gfx` de `hintsdata`, même icône que sur la carte :
+// `hints/<gfx>.png`). Transports : toute la catégorie des transports, sauf les zaaps (catégorie
+// à part). Lieux publics : une sélection ; sont laissés de côté les tavernes, attitudes, sorts,
+// mini-jeux et passages entre deux cartes voisines.
+const HINT_TRANSPORT = 9;
+const PUBLIC_PLACES = new Map([
+  [443, { tag: 'voyageurs' }], // Tour des Voyageurs, avant-postes
+  [444, { tag: 'chasse au trésor', aliases: ['chasse au trésor', 'chasses aux trésors'] }], // Malle aux Trésors
+  [429, { tag: 'kolizéum', aliases: ['koli', 'kolizéum'] }],
+  [405, { tag: 'guilde' }], // Temple des guildes
+  [476, { tag: 'guilde' }], // Hall de guilde
+  [437, { tag: 'alliance' }], // Temple des alliances
+  [418, { tag: 'métiers' }], // Hôtel des métiers
+  [407, { tag: 'milice' }], // Milice, Shérif
+  [406, { tag: 'kanojedo' }],
+  [414, { tag: 'dojo' }],
+  [416, { tag: 'édifice' }], // Tour des ordres, Hôtel de ville, palais
+  [417, { tag: 'bibliothèque' }], // Bibliothèque, Tour des archives
+  [411, { tag: 'arène' }],
+  [403, { tag: 'église', aliases: ['mariage'] }],
+  [419, { tag: 'enclos', aliases: ['élevage'] }],
+]);
+const ZAAP_GFX = 410;
+/** Icônes absentes des images extraites : celle d'un repère voisin (475 Portail vers la Source → 447 portail). */
+const GFX_FALLBACK = new Map([[475, 447]]);
+const placeHints = hints.filter(
+  (h) => (h.categoryId === HINT_TRANSPORT && h.gfx !== ZAAP_GFX) || (h.categoryId === HINT.misc && PUBLIC_PLACES.has(h.gfx)),
+);
+/** Nombre de repères de chaque nom (dans les mondes des zaaps) : un nom répété prend son lieu. */
+const placeNameCount = new Map();
+for (const h of placeHints) {
+  if (!hintTarget(h)) continue;
+  const n = fold(text(h.nameId));
+  placeNameCount.set(n, (placeNameCount.get(n) ?? 0) + 1);
+}
+hintEntries(placeHints, (h, where, at, command) => {
+  const full = text(h.nameId);
+  const transport = h.categoryId === HINT_TRANSPORT;
+  const extra = PUBLIC_PLACES.get(h.gfx);
+  const gfx = GFX_FALLBACK.get(h.gfx) ?? h.gfx;
+  return {
+    id: `officiel-lieu-${h.id}`,
+    name: placeNameCount.get(fold(full)) > 1 ? `${full} · ${at}` : full,
+    category: 'place',
+    zone: where.area,
+    aliases: unique(extra?.aliases ?? [], [full]),
+    tags: placeTags([transport ? 'transport' : extra.tag], where, full),
+    image: image(`lieu-${gfx}`, 'images-uidarkstone.zip', `hints/${gfx}.png`),
+    command,
+  };
+});
+
+// --- Zaaps -----------------------------------------------------------------------------------
+// Une carte par zaap du référentiel : sa commande telle quelle, sans /travel. Illustration : le
+// zaap (moitié haute) de l'image « moyens de transport » du guide du jeu.
+const zaapImage = image('zaap', 'images-guidebook.zip', 'moyendetransport_zaap-200x400.png', [0, 0, 200, 200]);
+const worldNames = new Map(zaapFile.worlds.map((w) => [w.id, w.name]));
+for (const z of zaaps) {
+  add({
+    id: `officiel-${z.id}`,
+    name: z.name,
+    category: 'zaap',
+    zone: z.zone,
+    tags: unique([z.world === 'douze' ? '' : worldNames.get(z.world)], [z.zone]),
+    image: zaapImage,
+    command: z.command,
+  });
+}
+
 // --- Écriture --------------------------------------------------------------------------------
-const order = { npc: 0, dungeon: 1, place: 2, farm: 3 };
+const order = { npc: 0, dungeon: 1, place: 2, zaap: 3, farm: 4 };
 destinations.sort((a, b) => order[a.category] - order[b.category] || a.sortOrder - b.sortOrder || collator.compare(a.name, b.name));
 
-const catalog = { schemaVersion: 3, destinations };
+const catalog = { schemaVersion: 4, destinations };
 writeFileSync(join(ROOT, 'resources/catalog.seed.json'), `${JSON.stringify(catalog, null, 2)}\n`);
 writeFileSync(manifestPath, `${JSON.stringify({ dataVersion: DATA_VERSION, images }, null, 2)}\n`);
 

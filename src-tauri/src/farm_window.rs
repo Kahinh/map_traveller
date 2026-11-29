@@ -16,7 +16,7 @@ use std::sync::{Mutex, PoisonError};
 
 use tauri::{AppHandle, Emitter, Manager, WebviewWindow, WebviewWindowBuilder, Window};
 
-use crate::{spawn_logged, window_config};
+use crate::{set_webview_visible, spawn_logged, window_config};
 
 /// Libellé de la fenêtre : cible de sa capability (`capabilities/farm.json`).
 pub const FARM_LABEL: &str = "farm";
@@ -67,11 +67,18 @@ pub fn get_farm_id() -> Option<String> {
 #[tauri::command]
 pub fn hide_farm(app: AppHandle) -> Result<(), String> {
     match app.get_webview_window(FARM_LABEL) {
-        Some(window) => window
-            .hide()
-            .map_err(|e| format!("Masquage de la fenêtre du parcours impossible : {e}")),
+        Some(window) => hide(&window),
         None => Ok(()),
     }
+}
+
+/// Masque la fenêtre et met sa WebView au repos (réveillée par `show`).
+fn hide(window: &WebviewWindow) -> Result<(), String> {
+    window
+        .hide()
+        .map_err(|e| format!("Masquage de la fenêtre du parcours impossible : {e}"))?;
+    set_webview_visible(window, false);
+    Ok(())
 }
 
 /// Raccourci global « position suivante » : prévient la fenêtre du parcours, seulement si elle
@@ -90,8 +97,14 @@ pub fn next_step(app: &AppHandle) {
 
 /// Alt+F4 sur la fenêtre (`lib.rs`) : masquée, jamais détruite.
 pub fn on_close_requested(window: &Window) {
-    if let Err(e) = window.hide() {
-        eprintln!("Masquage de la fenêtre du parcours impossible : {e}");
+    let result = match window.app_handle().get_webview_window(FARM_LABEL) {
+        Some(window) => hide(&window),
+        None => window
+            .hide()
+            .map_err(|e| format!("Masquage de la fenêtre du parcours impossible : {e}")),
+    };
+    if let Err(e) = result {
+        eprintln!("{e}");
     }
 }
 
@@ -102,6 +115,7 @@ fn show(app: &AppHandle, id: &str) -> Result<(), String> {
         Some(window) => window,
         None => create(app)?,
     };
+    set_webview_visible(&window, true);
     window
         .show()
         .map_err(|e| format!("Affichage de la fenêtre du parcours impossible : {e}"))?;

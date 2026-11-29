@@ -5,7 +5,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { FarmWindow } from './FarmWindow';
-import '../styles/app.css';
+// farm.css importe app.css : une seule feuille, propre à cette page.
 import '../styles/farm.css';
 
 const root = document.getElementById('root');

@@ -104,6 +104,14 @@ describe('cartes dans la palette', () => {
     expect(zaapOnly!.variants).toEqual([{ kind: 'withZaap', text: '/zaap 1 1' }]);
   });
 
+  it('carte Zaap : une seule ligne, une seule variante (pas de choix avec / sans Zaap)', () => {
+    for (const pref of ['withoutZaap', 'withZaap'] as const) {
+      const entries = cardEntries(dest({ id: 'zp', name: 'Zaap fictif', category: 'zaap', command: '/zaap 1 1' }), false, pref);
+      expect(entries).toHaveLength(1);
+      expect(entries[0]!.variants).toEqual([{ kind: 'withZaap', text: '/zaap 1 1' }]);
+    }
+  });
+
   it('étape 2 vide : ligne présente, rien à copier', () => {
     const d = dest({ id: 'd', name: 'D', category: 'npc', twoStep: true, command: '/travel 1 1', command2: '' });
     const entries = cardEntries(d, false);

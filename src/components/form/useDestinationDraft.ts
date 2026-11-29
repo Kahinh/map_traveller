@@ -68,7 +68,12 @@ export function useDestinationDraft(initial: DestinationDraft, destinations: rea
     ref: (el) => {
       fieldRefs.current[name] = el;
     },
-    onBlur: () => setTouched((t) => (t.has(name) ? t : new Set(t).add(name))),
+    // Quitter un champ jamais modifié (le nom, qui a le focus à l'ouverture) n'affiche pas son
+    // erreur : seulement après une saisie, ou à l'enregistrement.
+    onBlur: () => {
+      if (draft[name] === initial[name]) return;
+      setTouched((t) => (t.has(name) ? t : new Set(t).add(name)));
+    },
   });
 
   /**

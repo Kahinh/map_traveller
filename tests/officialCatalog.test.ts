@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import seed from '../resources/catalog.seed.json';
+import { mergeOfficial } from '../src/features/catalog/official';
+import { buildPaletteIndex, searchPalette } from '../src/features/palette/entries';
 import { validateCatalog, type Destination } from '../src/features/catalog/schema';
 import { DEFAULT_ZAAPS } from '../src/features/zaaps/defaultZaaps';
 import { nearestZaaps, zaapTripCommand, type Zaap } from '../src/features/zaaps/zaaps';
@@ -12,23 +14,32 @@ import { nearestZaaps, zaapTripCommand, type Zaap } from '../src/features/zaaps/
 const checked = validateCatalog(seed);
 const destinations: Destination[] = checked.ok ? checked.catalog.destinations : [];
 const TRAVEL = /^\/travel (-?\d+) (-?\d+)$/;
+/** PNJ livrés avant la sélection par les quêtes (`NAMED_NPCS` du générateur). */
+const FIRST_SHIPPED_NPCS = ['officiel-pnj-1901', 'officiel-pnj-914'];
 
 function zaapOf(segment: string): Zaap | undefined {
   return DEFAULT_ZAAPS.zaaps.find((z) => z.command === segment);
 }
 
 describe('catalogue livré', () => {
-  it('est valide, au schéma 3, avec des identifiants livrés stables', () => {
+  it('est valide, au schéma 4, avec des identifiants livrés stables', () => {
     expect(checked.ok).toBe(true);
-    expect(destinations.length).toBeGreaterThan(300);
+    expect(seed.schemaVersion).toBe(4);
+    expect(destinations.length).toBeGreaterThan(800);
     for (const d of destinations) expect(d.id).toMatch(/^officiel-[a-z0-9-]+$/);
   });
 
-  it('couvre PNJ, donjons et lieux (HDV, ateliers)', () => {
+  it('couvre PNJ, donjons, lieux (HDV, ateliers) et zaaps', () => {
     const count = (c: string) => destinations.filter((d) => d.category === c).length;
-    expect(count('npc')).toBeGreaterThan(20);
+    expect(count('npc')).toBeGreaterThan(250);
+    expect(count('zaap')).toBe(DEFAULT_ZAAPS.zaaps.length);
     expect(count('dungeon')).toBeGreaterThan(100);
-    expect(count('place')).toBeGreaterThan(150);
+    expect(count('place')).toBeGreaterThan(350);
+  });
+
+  it('aucune entrée livrée en double (même catégorie, nom et commandes)', () => {
+    const keys = destinations.map((d) => `${d.category}|${d.name}|${d.command}|${d.command2}`);
+    expect(keys.length - new Set(keys).size).toBe(0);
   });
 
   it('chaque entrée a une image livrée, et chaque image livrée sert', () => {
@@ -65,6 +76,27 @@ describe('catalogue livré', () => {
     expect(withZaap).toBeGreaterThan(250);
   });
 
+  it('zaaps : une carte par zaap du référentiel, sa commande telle quelle, sans /travel', () => {
+    const cards = destinations.filter((d) => d.category === 'zaap');
+    for (const z of DEFAULT_ZAAPS.zaaps) {
+      const card = cards.find((d) => d.id === `officiel-${z.id}`);
+      expect(card, z.id).toBeDefined();
+      expect(card?.command).toBe(z.command);
+      expect(card?.name).toBe(z.name);
+      expect(card?.zone).toBe(z.zone);
+      expect(card?.image).toBe('images/zaap.webp');
+    }
+    for (const d of cards) expect(d.command, d.id).not.toMatch(/travel/);
+  });
+
+  it('PNJ : identifiants livrés `officiel-pnj-<n>` uniques par nom ; les premiers livrés sont conservés', () => {
+    const npcs = destinations.filter((d) => d.id.startsWith('officiel-pnj-'));
+    expect(new Set(npcs.map((d) => d.name)).size).toBe(npcs.length);
+    for (const id of FIRST_SHIPPED_NPCS) expect(npcs.some((d) => d.id === id), id).toBe(true);
+    expect(npcs.find((d) => d.id === 'officiel-pnj-2205')?.name).toBe('Mériana');
+    expect(npcs.find((d) => d.id === 'officiel-pnj-813')?.name).toBe('Maître des clefs');
+  });
+
   it('deux étapes : entrée par zaap, puis un /travel dans l\'autre monde', () => {
     const twoStep = destinations.filter((d) => d.twoStep);
     expect(twoStep.length).toBeGreaterThan(0);
@@ -81,6 +113,56 @@ describe('catalogue livré', () => {
       for (const part of [d.command, d.command2].join(';').matchAll(/-?\d+/g)) {
         expect(Math.abs(Number(part[0])), d.id).toBeLessThan(200);
       }
+    }
+  });
+
+  it('mise à jour d\'une installation existante : zaaps et nouveaux PNJ ajoutés, rien d\'autre ne bouge', () => {
+    // Installation d'avant les zaaps : catalogue v3 sans catégorie zaap ni nouveaux PNJ, toutes
+    // ses entrées livrées déjà proposées ; l'utilisateur en a supprimé une et modifié une autre.
+    const isNew = (d: Destination) => d.category === 'zaap' || (d.id.startsWith('officiel-pnj-') && !FIRST_SHIPPED_NPCS.includes(d.id));
+    const before = destinations.filter((d) => !isNew(d));
+    const [removed, edited, ...kept] = before;
+    const userEdited = { ...edited!, command: '/travel 9 9' };
+    const user = validateCatalog({ schemaVersion: 3, destinations: [userEdited, ...kept] });
+    expect(user.ok).toBe(true);
+    if (!user.ok) return;
+    const m = mergeOfficial(user.catalog, destinations, new Set(before.map((d) => d.id)));
+    expect(m.added.map((d) => d.id)).toEqual(destinations.filter(isNew).map((d) => d.id));
+    expect(m.added.some((d) => d.category === 'zaap')).toBe(true);
+    expect(m.catalog.destinations.some((d) => d.id === removed!.id)).toBe(false);
+    expect(m.catalog.destinations.find((d) => d.id === edited!.id)?.command).toBe('/travel 9 9');
+    // Le catalogue enregistré après l'ajout se relit (schéma 4).
+    const saved = validateCatalog(JSON.parse(JSON.stringify(m.catalog)));
+    expect(saved.ok && saved.catalog.schemaVersion).toBe(4);
+    // Relancé : plus rien à ajouter.
+    expect(mergeOfficial(m.catalog, destinations, new Set(m.state?.known)).added).toEqual([]);
+  });
+
+  it('« Zaap Bonta » : le zaap de Bonta en tête, sa commande seule, sans choix de variante', () => {
+    const index = buildPaletteIndex(destinations);
+    const bonta = DEFAULT_ZAAPS.zaaps.find((z) => z.zone === 'Bonta');
+    for (const query of ['Zaap Bonta', 'zaap bonta', 'bonta zaap']) {
+      const [first] = searchPalette(index, query, { limit: 10 }).entries;
+      expect(first?.destinationId, query).toBe(`officiel-${bonta?.id}`);
+      expect(first?.variants, query).toEqual([{ kind: 'withZaap', text: bonta?.command }]);
+    }
+  });
+
+  it('lieux-dits importants : transports et lieux publics, trouvés par leur nom', () => {
+    const index = buildPaletteIndex(destinations);
+    const cases: [string, RegExp][] = [
+      ['tour des voyageurs', /^Tour des Voyageurs$/],
+      ['bateau minotoror', /^Bateau vers l'île du Minotoror$/],
+      ['almanax', /^Sanctuaire de l'Almanax$/],
+      ['chasse au trésor', /^Malle aux Trésors/],
+      ['bateau pandala', /^Bateau vers l'île de Pandala/],
+    ];
+    for (const [query, name] of cases) {
+      const [first] = searchPalette(index, query, { limit: 5 }).entries;
+      expect(first?.title, query).toMatch(name);
+      const d = destinations.find((x) => x.id === first?.destinationId);
+      expect(d?.category, query).toBe('place');
+      expect(d?.command, query).toMatch(/^\/zaap -?\d+ -?\d+(;\/travel -?\d+ -?\d+)?$/);
     }
   });
 });

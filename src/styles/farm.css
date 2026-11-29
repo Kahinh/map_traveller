@@ -1,13 +1,34 @@
 /* Fenêtre d'un parcours Farm (`farm.html`) : barre de titre de la fenêtre principale, puis les
-   cases du parcours (`.grid--steps`, `.step` de app.css). Couleurs : tokens.css uniquement. */
+   cases du parcours (`.grid--steps`, `.step` de app.css). Couleurs : tokens.css uniquement.
+   app.css est importé ici, et non par `main.tsx` : la page n'a qu'une feuille (voir vite.config). */
+@import './app.css';
 
 .farm-window .titlebar {
   gap: var(--mt-space-1);
 }
 
-/* Le nombre d'étapes (ou la position courante) se lit sur l'aplat de la barre. */
+/* Le nombre de positions (ou la position courante) se lit sur l'aplat de la barre : texte
+   principal, le secondaire n'y atteint pas le contraste AA en petite taille. */
 .farm-window .farm-panel__progress {
   padding-right: var(--mt-space-1);
+  color: var(--mt-text);
+}
+
+/* Avertissement : même texte lisible, signalé par une pastille de la couleur d'avertissement
+   (un pictogramme n'a besoin que de 3:1). */
+.farm-window .farm-panel__progress.is-warning {
+  color: var(--mt-text);
+}
+
+.farm-window .farm-panel__progress.is-warning::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--mt-space-1);
+  border-radius: 50%;
+  background: var(--mt-warning);
+  vertical-align: middle;
 }
 
 .farm-panel__progress.is-warning {

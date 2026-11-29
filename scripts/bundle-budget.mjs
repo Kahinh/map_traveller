@@ -20,6 +20,14 @@ const BUDGETS = {
   'farm.html': 280_000,
 };
 
+/** Seules feuilles de style admises par page : la palette ne charge jamais celle de la grille. */
+const STYLESHEETS = { 'palette.html': /^assets\/palette-[^/]+\.css$/ };
+
+/** Feuilles de style chargées par une page. */
+function stylesheets(html) {
+  return [...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*\shref="\/?([^"]+\.css)"/g)].map((match) => match[1]);
+}
+
 /** Fichiers JS chargés à l'ouverture d'une page : script d'entrée et modules préchargés. */
 function initialScripts(html) {
   const pattern = /<(?:script[^>]*\ssrc|link[^>]*rel="modulepreload"[^>]*\shref)="\/?([^"]+\.js)"/g;
@@ -36,6 +44,12 @@ for (const [page, budget] of Object.entries(BUDGETS)) {
   } catch {
     console.error(`dist/${page} introuvable : lancer \`npm run build\` d'abord.`);
     process.exit(1);
+  }
+  const allowed = STYLESHEETS[page];
+  const extra = allowed ? stylesheets(html).filter((file) => !allowed.test(file)) : [];
+  if (extra.length > 0) {
+    console.error(`dist/${page} charge une feuille de style d'une autre page : ${extra.join(', ')}`);
+    failed = true;
   }
   const scripts = initialScripts(html);
   if (scripts.length === 0) {

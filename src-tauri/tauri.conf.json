@@ -23,7 +23,8 @@
         "decorations": false,
         "alwaysOnTop": true,
         "shadow": true,
-        "center": true
+        "center": true,
+        "backgroundColor": "#252739"
       },
       {
         "label": "palette",

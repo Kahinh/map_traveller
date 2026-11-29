@@ -91,9 +91,9 @@ export function FarmSteps({ route, hasStart, currentStep, feedbackKey, onStart, 
   );
 }
 
-/** Texte de l'en-tête : position courante et rang, ou nombre d'étapes. */
+/** Texte de l'en-tête : position courante et rang, ou nombre de positions (vocabulaire de la palette). */
 export function farmProgressText(route: FarmRoute, currentStep: number | null): string {
   const total = route.steps.length;
   const current = currentStep === null ? undefined : route.steps[currentStep];
-  return current ? `Position ${current.label} · ${current.index + 1}/${total}` : `${total} étape${total > 1 ? 's' : ''}`;
+  return current ? `Position ${current.label} · ${current.index + 1}/${total}` : `${total} position${total > 1 ? 's' : ''}`;
 }

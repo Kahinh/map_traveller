@@ -14,7 +14,14 @@ import {
 } from '../features/catalog/editor';
 import { CATEGORIES, type Category, type Destination } from '../features/catalog/schema';
 import type { ViewFilter } from '../features/catalog/search';
-import { cardParts, partCommand, partVariants, type ClickButton, type PartIndex } from '../features/commands/cardParts';
+import {
+  cardPartCommand,
+  cardParts,
+  cardPartVariants,
+  enterButton,
+  type ClickButton,
+  type PartIndex,
+} from '../features/commands/cardParts';
 import { farmStartCommand, farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
 import { describeUpdateState } from '../features/updates/types';
 import { errorText } from '../lib/errors';
@@ -156,9 +163,9 @@ export function App() {
       const parts = cardParts(d);
       const target = parts[part - 1];
       // Deux variantes : la bulle dit laquelle a été copiée (clic gauche = sans Zaap).
-      const label = target && partVariants(target).length === 2 ? COPIED_LABEL[button] : undefined;
+      const label = target && cardPartVariants(d, target).length === 2 ? COPIED_LABEL[button] : undefined;
       // La zone n'est transmise au retour visuel que pour une carte à deux étapes.
-      void copy(d.id, target ? partCommand(target, button) : null, NOTHING_TO_COPY, {
+      void copy(d.id, target ? cardPartCommand(d, target, button) : null, NOTHING_TO_COPY, {
         part: parts.length > 1 ? part : undefined,
         label,
       });
@@ -185,12 +192,13 @@ export function App() {
       const first = firstMatch();
       if (!first) return;
       const part = cardParts(first)[0];
-      const button = part && partCommand(part, 'left') === null && partCommand(part, 'right') !== null ? 'right' : 'left';
-      onCardAction(first, 1, button);
+      onCardAction(first, 1, part ? enterButton(first, part) : 'left');
     }
   };
 
   const onToggleFavorite = useCallback((d: Destination) => toggleFavorite(d.id), [toggleFavorite]);
+
+  const onShowAll = useCallback(() => setView('all'), [setView]);
 
   const onEdit = useCallback((d: Destination) => openEditor(draftFromDestination(d)), [openEditor]);
 
@@ -274,7 +282,7 @@ export function App() {
         view={view}
         query={deferredQuery}
         allMatches={allMatches}
-        onShowAll={() => setView('all')}
+        onShowAll={onShowAll}
         favorites={favorites}
         feedback={feedback}
         manageMode={manageMode}

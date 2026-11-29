@@ -1,8 +1,9 @@
 """Convertit les images du catalogue livré (issue n°8).
 
 Lit le manifeste écrit par `build-official-catalog.mjs` (fichier `images/…` -> archive et membre),
-extrait chaque membre des archives `images-*.zip` de la publication dofus-sqlite et l'enregistre
-en WebP, 256 px au plus sur le grand côté (jamais agrandi), dans `resources/images/`.
+extrait chaque membre des archives `images-*.zip` de la publication dofus-sqlite, n'en garde que la
+partie `crop` si le manifeste en donne une ([gauche, haut, droite, bas]), et l'enregistre en WebP,
+256 px au plus sur le grand côté (jamais agrandi), dans `resources/images/`.
 
 Usage : python -I scripts/catalog/convert-images.py <manifeste> <dossier des archives> <sortie>
 Dépendance : Pillow. Outil ponctuel de mise à jour des données, absent de la CI.
@@ -36,6 +37,8 @@ def main() -> int:
             img = Image.open(io.BytesIO(f.read()))
             img.load()
         img = img.convert("RGBA")
+        if "crop" in src:
+            img = img.crop(tuple(src["crop"]))
         img.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
         dest = out_dir / Path(target).name
         img.save(dest, "WEBP", quality=82, method=6)

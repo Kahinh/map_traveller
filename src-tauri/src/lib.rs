@@ -35,6 +35,28 @@ pub(crate) fn window_config<M: Manager<Wry>>(app: &M, label: &str) -> Result<Win
         .ok_or_else(|| format!("Fenêtre « {label} » absente de tauri.conf.json."))
 }
 
+/// Met la WebView d'une fenêtre masquée au repos (ou la réveille avant de l'afficher) : WebView2
+/// cesse de peindre et d'animer une page invisible ; son JavaScript continue de tourner (les
+/// événements `store:changed` sont reçus). Palette et fenêtre d'un parcours Farm. Sans objet
+/// hors Windows.
+#[cfg(windows)]
+pub(crate) fn set_webview_visible(window: &tauri::WebviewWindow, visible: bool) {
+    let label = window.label().to_string();
+    let result = window.with_webview(move |webview| {
+        // SAFETY : appel COM sur le contrôleur WebView2 de cette fenêtre, que Tauri exécute sur
+        // le fil de l'interface, propriétaire du contrôleur.
+        if let Err(e) = unsafe { webview.controller().SetIsVisible(visible) } {
+            eprintln!("Visibilité de la WebView « {label} » non modifiée : {e}");
+        }
+    });
+    if let Err(e) = result {
+        eprintln!("WebView « {} » inaccessible : {e}", window.label());
+    }
+}
+
+#[cfg(not(windows))]
+pub(crate) fn set_webview_visible(_window: &tauri::WebviewWindow, _visible: bool) {}
+
 /// Exécute `task` sur un fil dédié et journalise son erreur. Sous Windows, créer ou afficher une
 /// fenêtre web depuis un gestionnaire du fil principal (raccourci, icône, menu) peut bloquer
 /// l'application : ces actions partent toujours d'ici.

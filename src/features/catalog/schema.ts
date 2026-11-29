@@ -6,6 +6,10 @@
  * Schéma 3 : ajout de `twoStep` et `command2` (trajet en deux étapes). Un catalogue v2
  * est accepté tel quel : les champs absents prennent leur valeur par défaut.
  *
+ * Schéma 4 : ajout de la catégorie `zaap` (une carte = la commande d'un zaap, copiée telle quelle).
+ * Un catalogue v2 ou v3 est accepté tel quel ; une application plus ancienne refuse un catalogue
+ * v4 (« version plus récente ») au lieu d'y signaler une catégorie inconnue.
+ *
  * Corrections SILENCIEUSES de `validateCatalog` (champs secondaires, jamais une commande) :
  * `zone` absente ou non textuelle → `''` ; `sortOrder` absent ou non fini → `0` ; `enabled`
  * vaut `true` sauf s'il est exactement `false` ; `aliases` / `tags` absents → `[]` ; `image`
@@ -15,15 +19,16 @@
 import { normalizeText } from './searchText';
 import { isRecord, newerSchemaVersion } from '../shared/json';
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
-export const CATEGORIES = ['npc', 'dungeon', 'place', 'farm'] as const;
+export const CATEGORIES = ['npc', 'dungeon', 'place', 'zaap', 'farm'] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   npc: 'PNJ',
   dungeon: 'Donjons',
   place: 'Lieux-dits',
+  zaap: 'Zaaps',
   farm: 'Farm',
 };
 
@@ -37,6 +42,7 @@ export const CATEGORY_KEYWORDS: Record<Category, string> = {
   npc: 'pnj',
   dungeon: 'donjon donjons',
   place: 'lieu lieux',
+  zaap: 'zaap zaaps',
   farm: 'farm',
 };
 
@@ -48,6 +54,7 @@ export const CATEGORY_EXACT_KEYWORDS: Record<Category, string> = {
   npc: '',
   dungeon: '',
   place: 'dit dits',
+  zaap: '',
   farm: '',
 };
 

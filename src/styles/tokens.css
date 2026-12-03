@@ -1,33 +1,38 @@
 /* Tokens DA Map Traveller — seule source des couleurs et dimensions (invariant 8).
-   Inspiration ergonomique PNJ ; aucune ressource propriétaire reprise. */
+   Inspiration ergonomique PNJ ; aucune ressource propriétaire reprise.
+   Thème « Jeu » : gris ardoise neutre, un seul accent or/ocre, coins presque droits, pour
+   s'accorder à l'interface du jeu quand les fenêtres s'affichent devant lui. */
 :root {
-  --mt-bg: #252739;
-  --mt-bg-raised: #2d2f4a;
-  /* Barre de titre : aplat violet, sans dégradé (issue n°13, B1). */
-  --mt-titlebar: #4b4d77;
-  --mt-card-bg: #363859;
+  /* Fond : aussi `backgroundColor` des trois fenêtres de tauri.conf.json (tauriContract.test.ts). */
+  --mt-bg: #2b2e32;
+  --mt-bg-raised: #363a3f;
+  /* Barre de titre : fondue dans le fond, séparée par le filet (pas de bandeau coloré). */
+  --mt-titlebar: var(--mt-bg);
+  --mt-card-bg: #41464c;
   /* Contours en voile clair : ils prennent la teinte de la surface qu'ils bordent. */
-  --mt-card-border: rgba(241, 241, 255, 0.12);
-  --mt-card-border-hover: rgba(241, 241, 255, 0.32); /* carte survolée */
-  --mt-text: #f1f1ff;
-  --mt-text-muted: #b8b9d0;
+  --mt-card-border: rgba(236, 234, 228, 0.12);
+  --mt-card-border-hover: rgba(212, 174, 95, 0.75); /* carte survolée : contour or */
+  --mt-text: #eceae4;
+  /* 4,7 sur les cartes, 6,9 sur le fond. */
+  --mt-text-muted: #b3b5b7;
   /* Barre de la palette de recherche : marche de surface, le champ s'y fond (issue n°19). */
   --mt-palette-bar: var(--mt-bg-raised);
-  --mt-accent: #e5f052;
-  --mt-accent-hover: #eef57d; /* action principale survolée : fond et bordure */
-  --mt-accent-ink: #252739;
+  /* Or : action principale, focus, copie réussie ; 6,5 sur le fond. Texte posé dessus : sombre. */
+  --mt-accent: #d4ae5f;
+  --mt-accent-hover: #e0bf7a; /* action principale survolée : fond et bordure */
+  --mt-accent-ink: #23201a;
   --mt-warning: #f0a052;
   --mt-danger: #c9485b; /* fonds seulement (bouton de suppression, fermeture) */
   --mt-danger-text: #ee7385; /* tout texte rouge : 5,2 sur le fond, 4,6 sur les champs */
-  /* Contour des champs de saisie et des interrupteurs (pas des cartes ni des boutons) : 3,2 sur les champs. */
-  --mt-field-border: #7a7ca6;
+  /* Contour des champs de saisie et des interrupteurs (pas des cartes ni des boutons) : 3,5 sur le fond. */
+  --mt-field-border: #7d8187;
   /* Filet discret : bas de la barre de titre et de la tête de palette, séparation des réglages. */
-  --mt-hairline: rgba(241, 241, 255, 0.1);
-  --mt-shadow: rgba(0, 0, 0, 0.35);
-  --mt-hover: rgba(241, 241, 255, 0.08);
+  --mt-hairline: rgba(236, 234, 228, 0.1);
+  --mt-shadow: rgba(0, 0, 0, 0.45);
+  --mt-hover: rgba(236, 234, 228, 0.08);
 
   /* Anneau de focus unique (issue n°13, A6) : 2 px d'accent plein, décalé de 1 px (un accent
-     translucide vire à l'olive sur le violet). Dans un conteneur qui rogne (onglets défilants,
+     translucide se ternit sur le gris). Dans un conteneur qui rogne (onglets défilants,
      carte), le même anneau est posé à l'intérieur. */
   --mt-focus-ring: var(--mt-accent);
   --mt-focus-ring-w: 2px;
@@ -38,11 +43,11 @@
   --mt-done: 0.6;
 
   /* Surbrillance des cartes (issue n°2) : voile porté par le bouton cliquable. */
-  --mt-highlight: rgba(241, 241, 255, 0.08); /* voile clair au survol : l'image ne se délave pas */
-  --mt-highlight-zone: rgba(241, 241, 255, 0.14); /* voile d'un triangle : plus marqué, la surface est plus petite */
-  --mt-highlight-edge: rgba(241, 241, 255, 0.45); /* liseré interne */
-  --mt-focus: rgba(229, 240, 82, 0.3); /* voile accent au focus clavier d'un triangle */
-  --mt-press: rgba(20, 21, 34, 0.25); /* voile sombre à l'appui */
+  --mt-highlight: rgba(236, 234, 228, 0.08); /* voile clair au survol : l'image ne se délave pas */
+  --mt-highlight-zone: rgba(236, 234, 228, 0.14); /* voile d'un triangle : plus marqué, la surface est plus petite */
+  --mt-highlight-edge: rgba(236, 234, 228, 0.45); /* liseré interne */
+  --mt-focus: rgba(212, 174, 95, 0.3); /* voile accent au focus clavier d'un triangle */
+  --mt-press: rgba(16, 17, 19, 0.25); /* voile sombre à l'appui */
 
   /* Mouvement (issue n°13, A7) : une seule courbe, deux durées. Propriétés toujours nommées. */
   --mt-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -50,17 +55,17 @@
   --mt-dur-enter: 180ms; /* apparition d'un panneau, d'une bulle, d'une coche */
 
   /* Carte : nom en surimpression sur un dégradé (scrim) qui part du transparent. */
-  --mt-scrim-strong: rgba(14, 15, 26, 0.9);
-  --mt-scrim-mid: rgba(14, 15, 26, 0.7);
-  --mt-scrim-soft: rgba(14, 15, 26, 0.3);
-  --mt-scrim-clear: rgba(14, 15, 26, 0);
-  --mt-text-shadow: rgba(8, 8, 16, 0.85);
+  --mt-scrim-strong: rgba(17, 18, 20, 0.9);
+  --mt-scrim-mid: rgba(17, 18, 20, 0.7);
+  --mt-scrim-soft: rgba(17, 18, 20, 0.3);
+  --mt-scrim-clear: rgba(17, 18, 20, 0);
+  --mt-text-shadow: rgba(8, 8, 10, 0.85);
   /* Petites pastilles sur image (Farm, repères d'étape, crayon) et étoile. */
-  --mt-chip-bg: rgba(14, 15, 26, 0.72);
-  --mt-chip-ring: rgba(241, 241, 255, 0.28);
-  --mt-icon-halo: rgba(14, 15, 26, 0.7);
+  --mt-chip-bg: rgba(17, 18, 20, 0.72);
+  --mt-chip-ring: rgba(236, 234, 228, 0.28);
+  --mt-icon-halo: rgba(17, 18, 20, 0.7);
   /* Retour de copie : léger lavis d'accent sous la pastille cochée. */
-  --mt-copied-wash: rgba(229, 240, 82, 0.14);
+  --mt-copied-wash: rgba(212, 174, 95, 0.16);
   /* Masques (`mask-image`) : seule l'opacité compte, la teinte est ignorée. */
   --mt-mask-solid: rgba(0, 0, 0, 1);
   --mt-mask-clear: rgba(0, 0, 0, 0);
@@ -81,9 +86,10 @@
   --mt-fade-w: var(--mt-space-6);
   --mt-split-gap: 4px; /* interstice des cartes à deux étapes, mesuré perpendiculairement à la diagonale */
   /* Rayons : à l'intérieur d'une bordure de 1 px, `calc(var(--mt-radius) - 1px)`. */
-  --mt-radius: 12px;
-  --mt-radius-sm: 8px;
-  --mt-radius-xs: 4px; /* touches, petits contrôles intérieurs */
+  /* Coins presque droits, comme les panneaux et boutons du jeu. */
+  --mt-radius: 6px;
+  --mt-radius-sm: 3px;
+  --mt-radius-xs: 2px; /* touches, petits contrôles intérieurs */
   --mt-radius-pill: 999px; /* pastille Farm, interrupteur */
   --mt-titlebar-h: 32px;
   --mt-titlebar-btn: 28px; /* boutons de la barre de titre */
@@ -102,7 +108,7 @@
   --mt-font-mono: 'Cascadia Mono', Consolas, ui-monospace, monospace;
   /* Échelle : 10 (compteurs, repères, touches) ; 11 en 500 (onglets, boutons, noms de carte) ;
      12 en 400 (corps) ; 13 en 600 (titres de panneau, titres de ligne de palette) ; 16 (champ de
-     la palette). Deux graisses dans le courant, 600 réservé aux titres. */
+     la palette). Deux graisses dans le courant, 600 réservé aux titres et aux libellés de bouton (capitales). */
   --mt-font-size-xs: 10px;
   --mt-font-size-sm: 11px;
   --mt-font-size: 12px;

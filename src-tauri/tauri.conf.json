@@ -24,7 +24,7 @@
         "alwaysOnTop": true,
         "shadow": true,
         "center": true,
-        "backgroundColor": "#252739"
+        "backgroundColor": "#2b2e32"
       },
       {
         "label": "palette",
@@ -42,7 +42,7 @@
         "shadow": true,
         "visible": false,
         "transparent": false,
-        "backgroundColor": "#252739"
+        "backgroundColor": "#2b2e32"
       },
       {
         "label": "farm",
@@ -62,7 +62,7 @@
         "shadow": true,
         "visible": false,
         "center": true,
-        "backgroundColor": "#252739"
+        "backgroundColor": "#2b2e32"
       }
     ],
     "security": {

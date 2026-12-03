@@ -50,7 +50,7 @@ button {
   position: relative;
 }
 
-/* ---------- Barre de titre : aplat violet, filet discret en bas ---------- */
+/* ---------- Barre de titre : fondue dans le fond, titre centré, filet discret en bas ---------- */
 .titlebar {
   flex: none;
   height: var(--mt-titlebar-h);
@@ -71,10 +71,13 @@ button {
   pointer-events: none;
 }
 
+/* Titre centré dans l'espace libre entre le repère et les boutons (thème « Jeu »). */
 .titlebar__title {
   flex: 1;
   min-width: 0;
-  font-weight: var(--mt-font-weight-medium);
+  text-align: center;
+  font-size: var(--mt-font-size-md);
+  font-weight: var(--mt-font-weight-semibold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -149,7 +152,10 @@ button {
   background: var(--mt-bg-raised);
   color: var(--mt-text);
   font-size: var(--mt-font-size-sm);
-  font-weight: var(--mt-font-weight-medium);
+  /* Thème « Jeu » : libellés de bouton en capitales grasses, réservées aux boutons texte. */
+  font-weight: var(--mt-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   white-space: nowrap;
   transition:
     background-color var(--mt-dur-fast) var(--mt-ease),

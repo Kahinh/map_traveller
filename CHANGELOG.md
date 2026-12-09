@@ -2,6 +2,20 @@
 
 Les numéros entre parenthèses renvoient aux issues et pull requests du dépôt. Seules les versions taguées ont une Release téléchargeable ; 0.7.0 et 0.8.0 ont été numérotées sans être taguées : leur contenu est arrivé aux utilisateurs avec la 0.9.0.
 
+## Non publiée
+
+**Pour l'utilisateur**
+
+- Dofus 3 : `/travel` passe désormais de lui-même par le zaap le plus proche. Map Traveller ne copie plus aucun `/zaap` : clic gauche et clic droit copient la même commande `/travel`. Vos commandes enregistrées ne sont pas modifiées ; leur `/zaap` initial est simplement laissé de côté à la copie (une commande `/zaap X Y` seule copie `/travel X Y`).
+- Catalogue livré : toutes les commandes deviennent `/travel X Y` seul ; les cartes Zaap copient `/travel` vers la position du zaap. Une installation existante garde ses cartes, qui copient déjà sans le `/zaap`.
+- Palette : plus de cases « sans Zaap » / « avec Zaap » ni de `Ctrl+Entrée` / `←` `→` ; une ligne = une commande. La recherche `proche X,Y` est retirée, et la rubrique Paramètres › Palette avec elle.
+- Parcours Farm : plus de case « Début » ; le raccourci « position suivante » commence à la première position.
+
+**Sous le capot**
+
+- Règle de copie unique `copyCommand` (`copyRules.ts`), `partCommand(part)` sans bouton ; `partVariants`, `cardPartCommand`, `cardPartVariants`, `enterButton`, `clickHint`, `farmStartCommand` et `parseNearQuery` / `nearestZaaps` retirés. La palette ne lit plus `settings.json` ; la clé `palette` d'un fichier existant est conservée telle quelle.
+- Générateur du catalogue : `/travel X Y` au lieu de « zaap le plus proche puis `/travel` » (entrées retenues inchangées). `resources/zaaps.json` ne sert plus qu'aux cartes Zaap.
+
 ## 1.3.1 — 2026-11-29
 
 **Pour l'utilisateur**

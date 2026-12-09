@@ -52,7 +52,7 @@ export function useCopyFeedback() {
   /**
    * Copie `text`, ou signale `emptyMessage` s'il n'y a rien à copier (`text === null`).
    * `part` désigne la zone cliquée d'une carte à deux étapes, pour n'animer qu'elle ; `label`
-   * remplace « Copié » (« Copié sans Zaap » quand la carte a deux variantes).
+   * remplace « Copié ».
    */
   const copy = useCallback(
     async (key: string, text: string | null, emptyMessage: string, options: CopyOptions = {}) => {

@@ -68,7 +68,7 @@ describe('mergeSettings', () => {
       shortcuts: { toggleMain: 'Ctrl+Alt+M', palette: 'Ctrl+Alt+P', autre: 'x' },
     };
     const merged = mergeSettings(raw, { ...DEFAULT_SETTINGS, alwaysOnTop: false });
-    expect(merged).toEqual({ ...raw, alwaysOnTop: false, tray: { minimizeToTray: true }, palette: { defaultVariant: 'withoutZaap' } });
+    expect(merged).toEqual({ ...raw, alwaysOnTop: false, tray: { minimizeToTray: true } });
     // L'objet lu n'est pas modifié.
     expect(raw.alwaysOnTop).toBe(true);
   });
@@ -78,21 +78,18 @@ describe('mergeSettings', () => {
       alwaysOnTop: true,
       updates: { mode: 'manual' },
       tray: { minimizeToTray: true },
-      palette: { defaultVariant: 'withoutZaap' },
       shortcuts: { toggleMain: 'Ctrl+Alt+Z', palette: 'Ctrl+Alt+Y', farmNext: 'Ctrl+Alt+X' },
     };
     expect(mergeSettings({ alwaysOnTop: false }, settings)).toEqual({
       alwaysOnTop: true,
       updates: { mode: 'manual' },
       tray: { minimizeToTray: true },
-      palette: { defaultVariant: 'withoutZaap' },
     });
     expect(mergeSettings({ shortcuts: { palette: 'Ctrl+Alt+P' } }, settings)).toEqual({
       shortcuts: { palette: 'Ctrl+Alt+P' },
       alwaysOnTop: true,
       updates: { mode: 'manual' },
       tray: { minimizeToTray: true },
-      palette: { defaultVariant: 'withoutZaap' },
     });
   });
 
@@ -102,8 +99,7 @@ describe('mergeSettings', () => {
         alwaysOnTop: true,
         updates: { mode: 'manual' },
         tray: { minimizeToTray: true },
-        palette: { defaultVariant: 'withoutZaap' },
-      });
+        });
     }
   });
 
@@ -114,7 +110,6 @@ describe('mergeSettings', () => {
       alwaysOnTop: false,
       updates: { mode: 'manual' },
       tray: { minimizeToTray: true },
-      palette: { defaultVariant: 'withoutZaap' },
       shortcuts: { toggleMain: 'Ctrl+Alt+M', palette: 'Ctrl+Alt+P', farmNext: 'Ctrl+Alt+N' },
     });
   });
@@ -246,7 +241,6 @@ describe('applySettingsPatch', () => {
     alwaysOnTop: true,
     updates: { mode: 'manual' },
     tray: { minimizeToTray: true },
-    palette: { defaultVariant: 'withoutZaap' },
     shortcuts: { toggleMain: 'Ctrl+Alt+M', palette: 'Ctrl+Alt+P', farmNext: 'Ctrl+Alt+N' },
   };
 
@@ -270,7 +264,6 @@ describe('applySettingsPatch', () => {
       alwaysOnTop: true,
       updates: { mode: 'manual' },
       tray: { minimizeToTray: true },
-      palette: { defaultVariant: 'withoutZaap' },
       shortcuts: { toggleMain: 'Ctrl+Alt+M', palette: 'Ctrl+Alt+P', farmNext: 'Ctrl+Alt+N' },
     });
     expect(next.shortcuts).toEqual(base.shortcuts);
@@ -322,36 +315,13 @@ describe('réglage de la zone de notification (tray.minimizeToTray)', () => {
   });
 });
 
-describe('réglage de la palette (issue n°11)', () => {
-  it('variante par défaut : sans Zaap si absente ou invalide', () => {
-    expect(DEFAULT_SETTINGS.palette.defaultVariant).toBe('withoutZaap');
-    expect(parseSettings({}).palette.defaultVariant).toBe('withoutZaap');
-    for (const value of [null, 'avec', 1, true, {}]) {
-      expect(parseSettings({ palette: { defaultVariant: value } }).palette.defaultVariant).toBe('withoutZaap');
-    }
-    expect(parseSettings({ palette: 'x' }).palette.defaultVariant).toBe('withoutZaap');
-    expect(parseSettings({ palette: { defaultVariant: 'withZaap' } }).palette.defaultVariant).toBe('withZaap');
-  });
-
-  it('un ancien fichier reste valide, sans la clé', () => {
-    expect(parseSettings({ alwaysOnTop: false, updates: { mode: 'auto' } }).palette).toEqual({
-      defaultVariant: 'withoutZaap',
-    });
-  });
-
-  it('écriture : clés inconnues de « palette » conservées, relecture à l’identique', () => {
-    const raw = { palette: { defaultVariant: 'withoutZaap', futur: 3 }, shortcuts: { palette: 'Ctrl+Alt+P' } };
-    const next = applySettingsPatch(parseSettings(raw), { palette: { defaultVariant: 'withZaap' } });
-    const written = mergeSettings(raw, next);
-    expect(written.palette).toEqual({ defaultVariant: 'withZaap', futur: 3 });
+describe('ancienne rubrique « palette » (variante avec / sans Zaap, retirée)', () => {
+  it('plus lue ni écrite, mais conservée telle quelle dans le fichier', () => {
+    const raw = { palette: { defaultVariant: 'withZaap', futur: 3 }, shortcuts: { palette: 'Ctrl+Alt+P' } };
+    const settings = parseSettings(raw);
+    expect('palette' in settings).toBe(false);
+    const written = mergeSettings(raw, applySettingsPatch(settings, { alwaysOnTop: false }));
+    expect(written.palette).toEqual(raw.palette);
     expect(written.shortcuts).toEqual(raw.shortcuts);
-    expect(parseSettings(written).palette.defaultVariant).toBe('withZaap');
-    expect(raw.palette.defaultVariant).toBe('withoutZaap');
-  });
-
-  it('patch sans palette : réglage inchangé', () => {
-    const s = applySettingsPatch(DEFAULT_SETTINGS, { palette: { defaultVariant: 'withZaap' } });
-    expect(applySettingsPatch(s, { alwaysOnTop: false }).palette.defaultVariant).toBe('withZaap');
-    expect(applySettingsPatch(s, { palette: {} }).palette.defaultVariant).toBe('withZaap');
   });
 });

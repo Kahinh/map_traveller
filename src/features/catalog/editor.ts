@@ -9,7 +9,7 @@
  *   concernées gardent leur identité (cache de recherche et mémoïsation des cartes).
  * - En modification, l'identifiant ne change jamais (les favoris y sont rattachés).
  */
-import { cardPartCommand, cardParts, isTwoStep, type PartIndex } from '../commands/cardParts';
+import { cardParts, partCommand, isTwoStep, type PartIndex } from '../commands/cardParts';
 import { isValidFarmRoute, parseFarmRoute, type FarmRoute } from '../farm/farmRoute';
 import {
   isSafeImagePath,
@@ -243,17 +243,16 @@ export function removeDestination(catalog: Catalog, id: string): Catalog {
   return { ...catalog, destinations: catalog.destinations.filter((d) => d.id !== id) };
 }
 
-/** Ce que copieront le clic gauche et le clic droit d'une zone (`null` = rien à copier). */
+/** Ce que copiera un clic (gauche ou droit) sur une zone (`null` = rien à copier). */
 export interface PreviewPart {
   index: PartIndex;
-  left: string | null;
-  right: string | null;
+  text: string | null;
 }
 
 export type DraftPreview = { kind: 'classic'; parts: PreviewPart[] } | { kind: 'farm'; route: FarmRoute };
 
 /**
- * Aperçu des clics, calculé avec les règles existantes (`cardParts`, `cardPartCommand`,
+ * Aperçu des clics, calculé avec les règles existantes (`cardParts`, `partCommand`,
  * `parseFarmRoute`) : aucune règle de copie n'est réécrite ici.
  */
 export function draftPreview(draft: DestinationDraft): DraftPreview {
@@ -262,8 +261,7 @@ export function draftPreview(draft: DestinationDraft): DraftPreview {
     kind: 'classic',
     parts: cardParts(draft).map((p) => ({
       index: p.index,
-      left: cardPartCommand(draft, p, 'left'),
-      right: cardPartCommand(draft, p, 'right'),
+      text: partCommand(p),
     })),
   };
 }

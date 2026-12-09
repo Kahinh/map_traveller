@@ -53,7 +53,7 @@ describe('performance de la palette', () => {
     const queries = ['', 'd', 'des', 'destination 4', 'parcours 12', 'parcours 12 7 -7', 'farm 3', 'zone fictive 1'];
     for (const q of queries) {
       const { value, elapsed } = timed(() => searchPalette(index, q, { limit: PALETTE_LIMIT, favorites }));
-      expect(value.entries.length).toBeLessThanOrEqual(PALETTE_LIMIT);
+      expect(value.length).toBeLessThanOrEqual(PALETTE_LIMIT);
       expect(elapsed, `requête « ${q} »`).toBeLessThan(SAFETY_NET_MS);
     }
     expect(parse).not.toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('performance de la palette', () => {
     const parts = vi.mocked(cardParts);
     parts.mockClear();
     const first = searchPalette(index, 'd', { limit: PALETTE_LIMIT });
-    expect(first.entries).toHaveLength(PALETTE_LIMIT);
+    expect(first).toHaveLength(PALETTE_LIMIT);
     expect(parts.mock.calls.length).toBeGreaterThan(0);
     expect(parts.mock.calls.length).toBeLessThanOrEqual(PALETTE_LIMIT);
 
@@ -76,13 +76,13 @@ describe('performance de la palette', () => {
     parts.mockClear();
     const next = searchPalette(index, 'de', { limit: PALETTE_LIMIT });
     expect(parts).not.toHaveBeenCalled();
-    next.entries.forEach((e, i) => expect(e).toBe(first.entries[i]));
+    next.forEach((e, i) => expect(e).toBe(first[i]));
   });
 
   it('un long parcours ne donne qu\'une ligne', () => {
     const route = Array.from({ length: 400 }, (_, s) => `/travel ${s % 90} ${-(s % 90)}`).join(';');
     const index = buildPaletteIndex([dest(1, { name: 'Long parcours', category: 'farm', command: route })]);
-    const { entries } = searchPalette(index, 'long parcours', { limit: PALETTE_LIMIT });
+    const entries = searchPalette(index, 'long parcours', { limit: PALETTE_LIMIT });
     expect(entries).toHaveLength(1);
     expect(index.cache.size).toBe(1);
   });
@@ -109,11 +109,11 @@ describe('performance de la palette', () => {
     for (const q of typed) {
       parts.mockClear();
       const { value, elapsed } = timed(() => searchPalette(index, q, { limit: PALETTE_LIMIT, favorites }));
-      expect(value.entries.length).toBeLessThanOrEqual(PALETTE_LIMIT);
+      expect(value.length).toBeLessThanOrEqual(PALETTE_LIMIT);
       expect(parts.mock.calls.length, `requête « ${q} »`).toBeLessThanOrEqual(PALETTE_LIMIT);
       expect(elapsed, `requête « ${q} »`).toBeLessThan(SAFETY_NET_MS);
     }
-    const run = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT }).entries;
+    const run = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT });
     expect(run('hdv ville12').map((e) => e.title)).toContain('Hôtel des ventes de Ville120 fictive');
     // Faute de frappe : trouvée en seconde passe.
     expect(run('vilel123').length).toBeGreaterThan(0);
@@ -133,7 +133,7 @@ describe('alias exact sur un gros catalogue (issue n°24)', () => {
       disabledDefaults: [],
     });
     const index = buildPaletteIndex(list, dictionary);
-    const first = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT }).entries[0]?.destinationId;
+    const first = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT })[0]?.destinationId;
     expect(first('rdv')).toBe('reine');
     expect(first('RDV')).toBe('reine');
     for (const i of [0, 1, 35, 36, 1295, 1296, 9999]) {

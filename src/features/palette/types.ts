@@ -4,30 +4,7 @@
  */
 import { CATEGORY_LABELS, type Destination } from '../catalog/schema';
 import type { SearchIndex } from '../catalog/searchIndex';
-import type { VariantKind } from '../commands/cardParts';
 import type { FarmRoute } from '../farm/farmRoute';
-import type { ZaapCatalog } from '../zaaps/zaaps';
-
-/**
- * Genre d'une variante copiable. Sur une carte : sans ou avec le `/zaap` initial
- * (`partVariants`). Sur une ligne « zaap le plus proche » (issue n°7) : `zaapOnly` = la commande
- * du zaap seule, sans `/travel` vers la position tapée. Une ligne Farm n'a aucune variante : elle
- * ouvre la fenêtre du parcours.
- */
-export type PaletteVariantKind = VariantKind | 'zaapOnly';
-
-/** Libellés d'un genre : `long` pour l'infobulle et le lecteur d'écran, `short` pour le pied d'aide. */
-export const VARIANT_LABELS: Readonly<Record<PaletteVariantKind, { long: string; short: string }>> = {
-  withoutZaap: { long: 'Sans Zaap : trajet seul', short: 'sans Zaap' },
-  withZaap: { long: 'Avec Zaap : commande complète', short: 'avec Zaap' },
-  zaapOnly: { long: 'Zaap seul', short: 'zaap seul' },
-};
-
-export interface PaletteVariant {
-  kind: PaletteVariantKind;
-  /** Texte exact à copier. */
-  text: string;
-}
 
 /** Étape d'une destination à plusieurs étapes : `index` à partir de 1, `count` = nombre d'étapes. */
 export interface PaletteStep {
@@ -36,13 +13,13 @@ export interface PaletteStep {
 }
 
 /** `farm` : un parcours Farm, une seule ligne, qui ouvre la fenêtre du parcours au lieu de copier. */
-export type PaletteEntryKind = 'card' | 'farm' | 'zaap';
+export type PaletteEntryKind = 'card' | 'farm';
 
 export interface PaletteEntry {
   /** Clé React stable : `[destinationId, kind]` ou `[destinationId, kind, indiceÉtape]` en JSON. */
   key: string;
   kind: PaletteEntryKind;
-  /** Identifiant de la destination, ou du zaap pour une ligne `zaap`. */
+  /** Identifiant de la destination. */
   destinationId: string;
   /** Nom de la destination, sans suffixe d'étape. */
   title: string;
@@ -53,34 +30,27 @@ export interface PaletteEntry {
   /** Chemin relatif, résolu par `imageSrc()`. */
   image: string | null;
   favorite: boolean;
-  /**
-   * 0 (rien à copier), 1 ou 2 variantes. À deux, les cases latérales apparaissent et la
-   * première est la variante sélectionnée par défaut (ordre fixé à la construction).
-   */
-  variants: PaletteVariant[];
+  /** Texte exact à copier (`partCommand`) ; `null` : rien à copier, ou ligne Farm (ouvre le parcours). */
+  text: string | null;
 }
 
 /** Lignes déjà fabriquées pour une destination, avec ce dont elles dépendent hors catalogue. */
 interface CachedEntries {
   favorite: boolean;
-  /** Variante préférée à la fabrication (cartes) ; `null` pour une ligne Farm, qui n'en dépend pas. */
-  variant: VariantKind | null;
   entries: readonly PaletteEntry[];
 }
 
 /**
  * Index de la palette, construit une fois par catalogue et dictionnaire chargés : index de
  * recherche (destinations actives, vocabulaire, alias) et parcours Farm déjà analysés. Rien
- * n'est analysé pendant la frappe. Favoris et variante préférée sont donnés à chaque recherche :
- * les changer ne reconstruit rien.
+ * n'est analysé pendant la frappe. Les favoris sont donnés à chaque recherche : les changer ne
+ * reconstruit rien.
  */
 export interface PaletteIndex {
   /** Index de recherche des destinations actives, alias compris. */
   search: SearchIndex;
   /** Parcours analysé par identifiant de destination Farm. */
   routes: ReadonlyMap<string, FarmRoute>;
-  /** Référentiel des zaaps livré (recherche « proche X,Y », issue n°7). */
-  zaaps: ZaapCatalog;
   /**
    * Lignes déjà fabriquées, par clé de ligne (cartes : clé de la destination, voir
    * `searchPalette`). Une même destination redonne le MÊME objet d'une frappe à l'autre : les

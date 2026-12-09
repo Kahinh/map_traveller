@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { buildDictionary, EMPTY_DICTIONARY, type AliasDictionary } from '../features/aliases/aliases';
 import { formatValidationErrors, type Destination } from '../features/catalog/schema';
-import type { VariantKind } from '../features/commands/cardParts';
-import { DEFAULT_VARIANT } from '../features/palette/entries';
 import { textFingerprint } from '../features/palette/fingerprint';
 import { errorText } from '../lib/errors';
 import { initImages } from '../lib/tauri/images';
@@ -10,7 +8,6 @@ import { onStoreChanged } from '../lib/tauri/palette';
 import {
   DEFAULT_ALIASES,
   loadFavorites,
-  loadPaletteSettings,
   parseAliasesText,
   parseCatalogText,
   readStoreText,
@@ -18,8 +15,8 @@ import {
 } from '../lib/tauri/storeRead';
 
 /** Fichiers relus par la palette. */
-type PaletteStore = Extract<StoreName, 'catalog' | 'aliases' | 'favorites' | 'settings'>;
-const PALETTE_STORES: readonly PaletteStore[] = ['catalog', 'aliases', 'favorites', 'settings'];
+type PaletteStore = Extract<StoreName, 'catalog' | 'aliases' | 'favorites'>;
+const PALETTE_STORES: readonly PaletteStore[] = ['catalog', 'aliases', 'favorites'];
 const isPaletteStore = (name: string): name is PaletteStore => (PALETTE_STORES as readonly string[]).includes(name);
 
 /** Vrai si les deux ensembles ont les mêmes éléments. */
@@ -35,30 +32,27 @@ export interface PaletteData {
   destinations: readonly Destination[];
   favorites: ReadonlySet<string>;
   dictionary: AliasDictionary;
-  /** Réglage « variante sélectionnée par défaut » (issue n°11). */
-  defaultVariant: VariantKind;
   /** Premier chargement terminé (réussi ou non). */
   loaded: boolean;
   /** Échec du dernier chargement, sinon catalogue invalide, sinon `null`. */
   loadError: string | null;
-  /** Relit les quatre fichiers (montage, chaque affichage). */
+  /** Relit les trois fichiers (montage, chaque affichage). */
   reload: () => Promise<void>;
 }
 
 /**
- * Données de la palette : catalogue, alias, favoris et réglage de variante, lus en lecture seule.
+ * Données de la palette : catalogue, alias et favoris, lus en lecture seule.
  * Chaque fichier écrit par la fenêtre principale (`store:changed`) est relu tout de suite,
  * palette masquée comprise, pour que la prochaine ouverture n'ait rien à reconstruire.
  *
  * Un catalogue ou des alias dont l'empreinte n'a pas changé ne sont ni revalidés ni réindexés :
  * l'état, donc l'index de recherche et les parcours analysés, est réutilisé tel quel. Un
- * changement de favoris ou de variante ne touche pas aux destinations ni au dictionnaire.
+ * changement de favoris ne touche pas aux destinations ni au dictionnaire.
  */
 export function usePaletteData(): PaletteData {
   const [destinations, setDestinations] = useState<readonly Destination[]>([]);
   const [favorites, setFavorites] = useState<ReadonlySet<string>>(new Set());
   const [dictionary, setDictionary] = useState<AliasDictionary>(EMPTY_DICTIONARY);
-  const [defaultVariant, setDefaultVariant] = useState<VariantKind>(DEFAULT_VARIANT);
   const [loaded, setLoaded] = useState(false);
   /** Catalogue invalide : conservée tant que le texte du fichier ne change pas. */
   const [catalogError, setCatalogError] = useState<string | null>(null);
@@ -66,7 +60,7 @@ export function usePaletteData(): PaletteData {
   const [readError, setReadError] = useState<string | null>(null);
   const loadSeq = useRef(0);
   /** Dernière lecture lancée par fichier : seule la plus récente s'applique. */
-  const storeSeq = useRef<Record<PaletteStore, number>>({ catalog: 0, aliases: 0, favorites: 0, settings: 0 });
+  const storeSeq = useRef<Record<PaletteStore, number>>({ catalog: 0, aliases: 0, favorites: 0 });
   /** Empreintes des fichiers au dernier chargement. */
   const catalogPrint = useRef<string | null>(null);
   const aliasesPrint = useRef<string | null>(null);
@@ -104,11 +98,6 @@ export function usePaletteData(): PaletteData {
         if (!stale()) setFavorites((prev) => (sameSet(prev, favs) ? prev : favs));
         return;
       }
-      case 'settings': {
-        const settings = await loadPaletteSettings();
-        if (!stale()) setDefaultVariant(settings.defaultVariant);
-        return;
-      }
     }
   }, []);
 
@@ -138,7 +127,6 @@ export function usePaletteData(): PaletteData {
     destinations,
     favorites,
     dictionary,
-    defaultVariant,
     loaded,
     loadError: readError ?? catalogError,
     reload,

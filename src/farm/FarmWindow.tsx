@@ -4,7 +4,7 @@ import { useFarmProgress } from '../app/useFarmProgress';
 import { farmProgressText, FarmSteps } from '../components/FarmSteps';
 import { CloseIcon, MarkIcon } from '../components/icons';
 import type { Destination } from '../features/catalog/schema';
-import { farmNextCopy, farmStartCommand, farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
+import { farmNextCopy, farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
 import { errorText } from '../lib/errors';
 import { getFarmId, hideFarm, onFarmNext, onFarmOpen } from '../lib/tauri/farm';
 import { onStoreChanged } from '../lib/tauri/palette';
@@ -93,7 +93,6 @@ export function FarmWindow() {
   const route = useMemo(() => (farm ? parseFarmRoute(farm.command) : null), [farm]);
   const step = farm ? progress.stepOf(farm.id) : -1;
   const currentStep = step >= 0 ? step : null;
-  const start = route ? farmStartCommand(route) : null;
 
   // Raccourci global « position suivante » (Rust n'émet `farm:next` que fenêtre affichée) : la
   // position qui suit la dernière cliquée devient la position courante et se copie. Lu par une
@@ -109,7 +108,7 @@ export function FarmWindow() {
         return;
       }
       setStep(farm.id, next.step);
-      void copy(next.start ? 'start' : String(next.step), next.text, NOTHING_TO_COPY);
+      void copy(String(next.step), next.text, NOTHING_TO_COPY);
     };
   }, [farm, route, step, setStep, copy]);
   useEffect(() => onFarmNext(() => nextRef.current()), []);
@@ -146,14 +145,8 @@ export function FarmWindow() {
       ) : (
         <FarmSteps
           route={route}
-          hasStart={start !== null}
           currentStep={currentStep}
           feedbackKey={feedback && feedback.kind === 'copied' ? feedback.key : null}
-          onStart={() => {
-            // « Début » mène à la première position : c'est elle qui devient la position courante.
-            progress.setStep(farm.id, 0);
-            void copy('start', start, NOTHING_TO_COPY);
-          }}
           onStep={(i) => {
             progress.setStep(farm.id, i);
             void copy(String(i), farmStepCommand(route, i), NOTHING_TO_COPY);

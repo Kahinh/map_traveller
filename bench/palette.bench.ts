@@ -97,7 +97,7 @@ describe('benchmark de la palette', () => {
       const before = heapUsed();
       const index = buildPaletteIndex(list, dictionary);
       const heap = heapUsed() - before;
-      const first = searchPalette(index, 'rdv', { limit: PALETTE_LIMIT }).entries[0]?.title ?? '(rien)';
+      const first = searchPalette(index, 'rdv', { limit: PALETTE_LIMIT })[0]?.title ?? '(rien)';
       builds.push({ size, build: buildTimes.sort((a, b) => a - b), heap, first });
 
       const pick = (k: number) => Math.floor((k * 7919) % size);

@@ -34,7 +34,10 @@ export interface FarmIssue {
 export interface FarmRoute {
   /** Commande brute complète, inchangée. */
   command: string;
-  /** Premier segment `/zaap` éventuel (ne constitue pas une étape). */
+  /**
+   * Premier segment `/zaap` éventuel d'un parcours saisi avant la mise à jour de Dofus 3 : ni une
+   * étape, ni copié (`/travel` passe de lui-même par le zaap le plus proche).
+   */
   zaapPrefix: string | null;
   steps: FarmStep[];
   /** Segments non reconnus : jamais supprimés en silence, l'éditeur doit les afficher. */
@@ -81,18 +84,6 @@ export function isValidFarmRoute(route: FarmRoute): boolean {
 }
 
 /**
- * Case « Début » de la fenêtre du parcours : le Zaap initial et la première position, tels que
- * saisis (texte brut de la commande jusqu'à la fin du premier segment `/travel`). `null` si le
- * parcours ne commence pas par un `/zaap` ou n'a aucune étape : la case n'apparaît pas, la
- * première position suffit.
- */
-export function farmStartCommand(route: FarmRoute): string | null {
-  const first = route.steps[0];
-  if (route.zaapPrefix === null || !first) return null;
-  return route.command.slice(0, first.end).trim();
-}
-
-/**
  * Clic sur l'étape `stepIndex` : son segment `/travel` seul, tel que saisi (blancs de bord
  * retirés). Le jeu n'enchaîne pas plusieurs `/travel` : chaque position se copie une à une.
  * `null` pour un indice invalide.
@@ -107,29 +98,21 @@ export function farmStepCommand(route: FarmRoute, stepIndex: number): string | n
 export interface FarmNextCopy {
   /** Indice de la position qui devient la position courante. */
   step: number;
-  /** Texte brut copié (`farmStartCommand` ou `farmStepCommand`). */
+  /** Texte brut copié (`farmStepCommand`). */
   text: string;
-  /** Vrai si c'est la case « Début » qui est copiée (aucune position cliquée jusque-là). */
-  start: boolean;
 }
 
 /**
  * Raccourci global « position suivante » : la position qui suit `current` (dernière position
- * cliquée, -1 si aucune). Aucune position encore : « Début » si le parcours commence par un
- * `/zaap`, sinon la première position. Après la dernière : retour à la première (parcours en
- * boucle). `null` si le parcours n'a aucune étape. Le texte vient toujours de `farmStartCommand`
- * / `farmStepCommand` (invariant 3).
+ * cliquée, -1 si aucune). Aucune position encore : la première. Après la dernière : retour à la
+ * première (parcours en boucle). `null` si le parcours n'a aucune étape. Le texte vient toujours
+ * de `farmStepCommand` (invariant 3).
  */
 export function farmNextCopy(route: FarmRoute, current: number): FarmNextCopy | null {
   const count = route.steps.length;
   if (count === 0) return null;
-  if (!Number.isInteger(current) || current < 0 || current >= count) {
-    const start = farmStartCommand(route);
-    if (start !== null) return { step: 0, text: start, start: true };
-    const first = farmStepCommand(route, 0);
-    return first === null ? null : { step: 0, text: first, start: false };
-  }
-  const step = (current + 1) % count;
+  const valid = Number.isInteger(current) && current >= 0 && current < count;
+  const step = valid ? (current + 1) % count : 0;
   const text = farmStepCommand(route, step);
-  return text === null ? null : { step, text, start: false };
+  return text === null ? null : { step, text };
 }

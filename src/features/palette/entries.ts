@@ -2,34 +2,17 @@
  * Palette de recherche : index et lignes de résultats. Fonctions pures.
  *
  * Aucune règle de copie n'est réécrite ici : les cartes passent par `cardParts` /
- * `partCommand`. Un parcours Farm donne UNE ligne, qui ne copie rien : elle ouvre la fenêtre du
- * parcours, où chaque position se copie une à une. Les commandes sont du texte brut, jamais modifié.
+ * `partCommand`, une seule copie par ligne. Un parcours Farm donne UNE ligne, qui ne copie rien :
+ * elle ouvre la fenêtre du parcours, où chaque position se copie une à une. Les commandes sont du texte brut, jamais modifié.
  */
 import { EMPTY_DICTIONARY, type AliasDictionary } from '../aliases/aliases';
 import type { Destination } from '../catalog/schema';
 import { buildSearchIndex, searchIndexRank } from '../catalog/searchIndex';
-import { cardParts, cardPartVariants, orderVariants, type PartIndex, type VariantKind } from '../commands/cardParts';
+import { cardParts, partCommand, type PartIndex } from '../commands/cardParts';
 import { parseFarmRoute, type FarmRoute } from '../farm/farmRoute';
-import {
-  paletteKey,
-  subtitleBase,
-  VARIANT_LABELS,
-  type PaletteEntry,
-  type PaletteIndex,
-  type PaletteVariantKind,
-} from './types';
-import {
-  DEFAULT_WORLD,
-  EMPTY_ZAAPS,
-  formatDistance,
-  NEAR_EXAMPLE,
-  nearestZaaps,
-  parseNearQuery,
-  type NearestZaap,
-  type ZaapCatalog,
-} from '../zaaps/zaaps';
+import { paletteKey, subtitleBase, type PaletteEntry, type PaletteIndex } from './types';
 
-export type { PaletteEntry, PaletteVariantKind } from './types';
+export type { PaletteEntry } from './types';
 
 /** Nombre maximal de lignes affichées (pas de virtualisation). */
 export const PALETTE_LIMIT = 50;
@@ -40,35 +23,31 @@ export const STEP_NAMES: Record<PartIndex, string> = {
   2: 'sur place',
 };
 
-/** Variante sélectionnée par défaut (réglage absent) : le comportement d'avant l'issue n°11. */
-export const DEFAULT_VARIANT: VariantKind = 'withoutZaap';
-
 const NO_FAVORITES: ReadonlySet<string> = new Set();
 
 /**
  * Index de la palette : destinations actives seulement, index de recherche construit avec le
  * dictionnaire d'alias, et chaque parcours Farm analysé une seule fois ici (jamais pendant la
- * frappe). Ni favoris ni variante préférée : ils sont donnés à chaque recherche.
+ * frappe). Les favoris sont donnés à chaque recherche.
  */
 export function buildPaletteIndex(
   destinations: readonly Destination[],
   dictionary: AliasDictionary = EMPTY_DICTIONARY,
-  zaaps: ZaapCatalog = EMPTY_ZAAPS,
 ): PaletteIndex {
   const search = buildSearchIndex(destinations, dictionary);
   const routes = new Map<string, FarmRoute>();
   for (const d of search.docs) {
     if (d.category === 'farm') routes.set(d.id, parseFarmRoute(d.command));
   }
-  return { search, routes, zaaps, cache: new Map() };
+  return { search, routes, cache: new Map() };
 }
 
 /**
  * Lignes d'une carte PNJ / Donjon / Lieu-dit (issue n°11) : UNE LIGNE PAR ÉTAPE (`cardParts`),
- * dans l'ordre. Chaque ligne porte ses propres variantes (`partVariants`), la variante préférée
- * en premier. Le nombre d'étapes vient des données, jamais d'une constante.
+ * dans l'ordre. Chaque ligne porte le texte de sa propre étape (`partCommand`). Le nombre d'étapes
+ * vient des données, jamais d'une constante.
  */
-export function cardEntries(d: Destination, favorite: boolean, defaultVariant: VariantKind = DEFAULT_VARIANT): PaletteEntry[] {
+export function cardEntries(d: Destination, favorite: boolean): PaletteEntry[] {
   const parts = cardParts(d);
   const split = parts.length > 1;
   return parts.map((part) => ({
@@ -80,63 +59,8 @@ export function cardEntries(d: Destination, favorite: boolean, defaultVariant: V
     subtitle: split ? `${subtitleBase(d)} · ${STEP_NAMES[part.index]}` : subtitleBase(d),
     image: d.image,
     favorite,
-    variants: orderVariants(cardPartVariants(d, part), defaultVariant),
+    text: partCommand(part),
   }));
-}
-
-/**
- * Ligne d'un zaap proposé pour la position tapée : une seule variante, la commande du zaap telle
- * que livrée. Aucun `/travel` vers la position n'est ajouté : on veut se rendre au zaap, pas
- * revenir à la position tapée.
- */
-function zaapEntry(near: NearestZaap): PaletteEntry {
-  const { zaap, distance } = near;
-  return {
-    key: paletteKey(zaap.id, 'zaap'),
-    kind: 'zaap',
-    destinationId: zaap.id,
-    title: zaap.name,
-    step: null,
-    subtitle: `${formatDistance(distance)} · Zaap ${zaap.x},${zaap.y} · ${zaap.zone}`,
-    image: null,
-    favorite: false,
-    variants: [{ kind: 'zaapOnly', text: zaap.command }],
-  };
-}
-
-/**
- * Recherche « proche X,Y » (issue n°7) : les zaaps les plus proches, ou un message court.
- * `null` si la requête n'est pas une recherche de zaap.
- */
-function searchNearestZaap(zaaps: ZaapCatalog, query: string): PaletteSearchResult | null {
-  const near = parseNearQuery(query, zaaps.worlds);
-  switch (near.kind) {
-    case 'none':
-      return null;
-    case 'incomplete':
-      return { entries: [], notice: `Position attendue : ${NEAR_EXAMPLE}` };
-    case 'invalid':
-      return { entries: [], notice: near.message };
-  }
-  const world = near.world?.id ?? DEFAULT_WORLD;
-  const found = nearestZaaps(zaaps.zaaps, near.position, world);
-  if (found.length === 0) {
-    const name = near.world?.name ?? zaaps.worlds.find((w) => w.id === world)?.name ?? world;
-    return { entries: [], notice: `Aucun zaap répertorié dans ${name}` };
-  }
-  return { entries: found.map(zaapEntry), notice: null };
-}
-
-/** Libellé d'une variante : infobulle et lecteur d'écran. */
-export const variantLabel = (kind: PaletteVariantKind): string => VARIANT_LABELS[kind].long;
-
-/** Libellé court d'une variante : pied d'aide (« sans Zaap », « zaap seul »…). */
-export const variantShortLabel = (kind: PaletteVariantKind): string => VARIANT_LABELS[kind].short;
-
-export interface PaletteSearchResult {
-  entries: PaletteEntry[];
-  /** Message à afficher au-dessus des résultats (position tapée absente), ou `null`. */
-  notice: string | null;
 }
 
 export interface PaletteSearchOptions {
@@ -144,30 +68,27 @@ export interface PaletteSearchOptions {
   limit: number;
   /** Favoris actuels : classement et étoile. */
   favorites?: ReadonlySet<string>;
-  /** Variante sélectionnée par défaut (réglage, issue n°11). */
-  defaultVariant?: VariantKind;
 }
 
 /**
  * Lignes d'une destination, prises dans le cache de l'index si elles ont été fabriquées avec
- * le même favori et la même variante préférée : même objet d'une frappe à l'autre.
+ * le même favori : même objet d'une frappe à l'autre.
  */
 function cachedEntries(
   index: PaletteIndex,
   key: string,
   favorite: boolean,
-  variant: VariantKind | null,
   make: () => readonly PaletteEntry[],
 ): readonly PaletteEntry[] {
   const hit = index.cache.get(key);
-  if (hit && hit.favorite === favorite && hit.variant === variant) return hit.entries;
+  if (hit && hit.favorite === favorite) return hit.entries;
   const entries = make();
-  index.cache.set(key, { favorite, variant, entries });
+  index.cache.set(key, { favorite, entries });
   return entries;
 }
 
 /**
- * Ligne d'un parcours Farm : aucune variante à copier, son activation ouvre la fenêtre du
+ * Ligne d'un parcours Farm : aucun texte à copier, son activation ouvre la fenêtre du
  * parcours (`Palette`). Le sous-titre donne le nombre de positions.
  */
 export function farmEntry(d: Destination, route: FarmRoute, favorite: boolean): PaletteEntry {
@@ -183,7 +104,7 @@ export function farmEntry(d: Destination, route: FarmRoute, favorite: boolean): 
     subtitle: `${subtitleBase(d)} · ${count}${check}`,
     image: d.image,
     favorite,
-    variants: [],
+    text: null,
   };
 }
 
@@ -193,14 +114,9 @@ export function farmEntry(d: Destination, route: FarmRoute, favorite: boolean): 
  * fabrication s'arrête au plafond `limit` : une requête d'une lettre ne construit pas les lignes
  * de tout le catalogue.
  */
-export function searchPalette(index: PaletteIndex, query: string, options: PaletteSearchOptions): PaletteSearchResult {
+export function searchPalette(index: PaletteIndex, query: string, options: PaletteSearchOptions): PaletteEntry[] {
   const limit = Math.max(0, options.limit);
   const favorites = options.favorites ?? NO_FAVORITES;
-  const defaultVariant = options.defaultVariant ?? DEFAULT_VARIANT;
-
-  // « proche X,Y » : recherche du zaap le plus proche, exclusive des autres résultats.
-  const zaapResult = searchNearestZaap(index.zaaps, query);
-  if (zaapResult) return { entries: zaapResult.entries.slice(0, limit), notice: zaapResult.notice };
 
   const { routes } = index;
   const entries: PaletteEntry[] = [];
@@ -215,13 +131,11 @@ export function searchPalette(index: PaletteIndex, query: string, options: Palet
   for (const d of searchIndexRank(index.search, query, favorites)) {
     if (entries.length >= limit) break;
     if (d.category !== 'farm') {
-      add(cachedEntries(index, paletteKey(d.id, 'card'), isFav(d), defaultVariant, () =>
-        cardEntries(d, isFav(d), defaultVariant),
-      ));
+      add(cachedEntries(index, paletteKey(d.id, 'card'), isFav(d), () => cardEntries(d, isFav(d))));
       continue;
     }
     const route = routes.get(d.id);
-    if (route) add(cachedEntries(index, paletteKey(d.id, 'farm'), isFav(d), null, () => [farmEntry(d, route, isFav(d))]));
+    if (route) add(cachedEntries(index, paletteKey(d.id, 'farm'), isFav(d), () => [farmEntry(d, route, isFav(d))]));
   }
-  return { entries, notice: null };
+  return entries;
 }

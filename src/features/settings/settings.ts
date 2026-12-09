@@ -10,17 +10,13 @@
  * - `tray.minimizeToTray` (issue n°14) : écrit par l'interface, LU par Rust au moment de réduire
  *   (`src-tauri/src/main_window.rs`) ; `true` si absent ou invalide, comme côté Rust. Les autres
  *   clés de `tray` sont conservées.
- * - `palette.defaultVariant` (issue n°11) : écrit par la fenêtre principale, LU par la palette à
- *   chaque affichage ; `withoutZaap` si absent ou invalide (comportement d'avant). Les autres clés
- *   de `palette` sont conservées.
+ * - `palette` (ancien réglage « variante par défaut », retiré avec le `/zaap`) : plus lu ni écrit,
+ *   conservé tel quel dans le fichier comme toute clé inconnue.
  * - `shortcuts` appartient à Rust (`set_shortcut`) : l'interface le lit mais ne l'écrit jamais ;
  *   `mergeSettings` le reprend tel quel du fichier, et Rust le protège de son côté (`save_store`).
  */
 import { DEFAULT_SHORTCUTS, normalizeAccelerator, type ShortcutAction } from './accelerator';
-import { DEFAULT_PALETTE_SETTINGS, parsePaletteSettings, type PaletteSettings } from './paletteSettings';
 import { isRecord } from '../shared/json';
-
-export type { PaletteSettings } from './paletteSettings';
 
 /** Manuel : rien n'est contacté sans action de l'utilisateur. Automatique : vérification au lancement. */
 export type UpdateMode = 'manual' | 'auto';
@@ -47,7 +43,6 @@ export interface Settings {
   alwaysOnTop: boolean;
   updates: UpdateSettings;
   tray: TraySettings;
-  palette: PaletteSettings;
   /** Lecture seule côté interface : modifié uniquement par les commandes Rust. */
   shortcuts: Record<ShortcutAction, string>;
 }
@@ -57,7 +52,6 @@ export interface SettingsPatch {
   alwaysOnTop?: boolean;
   updates?: Partial<UpdateSettings>;
   tray?: Partial<TraySettings>;
-  palette?: Partial<PaletteSettings>;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -66,7 +60,6 @@ export const DEFAULT_SETTINGS: Settings = {
   updates: { mode: 'manual' },
   // Activé par défaut (décision 6 de l'issue n°14) : le bouton fermer, lui, quitte toujours.
   tray: { minimizeToTray: true },
-  palette: DEFAULT_PALETTE_SETTINGS,
   shortcuts: { ...DEFAULT_SHORTCUTS },
 };
 
@@ -133,7 +126,6 @@ export function parseSettings(input: unknown): Settings {
       minimizeToTray:
         typeof tray.minimizeToTray === 'boolean' ? tray.minimizeToTray : DEFAULT_SETTINGS.tray.minimizeToTray,
     },
-    palette: parsePaletteSettings(data),
     shortcuts: { toggleMain, palette: paletteShortcut, farmNext },
   };
 }
@@ -148,7 +140,6 @@ export function applySettingsPatch(settings: Settings, patch: SettingsPatch): Se
     alwaysOnTop: patch.alwaysOnTop ?? settings.alwaysOnTop,
     updates: { ...settings.updates, ...definedUpdateFields(patch.updates ?? {}) },
     tray: { minimizeToTray: patch.tray?.minimizeToTray ?? settings.tray.minimizeToTray },
-    palette: { defaultVariant: patch.palette?.defaultVariant ?? settings.palette.defaultVariant },
   };
 }
 
@@ -163,12 +154,10 @@ export function mergeSettings(raw: unknown, settings: Settings): Record<string, 
   const base = isRecord(raw) ? raw : {};
   const updates = isRecord(base.updates) ? base.updates : {};
   const tray = isRecord(base.tray) ? base.tray : {};
-  const palette = isRecord(base.palette) ? base.palette : {};
   return {
     ...base,
     alwaysOnTop: settings.alwaysOnTop,
     updates: { ...updates, ...definedUpdateFields(settings.updates), mode: settings.updates.mode },
     tray: { ...tray, minimizeToTray: settings.tray.minimizeToTray },
-    palette: { ...palette, defaultVariant: settings.palette.defaultVariant },
   };
 }

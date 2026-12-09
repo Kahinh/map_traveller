@@ -1,16 +1,13 @@
 import type { MouseEvent } from 'react';
 import type { FarmRoute } from '../features/farm/farmRoute';
-import { MarkIcon, PlayIcon } from './icons';
+import { MarkIcon } from './icons';
 
 interface Props {
   route: FarmRoute;
-  /** Case « Début » affichée : le parcours commence par un `/zaap` (`farmStartCommand`). */
-  hasStart: boolean;
   /** Indice de la dernière position cliquée, ou `null`. */
   currentStep: number | null;
-  /** Clé de la case ayant reçu un retour visuel : `start` ou indice d'étape. */
+  /** Clé de la case ayant reçu un retour visuel : indice d'étape. */
   feedbackKey: string | null;
-  onStart: () => void;
   onStep: (index: number) => void;
 }
 
@@ -24,12 +21,11 @@ const bothClicks = (fn: () => void) => ({
 });
 
 /**
- * Cases d'un parcours Farm : « Début » (Zaap et première position) si le parcours commence par
- * un `/zaap`, puis une case par position, qui copie son seul `/travel` (invariant 3). La
+ * Cases d'un parcours Farm : une case par position, qui copie son seul `/travel` (invariant 3). La
  * dernière position cliquée reste mise en évidence et les précédentes sont estompées, pour se
  * repérer d'un coup d'œil.
  */
-export function FarmSteps({ route, hasStart, currentStep, feedbackKey, onStart, onStep }: Props) {
+export function FarmSteps({ route, currentStep, feedbackKey, onStep }: Props) {
   const total = route.steps.length;
   return (
     <>
@@ -49,17 +45,6 @@ export function FarmSteps({ route, hasStart, currentStep, feedbackKey, onStart, 
           </div>
         ) : (
           <div className="grid grid--steps">
-            {hasStart && (
-              <button
-                type="button"
-                className={`step step--start${feedbackKey === 'start' ? ' is-copied' : ''}`}
-                title="Copier le Zaap et la première position"
-                {...bothClicks(onStart)}
-              >
-                <PlayIcon />
-                Début
-              </button>
-            )}
             {route.steps.map((s) => {
               const cls = [
                 'step',

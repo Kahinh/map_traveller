@@ -4,7 +4,7 @@
  * Entrée agit sur la DERNIÈRE VALEUR SAISIE, jamais sur des résultats en retard : si le champ
  * contient déjà « rdv » alors que la liste affichée est encore celle de « rd » (frappe plus
  * rapide que le rendu), la recherche est refaite aussitôt sur « rdv » et sa première ligne est
- * copiée, dans sa variante par défaut. Aucune ligne d'une requête plus ancienne n'est copiée.
+ * copiée. Aucune ligne d'une requête plus ancienne n'est copiée.
  */
 import type { NavState } from './navigation';
 import type { PaletteEntry } from './types';
@@ -15,28 +15,16 @@ export interface ShownResults {
   entries: readonly PaletteEntry[];
 }
 
-/** Ligne à copier et texte de la variante choisie (`null` : rien à copier, avertissement). */
+/** Ligne à copier et son texte (`null` : rien à copier, avertissement). */
 export interface CopyChoice {
   entry: PaletteEntry;
   text: string | null;
 }
 
 /**
- * Texte de la variante `choice` de la ligne (bornée à ses variantes), ou de l'autre variante si
- * `alternate` (Ctrl+Entrée, clic droit sur la ligne). `null` : la ligne n'a rien à copier.
- */
-export function variantText(entry: PaletteEntry, choice: number, alternate: boolean): string | null {
-  const { variants } = entry;
-  let idx = Math.min(Math.max(0, choice), Math.max(0, variants.length - 1));
-  if (alternate && variants.length === 2) idx = 1 - idx;
-  return variants[idx]?.text ?? null;
-}
-
-/**
  * Décision de la touche Entrée.
  * - `value` : valeur du champ au moment de la touche (`input.value`) ;
  * - `shown` et `nav` : résultats affichés, leur requête, et la sélection dans ces résultats ;
- * - `alternate` : Ctrl (ou Cmd) enfoncé ;
  * - `search` : recherche synchrone, avec les mêmes options que l'affichage.
  * Renvoie `null` (aucune copie) pour un champ vide ou sans résultat.
  */
@@ -44,17 +32,16 @@ export function enterChoice(
   value: string,
   shown: ShownResults,
   nav: NavState,
-  alternate: boolean,
   search: (query: string) => readonly PaletteEntry[],
 ): CopyChoice | null {
   if (value.trim() === '') return null;
   if (value === shown.query) {
     const entry = nav.index >= 0 ? shown.entries[nav.index] : undefined;
-    return entry ? { entry, text: variantText(entry, nav.choice, alternate) } : null;
+    return entry ? { entry, text: entry.text } : null;
   }
   // Résultats en retard sur le champ : la sélection affichée ne vaut plus rien, première ligne.
   const entry = search(value)[0];
-  return entry ? { entry, text: variantText(entry, 0, alternate) } : null;
+  return entry ? { entry, text: entry.text } : null;
 }
 
 /**

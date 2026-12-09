@@ -14,7 +14,7 @@ import {
   type DestinationDraft,
 } from '../src/features/catalog/editor';
 import { SCHEMA_VERSION, validateCatalog, type Catalog, type Destination } from '../src/features/catalog/schema';
-import { leftClickCommand, rightClickCommand } from '../src/features/commands/copyRules';
+import { copyCommand } from '../src/features/commands/copyRules';
 import { parseFarmRoute } from '../src/features/farm/farmRoute';
 import { makeDestination } from './helpers/destination';
 
@@ -351,35 +351,33 @@ describe('duplication', () => {
 });
 
 describe('aperçu', () => {
-  it('classique avec Zaap : identique à leftClickCommand / rightClickCommand', () => {
+  it('classique avec Zaap : identique à copyCommand, sans le /zaap initial', () => {
     const command = '/zaap 5 -18;/travel 1 1';
     const p = draftPreview(draft({ command }));
-    expect(p).toEqual({
-      kind: 'classic',
-      parts: [{ index: 1, left: leftClickCommand(command), right: rightClickCommand(command) }],
-    });
+    expect(p).toEqual({ kind: 'classic', parts: [{ index: 1, text: copyCommand(command) }] });
+    expect(p.kind === 'classic' && p.parts[0]?.text).toBe('/travel 1 1');
   });
 
-  it('classique sans Zaap : gauche = droit = commande', () => {
+  it('classique sans Zaap : la commande', () => {
     const command = '/travel 1 1;/travel 2 2';
     const p = draftPreview(draft({ category: 'place', command }));
-    expect(p.kind === 'classic' && p.parts[0]).toEqual({ index: 1, left: command, right: command });
+    expect(p.kind === 'classic' && p.parts[0]).toEqual({ index: 1, text: command });
   });
 
   it('commande vide : rien à copier', () => {
     const p = draftPreview(draft({ command: '  ' }));
-    expect(p.kind === 'classic' && p.parts[0]).toEqual({ index: 1, left: null, right: null });
+    expect(p.kind === 'classic' && p.parts[0]).toEqual({ index: 1, text: null });
   });
 
-  it('deux étapes : quatre résultats (étape × bouton)', () => {
+  it('deux étapes : un texte par étape', () => {
     const command = '/zaap 5 -18;/travel 1 1';
-    const command2 = '/zaap 1 2;/travel 2 2';
+    const command2 = '/travel 2 2';
     const p = draftPreview(draft({ category: 'npc', twoStep: true, command, command2 }));
     expect(p).toEqual({
       kind: 'classic',
       parts: [
-        { index: 1, left: '/travel 1 1', right: command },
-        { index: 2, left: '/travel 2 2', right: command2 },
+        { index: 1, text: '/travel 1 1' },
+        { index: 2, text: command2 },
       ],
     });
   });

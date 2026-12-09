@@ -17,7 +17,7 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 1. Lancer Map Traveller : la fenêtre s'ouvre au premier plan, avec le catalogue livré (1 176 destinations : donjons, PNJ, lieux-dits, zaaps) rangé par onglets : Tout, PNJ, Donjons, Lieux-dits, Zaaps, Farm, Favoris.
 2. Taper quelques lettres (`bijou`, `meriana`, `zaap bonta`…) : la grille se filtre aussitôt.
-3. **Clic gauche** sur une carte : la commande sans le `/zaap` initial est copiée. **Clic droit** : la commande complète.
+3. **Clic** (gauche ou droit) sur une carte : sa commande `/travel` est copiée.
 4. Dans le jeu, coller (`Ctrl+V`) dans le chat et valider.
 5. Depuis le jeu, `Ctrl+Alt+Espace` ouvre la **palette de recherche** : taper, `Entrée`, la commande est copiée et la palette se referme.
 
@@ -25,21 +25,20 @@ Petite fenêtre Windows à garder au-dessus de **Dofus** (mode fenêtré ou sans
 
 | Action sur une carte | Copie |
 |---|---|
-| Clic gauche | la commande **sans le `/zaap` initial** |
-| Clic droit | la commande **complète**, Zaap compris |
+| Clic gauche ou droit | la commande `/travel` de la carte |
 | Étoile (coin de la carte) | ajoute ou retire des favoris, sans rien copier |
 
-Exemple (coordonnées fictives) : `/zaap 5 -18;/travel 1 1;/travel 2 2` donne `/travel 1 1;/travel 2 2` au clic gauche et la commande entière au clic droit. Seul le **premier** segment est retiré, et seulement s'il s'agit d'un `/zaap` ; le reste est copié exactement tel quel. Une commande vide ne copie rien et un message le signale.
+Depuis la mise à jour de Dofus 3, `/travel` passe de lui-même par le zaap le plus proche : Map Traveller ne copie plus jamais de `/zaap`. Une commande enregistrée avant (par exemple, coordonnées fictives, `/zaap 5 -18;/travel 1 1;/travel 2 2`) reste dans votre catalogue telle quelle, mais son `/zaap` initial est laissé de côté à la copie : `/travel 1 1;/travel 2 2`. Une commande réduite à `/zaap X Y` copie `/travel X Y`. Le reste est copié exactement tel quel. Une commande vide ne copie rien et un message le signale.
 
-L'infobulle d'une carte dit ce que font ses clics : « Clic gauche : sans Zaap · clic droit : avec Zaap » quand la commande commence par un `/zaap` suivi d'autre chose, « Clic droit : copier le Zaap · clic gauche : rien » pour une commande réduite à un `/zaap`, sinon « Clic : copier » (les deux clics copient alors la même commande). Dans la recherche, Entrée copie la première carte comme un clic gauche, ou comme un clic droit si le clic gauche n'a rien à copier. Après une copie, la bulle en bas de la fenêtre affiche « Copié sans Zaap », « Copié avec Zaap » ou « Copié », suivi de la commande copiée.
+L'infobulle d'une carte dit « Clic : copier ». Dans la recherche, Entrée copie la première carte. Après une copie, la bulle en bas de la fenêtre affiche « Copié », suivi de la commande copiée.
 
-**Cartes Zaap** (onglet Zaaps). Une carte Zaap porte la seule commande `/zaap X Y` du zaap : clic gauche et clic droit la copient telle quelle, sans `/travel` (infobulle « Clic : copier »). Dans la palette, sa ligne n'a qu'une commande, sans choix avec / sans Zaap. Exemple : taper « Zaap Bonta » propose le zaap de Bonta en premier.
+**Cartes Zaap** (onglet Zaaps). Une carte Zaap copie `/travel X Y` vers la position du zaap. Exemple : taper « Zaap Bonta » propose le zaap de Bonta en premier.
 
-**Cartes à deux étapes** (PNJ et Donjons). Pour un trajet qui demande un passage manuel (portail, PNJ, entrée d'une dimension), la carte est coupée en deux triangles par une diagonale : le triangle haut-gauche (repère « 1 ») copie le trajet jusqu'à l'accès, le triangle bas-droite (repère « 2 ») le trajet sur place. Chaque triangle suit les mêmes règles de clic. Franchir le passage reste à faire soi-même.
+**Cartes à deux étapes** (PNJ et Donjons). Pour un trajet qui demande un passage manuel (portail, PNJ, entrée d'une dimension), la carte est coupée en deux triangles par une diagonale : le triangle haut-gauche (repère « 1 ») copie le trajet jusqu'à l'accès, le triangle bas-droite (repère « 2 ») le trajet sur place. Chaque triangle copie sa propre commande. Franchir le passage reste à faire soi-même.
 
-**Parcours Farm.** Le jeu n'enchaîne pas plusieurs `/travel` : un clic (gauche ou droit) sur une carte Farm ouvre une petite fenêtre, toujours au premier plan, avec une case par position (`1,1`, `2,2`…). Chaque case copie son seul `/travel` : on clique la première position, on s'y rend, puis la suivante, et ainsi de suite. La dernière case cliquée reste en évidence (et les précédentes estompées) tant que l'application tourne, même si l'on ferme la fenêtre. Si le parcours commence par un `/zaap`, une case « Début » copie le Zaap et la première position. La fenêtre se déplace par sa barre de titre et se ferme par sa croix ou `Échap`.
+**Parcours Farm.** Le jeu n'enchaîne pas plusieurs `/travel` : un clic (gauche ou droit) sur une carte Farm ouvre une petite fenêtre, toujours au premier plan, avec une case par position (`1,1`, `2,2`…). Chaque case copie son seul `/travel` : on clique la première position, on s'y rend, puis la suivante, et ainsi de suite. La dernière case cliquée reste en évidence (et les précédentes estompées) tant que l'application tourne, même si l'on ferme la fenêtre. La fenêtre se déplace par sa barre de titre et se ferme par sa croix ou `Échap`.
 
-**Position suivante sans quitter le jeu** : tant que la fenêtre d'un parcours est affichée, le raccourci global `Ctrl+Alt+N` (réglable dans Paramètres › Raccourcis) copie la position qui suit la dernière cliquée et la met en évidence, comme un clic sur sa case. Après la dernière position, il revient à la première (son seul `/travel`) ; si aucune position n'a encore été cliquée, il copie « Début » (ou la première position). Fenêtre du parcours fermée : le raccourci ne copie rien.
+**Position suivante sans quitter le jeu** : tant que la fenêtre d'un parcours est affichée, le raccourci global `Ctrl+Alt+N` (réglable dans Paramètres › Raccourcis) copie la position qui suit la dernière cliquée et la met en évidence, comme un clic sur sa case. Après la dernière position, il revient à la première (son seul `/travel`) ; si aucune position n'a encore été cliquée, il copie la première position. Fenêtre du parcours fermée : le raccourci ne copie rien.
 
 Les positions sont repérées par leur numéro : un parcours qui repasse par les mêmes coordonnées fonctionne.
 
@@ -50,9 +49,7 @@ Les positions sont repérées par leur numéro : un parcours qui repasse par les
 | Touche | Effet |
 |---|---|
 | `↑` `↓` | changer de ligne |
-| `Entrée` ou clic | copier la variante sélectionnée ; `Entrée` agit toujours sur ce qui est tapé, même saisi plus vite que l'affichage, et ne copie rien si le champ est vide |
-| `Ctrl+Entrée` ou clic droit | copier l'autre variante |
-| `←` `→` | sur une ligne à deux cases, passer de « sans Zaap » à « avec Zaap » |
+| `Entrée` ou clic (gauche ou droit) | copier la ligne sélectionnée (la commande affichée à droite) ; `Entrée` agit toujours sur ce qui est tapé, même saisi plus vite que l'affichage, et ne copie rien si le champ est vide |
 | `Échap` | fermer sans copier |
 
 - **Recherche tolérante** (aussi dans la fenêtre principale) : par nom, alias, tag, zone ou catégorie (`donjon …`, `zaap …`, `farm …`). Elle ignore les accents, les majuscules, la ponctuation, les mots de liaison (« de », « du », « l' »…) et l'ordre des mots. Si rien ne correspond exactement, elle tolère une faute de frappe (deux à partir de 8 lettres) sur les mots de 4 lettres et plus.
@@ -60,9 +57,7 @@ Les positions sont repérées par leur numéro : un parcours qui repasse par les
 - **Alias** : deux sortes. Le **dictionnaire** (Paramètres › Alias) vaut pour toutes les destinations : un mot y remplace sa signification (`hdv` pour « hôtel des ventes »), un mot de plus affine (`hdv bonta`). Les **alias d'une fiche** (formulaire, Plus d'options) ne désignent qu'elle : un alias déjà porté par une autre destination est refusé. Voir [Paramètres](#paramètres).
 - Les modifications du catalogue et des alias sont prises en compte dès l'enregistrement, sans redémarrer ni rouvrir la palette.
 - **Une ligne par étape** : une carte à deux étapes donne « — Étape 1 » et « — Étape 2 », l'une sous l'autre.
-- **Avec ou sans Zaap** : sur une ligne qui commence par `/zaap` suivi d'un trajet, deux cases à droite, *sans Zaap* et *avec Zaap* ; la case en surbrillance est celle qu'`Entrée` copie, un clic sur une case copie la sienne. La case par défaut se règle dans Paramètres › Palette. Une carte Zaap n'a qu'une commande, donc pas de cases.
 - **Farm** : une seule ligne par parcours ; `Entrée` ou un clic ouvre la fenêtre du parcours (voir plus haut) au lieu de copier.
-- **Zaap le plus proche** : `proche -20,-20` (ou `proche -20 -20`) liste les trois zaaps les plus proches de cette position. `Entrée` (ou un clic) copie la commande du zaap seule : aucun `/travel` vers la position tapée n'est ajouté. `proche incarnam 2,-4` cherche parmi les zaaps d'Incarnam. La distance est comptée en cartes, à vol d'oiseau : la mer et les obstacles ne sont pas pris en compte.
 
 ## Gérer ses destinations
 
@@ -79,9 +74,8 @@ L'engrenage de la barre de titre ouvre les Paramètres. Chaque réglage est enre
 1. **Mises à jour** : version installée, mode (Manuel ou Automatique), bouton « Rechercher ».
 2. **Données** : emplacement de vos données, boutons « Ouvrir » et « Copier le chemin », contenu du dossier.
 3. **Affichage** : « Toujours au premier plan » (même réglage que l'épingle de la barre de titre) et « Réduire dans la zone de notification ».
-4. **Palette** : variante par défaut, *Sans Zaap* ou *Avec Zaap* (ce que copie `Entrée`).
-5. **Alias** : le dictionnaire de la recherche, commun à la fenêtre et à la palette. Les alias fournis (`hdv`, `rdv`) se désactivent ou se remplacent ; les vôtres s'ajoutent, se modifient et se suppriment.
-6. **Raccourcis** : les trois raccourcis globaux (fenêtre, palette, Farm : position suivante). Cliquer sur le champ, puis appuyer sur la combinaison (Ctrl ou Alt, plus une lettre, un chiffre, F1 à F12 ou Espace) ; « Rétablir par défaut » revient à l'origine. Un raccourci déjà pris par une autre application est refusé et l'ancien est conservé.
+4. **Alias** : le dictionnaire de la recherche, commun à la fenêtre et à la palette. Les alias fournis (`hdv`, `rdv`) se désactivent ou se remplacent ; les vôtres s'ajoutent, se modifient et se suppriment.
+5. **Raccourcis** : les trois raccourcis globaux (fenêtre, palette, Farm : position suivante). Cliquer sur le champ, puis appuyer sur la combinaison (Ctrl ou Alt, plus une lettre, un chiffre, F1 à F12 ou Espace) ; « Rétablir par défaut » revient à l'origine. Un raccourci déjà pris par une autre application est refusé et l'ancien est conservé.
 
 ## Raccourcis clavier
 
@@ -148,21 +142,20 @@ Tout est dans `%APPDATA%\MapTraveller\` (Paramètres › Données › « Ouvrir 
 | PNJ | 615 | temples de classe, banques, les PNJ que les quêtes font rencontrer le plus souvent (au moins 3 quêtes : Mériana, Oto Mustam, Kerubim Crépin, le Maître des clefs…) et tous ceux des quêtes principales, des grandes quêtes et des quêtes d'entrée de zone, même pour une seule quête (Hibaba, Capitaine Kradoc, Pandiwan Kenobi…) |
 | Donjons | 126 | l'entrée de chaque donjon ; un donjon d'un autre monde dont l'entrée est sur la carte du Monde des Douze est une carte à deux étapes |
 | Lieux-dits | 387 | hôtels des ventes, ateliers, Sanctuaire de l'Almanax, Tour des Voyageurs, Malles aux Trésors, Kolizéum, temples des guildes et des alliances, milices, bibliothèques, enclos ; tous les transports (bateaux, transporteurs, portails, diligences, foreuses…) |
-| Zaaps | 48 | un zaap par carte, commande `/zaap X Y` seule |
+| Zaaps | 48 | un zaap par carte, `/travel` vers sa position (relevée sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)) |
 
-- **Commande** : le zaap le plus proche **à vol d'oiseau** (référentiel de 48 zaaps relevé sur [Teckium](https://teckium.fr/pnj-dofus-3/zaap/95-cite-d-astrub/)), puis `/travel` vers la cible.
+- **Commande** : `/travel` vers la cible, seul ; le jeu passe de lui-même par le zaap le plus proche.
 - **Position d'un PNJ** : la carte où les objectifs de quête le font rencontrer le plus souvent. Un PNJ sans position connue ou dans un monde sans zaap n'est pas livré.
 - **Images** : les données du jeu n'ont pas de portrait de PNJ ; l'image est le monstre ou le compagnon de même nom, sa figurine, ou un monstre de même apparence exacte, quand il en existe un (environ un PNJ sur trois), sinon l'icône des quêtes. Les lieux-dits ont l'icône de leur repère sur la carte du jeu, les zaaps l'illustration du guide du jeu.
 - **Mise à jour** : les destinations ajoutées par une nouvelle version arrivent chez vous au premier lancement (voir [Vos données](#vos-données)).
 
-**Ces commandes n'ont pas été testées en jeu.** Le zaap choisi peut être de l'autre côté de la mer ou d'un obstacle : corrigez la carte dans le formulaire si besoin, votre version sera conservée.
+**Ces commandes n'ont pas été testées en jeu.** Corrigez la carte dans le formulaire si besoin, votre version sera conservée.
 
 ## FAQ
 
 - **La palette n'apparaît pas devant le jeu.** En plein écran exclusif, Windows peut l'en empêcher : passer le jeu en mode fenêtré ou sans bordure.
 - **Je ne trouve pas l'icône.** Windows range souvent une nouvelle icône parmi les icônes cachées (flèche `^` de la barre des tâches) ; on peut la faire glisser à côté de l'horloge.
 - **SmartScreen bloque l'installation.** L'installateur n'est pas signé par un certificat Windows : « Informations complémentaires », puis « Exécuter quand même ».
-- **Le zaap « proche » est de l'autre côté de la mer.** La distance est comptée à vol d'oiseau, sans tenir compte du terrain : choisir un autre des trois zaaps proposés, ou corriger la carte.
 - **Revenir à une version antérieure.** Les mises à jour ne reviennent jamais en arrière. Sauvegarder d'abord `%APPDATA%\MapTraveller\`, puis installer à la main l'installateur de la version voulue depuis la page des Releases (comportement de l'installateur dans ce sens : à vérifier). Une version plus ancienne refuse un catalogue d'un schéma plus récent, sans le modifier : une version 1.2.0 ou antérieure ne lit pas le catalogue au schéma 4 (catégorie Zaap).
 
 ## Confidentialité et droits

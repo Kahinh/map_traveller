@@ -6,7 +6,7 @@
  * Schéma 3 : ajout de `twoStep` et `command2` (trajet en deux étapes). Un catalogue v2
  * est accepté tel quel : les champs absents prennent leur valeur par défaut.
  *
- * Schéma 4 : ajout de la catégorie `zaap` (une carte = la commande d'un zaap, copiée telle quelle).
+ * Schéma 4 : ajout de la catégorie `zaap` (une carte = le trajet vers un zaap).
  * Un catalogue v2 ou v3 est accepté tel quel ; une application plus ancienne refuse un catalogue
  * v4 (« version plus récente ») au lieu d'y signaler une catégorie inconnue.
  *

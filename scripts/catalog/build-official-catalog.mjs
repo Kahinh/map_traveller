@@ -14,16 +14,15 @@
  * Avec le dossier des archives `images-*.zip`, chaque image retenue est vérifiée dans son archive :
  * une image de PNJ absente fait passer à la source suivante, toute autre image absente arrête tout.
  *
- * Règle des commandes : la commande du zaap le plus proche (référentiel `resources/zaaps.json`,
- * distance de Manhattan, même monde, ex aequo par nom puis identifiant : la règle de
- * `nearestZaaps`), puis `/travel X Y` vers la cible ; sur le zaap même, la commande du zaap
- * seule (`zaapTripCommand`). `tests/officialCatalog.test.ts` recalcule chaque commande.
- * Une cible dans un autre monde (Srambad, Xélorium…) n'a pas de zaap : `/travel X Y` seul, à
- * taper sur place. Un donjon d'un autre monde dont l'entrée est marquée sur la carte du Monde
- * des Douze devient une carte à deux étapes : l'entrée, puis le donjon dans ce monde.
+ * Règle des commandes : `/travel X Y` vers la cible, seul. Depuis la mise à jour de Dofus 3, le
+ * jeu passe de lui-même par le zaap le plus proche : plus aucun `/zaap` dans les commandes.
+ * `tests/officialCatalog.test.ts` contrôle chaque commande. Seules les cibles des mondes du
+ * référentiel des zaaps (`resources/zaaps.json` : Monde des Douze, Incarnam) sont retenues.
+ * Un donjon d'un autre monde dont l'entrée est marquée sur la carte du Monde des Douze devient
+ * une carte à deux étapes : l'entrée, puis le donjon dans ce monde.
  *
- * Zaaps : une entrée par zaap du référentiel `resources/zaaps.json`, sa commande telle quelle
- * (catégorie `zaap`, aucun `/travel`).
+ * Zaaps : une entrée par zaap du référentiel `resources/zaaps.json`, `/travel` vers sa position
+ * (catégorie `zaap`).
  *
  * Les images ne sont pas fabriquées ici : le manifeste dit, pour chaque fichier `images/…`,
  * quelle archive `images-*.zip` de la même publication et quel membre convertir, et
@@ -135,24 +134,11 @@ function place(subAreaId) {
 /** Monde des zaaps d'une position d'intérieur : celui de sa zone (Incarnam), sinon les Douze. */
 const indoorWorld = (subAreaId) => (place(subAreaId).area === 'Incarnam' ? 'incarnam' : 'douze');
 
-// Même collateur que l'application (`src/features/shared/collator.ts`) : même départage des ex aequo.
+// Même collateur que l'application (`src/features/shared/collator.ts`) : même ordre des noms.
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true });
-const compareIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-function nearestZaap(world, x, y) {
-  const list = zaaps
-    .filter((z) => z.world === world)
-    .map((z) => ({ z, d: Math.abs(z.x - x) + Math.abs(z.y - y) }))
-    // Comparateur cohérent, comme l’exige `sort` : 0 quand les deux éléments sont le même zaap.
-    .sort((a, b) => a.d - b.d || collator.compare(a.z.name, b.z.name) || compareIds(a.z.id, b.z.id));
-  if (list.length === 0) throw new Error(`Aucun zaap dans le monde ${world}`);
-  return list[0];
-}
 
-/** Commande d'une cible : `zaapTripCommand` (src/features/zaaps/zaaps.ts) sur le zaap le plus proche. */
-function trip(world, x, y) {
-  const { z, d } = nearestZaap(world, x, y);
-  return d === 0 ? z.command : `${z.command};/travel ${x} ${y}`;
-}
+/** Commande d'une cible : `/travel X Y` seul (le jeu passe par le zaap le plus proche). */
+const travel = (x, y) => `/travel ${x} ${y}`;
 
 const images = {};
 /** `crop` (facultatif) : [gauche, haut, droite, bas] en pixels du membre, la partie gardée. */
@@ -224,7 +210,7 @@ function hintEntries(list, make) {
   for (const e of entries) {
     const shared = count.get(`${text(e.h.nameId)}|${label(e.where)}`) > 1;
     const where = shared ? `${label(e.where)} ${e.h.x},${e.h.y}` : label(e.where);
-    add(make(e.h, e.where, where, trip(e.target.world, e.target.x, e.target.y)));
+    add(make(e.h, e.where, where, travel(e.target.x, e.target.y)));
   }
 }
 
@@ -256,16 +242,16 @@ for (const d of records('dungeonsdata')) {
   const world = ZAAP_WORLD.get(entrance.worldMap);
   const h = hint && hintTarget(hint);
   if (world) {
-    command = trip(world, entrance.posX, entrance.posY);
+    command = travel(entrance.posX, entrance.posY);
   } else if (entrance.worldMap === INDOOR) {
-    command = h ? trip(h.world, h.x, h.y) : trip(indoorWorld(entrance.subAreaId), entrance.posX, entrance.posY);
+    command = h ? travel(h.x, h.y) : travel(entrance.posX, entrance.posY);
   } else {
     // Donjon dans un autre monde : son entrée sur la carte des Douze, s'il y en a une.
-    const inside = `/travel ${entrance.posX} ${entrance.posY}`;
+    const inside = travel(entrance.posX, entrance.posY);
     const worldName = text(worldmaps.get(entrance.worldMap).nameId);
     zone = worldName;
     if (h) {
-      command = trip(h.world, h.x, h.y);
+      command = travel(h.x, h.y);
       twoStep = inside;
     } else {
       command = inside;
@@ -529,7 +515,7 @@ for (const { npc, name, quests } of npcCandidates) {
     zone: where.area,
     tags: placeTags(['pnj'], where, name),
     image: npcImage(npc, name),
-    command: trip(world, map.posX, map.posY),
+    command: travel(map.posX, map.posY),
   });
 }
 
@@ -587,7 +573,7 @@ hintEntries(placeHints, (h, where, at, command) => {
 });
 
 // --- Zaaps -----------------------------------------------------------------------------------
-// Une carte par zaap du référentiel : sa commande telle quelle, sans /travel. Illustration : le
+// Une carte par zaap du référentiel : `/travel` vers sa position. Illustration : le
 // zaap (moitié haute) de l'image « moyens de transport » du guide du jeu.
 const zaapImage = image('zaap', 'images-guidebook.zip', 'moyendetransport_zaap-200x400.png', [0, 0, 200, 200]);
 const worldNames = new Map(zaapFile.worlds.map((w) => [w.id, w.name]));
@@ -599,7 +585,7 @@ for (const z of zaaps) {
     zone: z.zone,
     tags: unique([z.world === 'douze' ? '' : worldNames.get(z.world)], [z.zone]),
     image: zaapImage,
-    command: z.command,
+    command: travel(z.x, z.y),
   });
 }
 

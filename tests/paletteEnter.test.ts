@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Destination } from '../src/features/catalog/schema';
-import { createCopyGate, enterChoice, variantText, type ShownResults } from '../src/features/palette/enter';
+import { createCopyGate, enterChoice, type ShownResults } from '../src/features/palette/enter';
 import { buildPaletteIndex, PALETTE_LIMIT, searchPalette } from '../src/features/palette/entries';
 import { initialNav, type NavState } from '../src/features/palette/navigation';
 import { summarize } from '../src/features/palette/percentiles';
@@ -12,7 +12,7 @@ const list: Destination[] = [
   makeDestination({ id: 'trone', name: 'Trône fictif', aliases: ['RDV'], command: '/zaap 3 3;/travel 4 4' }),
 ];
 const index = buildPaletteIndex(list);
-const search = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT }).entries;
+const search = (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT });
 /** Résultats tels que la palette les afficherait après le rendu de `query`. */
 const shown = (query: string): ShownResults => ({ query, entries: query.trim() === '' ? [] : search(query) });
 const navOf = (s: ShownResults): NavState => initialNav(s.entries.length);
@@ -25,7 +25,7 @@ describe('Entrée sur la dernière valeur saisie (issue n°24)', () => {
     const copies: string[] = [];
     const gate = createCopyGate();
     const pressEnter = (value: string) => {
-      const chosen = enterChoice(value, rendered, navOf(rendered), false, search);
+      const chosen = enterChoice(value, rendered, navOf(rendered), search);
       if (chosen?.text != null && gate.acquire()) copies.push(chosen.text);
     };
     pressEnter('rdv');
@@ -33,50 +33,36 @@ describe('Entrée sur la dernière valeur saisie (issue n°24)', () => {
     expect(copies).toEqual(['/travel 4 4']);
   });
 
-  it('résultats à jour : la ligne et la case sélectionnées', () => {
+  it('résultats à jour : la ligne sélectionnée, sans le /zaap initial', () => {
     const rendered = shown('rd');
-    const choice = enterChoice('rd', rendered, { index: 1, choice: 1 }, false, () => {
+    const choice = enterChoice('rd', rendered, { index: 1 }, () => {
       throw new Error('aucune recherche quand le rendu est à jour');
     });
-    expect(choice).toMatchObject({ entry: { destinationId: 'trone' }, text: '/zaap 3 3;/travel 4 4' });
+    expect(choice).toMatchObject({ entry: { destinationId: 'trone' }, text: '/travel 4 4' });
   });
 
-  it('Ctrl+Entrée : l\'autre variante, y compris quand la recherche est refaite', () => {
-    expect(enterChoice('rd', shown('rd'), { index: 0, choice: 0 }, true, search)?.text).toBe('/zaap 1 1;/travel 2 2');
-    expect(enterChoice('rdv', shown('r'), { index: 0, choice: 1 }, true, search)?.text).toBe('/zaap 3 3;/travel 4 4');
-  });
-
-  it('résultats en retard : la sélection affichée est ignorée, première ligne en variante par défaut', () => {
-    const choice = enterChoice('rdv', shown('rd'), { index: 1, choice: 1 }, false, search);
+  it('résultats en retard : la sélection affichée est ignorée, première ligne', () => {
+    const choice = enterChoice('rdv', shown('rd'), { index: 1 }, search);
     expect(choice?.text).toBe('/travel 4 4');
   });
 
   it('champ vide ou blanc : jamais de copie, même avec des résultats affichés en retard', () => {
     const rendered = shown('rd');
-    expect(enterChoice('', rendered, navOf(rendered), false, search)).toBeNull();
-    expect(enterChoice('   ', rendered, navOf(rendered), false, search)).toBeNull();
+    expect(enterChoice('', rendered, navOf(rendered), search)).toBeNull();
+    expect(enterChoice('   ', rendered, navOf(rendered), search)).toBeNull();
   });
 
   it('aucun résultat : rien', () => {
-    expect(enterChoice('zzz', shown('rd'), navOf(shown('rd')), false, search)).toBeNull();
-    expect(enterChoice('zzz', shown('zzz'), navOf(shown('zzz')), false, search)).toBeNull();
+    expect(enterChoice('zzz', shown('rd'), navOf(shown('rd')), search)).toBeNull();
+    expect(enterChoice('zzz', shown('zzz'), navOf(shown('zzz')), search)).toBeNull();
   });
 
   it('ligne sans commande : choisie, mais rien à copier (avertissement)', () => {
     const empty = buildPaletteIndex([makeDestination({ id: 'vide', name: 'Vide', command: '  ' })]);
-    const choice = enterChoice('vide', { query: '', entries: [] }, initialNav(0), false, (q) =>
-      searchPalette(empty, q, { limit: PALETTE_LIMIT }).entries,
+    const choice = enterChoice('vide', { query: '', entries: [] }, initialNav(0), (q) =>
+      searchPalette(empty, q, { limit: PALETTE_LIMIT }),
     );
     expect(choice).toMatchObject({ entry: { destinationId: 'vide' }, text: null });
-  });
-});
-
-describe('variante copiée', () => {
-  const [entry] = search('rdv');
-  it('case bornée, autre variante sur demande', () => {
-    expect(entry && variantText(entry, 0, false)).toBe('/travel 4 4');
-    expect(entry && variantText(entry, 7, false)).toBe('/zaap 3 3;/travel 4 4');
-    expect(entry && variantText(entry, -1, true)).toBe('/zaap 3 3;/travel 4 4');
   });
 });
 

@@ -1,7 +1,7 @@
 /**
- * Référentiel des zaaps livré avec l'application (lecture seule, embarqué dans le paquet de la
- * palette). Validé par `tests/zaaps.test.ts` : un fichier invalide ne passe pas la CI. Par
- * sûreté, un référentiel invalide donne une liste vide plutôt qu'une palette en panne.
+ * Référentiel des zaaps livré (lecture seule), validé par `tests/zaaps.test.ts` : un fichier
+ * invalide ne passe pas la CI. Sert aux contrôles du catalogue livré (une carte par zaap) ; un
+ * référentiel invalide donne une liste vide.
  */
 import raw from '../../../resources/zaaps.json';
 import { EMPTY_ZAAPS, parseZaapCatalog } from './zaaps';

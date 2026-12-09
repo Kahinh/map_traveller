@@ -10,18 +10,10 @@ import {
 } from 'react';
 import { SearchIcon } from '../components/icons';
 import { Keys } from '../components/Keys';
-import {
-  buildPaletteIndex,
-  PALETTE_LIMIT,
-  searchPalette,
-  variantShortLabel,
-  type PaletteEntry,
-  type PaletteSearchResult,
-} from '../features/palette/entries';
-import { createCopyGate, enterChoice, variantText, type CopyChoice } from '../features/palette/enter';
+import { buildPaletteIndex, PALETTE_LIMIT, searchPalette, type PaletteEntry } from '../features/palette/entries';
+import { createCopyGate, enterChoice, type CopyChoice } from '../features/palette/enter';
 import { navReducer, type NavAction, type NavState } from '../features/palette/navigation';
 import { heightToSend, PALETTE_BAR_HEIGHT, PALETTE_VISIBLE_ROWS } from '../features/palette/windowHeight';
-import { DEFAULT_ZAAPS } from '../features/zaaps/defaultZaaps';
 import { errorText } from '../lib/errors';
 import { copyText } from '../lib/tauri/clipboard';
 import { forgetMissingThumbs } from '../lib/tauri/images';
@@ -47,24 +39,20 @@ type Status = { kind: 'copied' | 'warning'; text: string; detail?: string } | nu
 /**
  * État de navigation rattaché à la liste de résultats pour laquelle il a été calculé. Quand
  * la liste change (frappe, rechargement), l'état est dérivé par l'action `results` pendant le
- * rendu, sans effet ni rendu intermédiaire (premier résultat sélectionné, étape 1).
+ * rendu, sans effet ni rendu intermédiaire (premier résultat sélectionné).
  */
 interface NavSlot {
   entries: readonly PaletteEntry[] | null;
   nav: NavState;
 }
 
-const EMPTY_SLOT: NavSlot = { entries: null, nav: { index: -1, choice: 0 } };
+const EMPTY_SLOT: NavSlot = { entries: null, nav: { index: -1 } };
 /** Champ vide : la barre seule, aucune ligne (objet stable : la navigation n'est pas recalculée). */
-const NO_RESULT: PaletteSearchResult = { entries: [], notice: null };
-
-/** Une case par variante ; une ligne sans variante compte une case (rien à copier). */
-const choiceCountsOf = (entries: readonly PaletteEntry[]) => entries.map((e) => Math.max(1, e.variants.length));
+const NO_RESULT: readonly PaletteEntry[] = [];
 
 /**
- * Palette de recherche globale. Le focus reste toujours dans le champ. Une ligne par étape ;
- * sur une ligne à deux variantes (avec / sans Zaap, issue n°11), ←/→ choisissent la variante,
- * Entrée / clic gauche copie la variante active, Ctrl+Entrée / clic droit l'autre. Copie
+ * Palette de recherche globale. Le focus reste toujours dans le champ. Une ligne par étape, un
+ * seul texte par ligne : Entrée, clic gauche et clic droit copient la même commande. Copie
  * d'abord, masque ensuite, et seulement si la copie a réussi. Aucun minuteur : au repos, rien
  * ne tourne.
  *
@@ -86,7 +74,7 @@ const choiceCountsOf = (entries: readonly PaletteEntry[]) => entries.map((e) => 
  * (`heightToSend`).
  */
 export function Palette() {
-  const { destinations, favorites, dictionary, defaultVariant, loaded, loadError, reload } = usePaletteData();
+  const { destinations, favorites, dictionary, loaded, loadError, reload } = usePaletteData();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<Status>(null);
   const [slot, setSlot] = useState<NavSlot>(EMPTY_SLOT);
@@ -102,40 +90,39 @@ export function Palette() {
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
   // Index construit une fois par catalogue ou dictionnaire chargé (ni à chaque affichage, ni
-  // quand les favoris ou le réglage de variante changent) ; à chaque frappe, seul le dernier
+  // quand les favoris changent) ; à chaque frappe, seul le dernier
   // mot tapé est recherché, et les lignes déjà fabriquées sont reprises de l'index.
-  const index = useMemo(() => buildPaletteIndex(destinations, dictionary, DEFAULT_ZAAPS), [destinations, dictionary]);
+  const index = useMemo(() => buildPaletteIndex(destinations, dictionary), [destinations, dictionary]);
   const hasQuery = query.trim() !== '';
   /** Recherche synchrone avec les options de l'affichage : rendu, et Entrée en avance sur le rendu. */
   const search = useCallback(
-    (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT, favorites, defaultVariant }),
-    [index, favorites, defaultVariant],
+    (q: string) => searchPalette(index, q, { limit: PALETTE_LIMIT, favorites }),
+    [index, favorites],
   );
-  const { entries, notice } = useMemo(() => {
+  const entries = useMemo(() => {
     if (!hasQuery) return NO_RESULT;
     const result = search(query);
     perf?.mark('search_done');
     return result;
   }, [search, query, hasQuery]);
-  const choiceCounts = useMemo(() => choiceCountsOf(entries), [entries]);
   /** Catégorie par destination, pour l'icône des vignettes sans image : une fois par catalogue. */
   const categoryOf = useMemo(() => new Map(destinations.map((d) => [d.id, d.category])), [destinations]);
 
-  const nav = slot.entries === entries ? slot.nav : navReducer(slot.nav, { type: 'results' }, choiceCounts);
+  const nav = slot.entries === entries ? slot.nav : navReducer(slot.nav, { type: 'results' }, entries.length);
   const selected = nav.index >= 0 ? entries[nav.index] : undefined;
 
   // Derniers résultats, lus par les rappels stables (lignes mémoïsées : rappels inchangés d'une
   // frappe à l'autre).
-  const latest = useRef({ entries, choiceCounts });
+  const latest = useRef({ entries });
   useLayoutEffect(() => {
-    latest.current = { entries, choiceCounts };
-  }, [entries, choiceCounts]);
+    latest.current = { entries };
+  }, [entries]);
 
   const dispatch = useCallback((action: NavAction) => {
     setSlot((prev) => {
-      const { entries: current, choiceCounts: counts } = latest.current;
-      const base = prev.entries === current ? prev.nav : navReducer(prev.nav, { type: 'results' }, counts);
-      const next = navReducer(base, action, counts);
+      const { entries: current } = latest.current;
+      const base = prev.entries === current ? prev.nav : navReducer(prev.nav, { type: 'results' }, current.length);
+      const next = navReducer(base, action, current.length);
       return prev.entries === current && next === prev.nav ? prev : { entries: current, nav: next };
     });
   }, []);
@@ -252,23 +239,22 @@ export function Palette() {
     }
   }, [copyGate]);
 
-  /** Clic sur une ligne : variante `choice` de la ligne `i` (l'autre si `alternate` : clic droit). */
+  /** Clic (gauche ou droit) sur la ligne `i` : son texte. */
   const activate = useCallback(
-    (i: number, choice: number, alternate: boolean) => {
+    (i: number) => {
       const entry = latest.current.entries[i];
-      if (entry) void copyChoice({ entry, text: variantText(entry, choice, alternate) });
+      if (entry) void copyChoice({ entry, text: entry.text });
     },
     [copyChoice],
   );
 
   const onHover = useCallback(
-    (i: number, choice: number | null, screenX: number, screenY: number) => {
+    (i: number, screenX: number, screenY: number) => {
       // Pointeur immobile (liste défilée au clavier dessous) : la sélection ne bouge pas.
       const last = lastPointer.current;
       if (last && last.x === screenX && last.y === screenY) return;
       lastPointer.current = { x: screenX, y: screenY };
       dispatch({ type: 'set', index: i });
-      if (choice !== null) dispatch({ type: 'set-choice', choice });
     },
     [dispatch],
   );
@@ -299,13 +285,6 @@ export function Palette() {
         e.preventDefault();
         dispatch({ type: e.key === 'Home' ? 'first' : 'last' });
         return;
-      case 'ArrowLeft':
-      case 'ArrowRight':
-        // Interceptées uniquement sur une ligne à deux variantes (sinon : curseur de texte).
-        if (modified || !selected || selected.variants.length < 2) return;
-        e.preventDefault();
-        dispatch({ type: e.key === 'ArrowRight' ? 'choice-next' : 'choice-prev' });
-        return;
       case 'Enter': {
         e.preventDefault();
         // Touche maintenue : une seule copie.
@@ -313,9 +292,7 @@ export function Palette() {
         perf?.mark('enter_received');
         // Valeur du champ à cet instant, et résultats affichés avec leur requête : si le rendu est
         // en retard sur la frappe, la recherche est refaite ici, sur ce qui est tapé.
-        const chosen = enterChoice(e.currentTarget.value, { query, entries }, nav, e.ctrlKey || e.metaKey, (q) =>
-          search(q).entries,
-        );
+        const chosen = enterChoice(e.currentTarget.value, { query, entries }, nav, search);
         if (chosen) void copyChoice(chosen);
         return;
       }
@@ -331,16 +308,7 @@ export function Palette() {
     }
   };
 
-  // Ligne à deux variantes : ←/→ et Ctrl+Entrée, libellés de la variante active et de l'autre.
-  const variants = selected?.variants ?? [];
-  const twoVariants = selected !== undefined && variants.length === 2;
-  const activeIdx = twoVariants ? Math.min(nav.choice, 1) : 0;
-  const enterLabel = twoVariants
-    ? variantShortLabel(variants[activeIdx]!.kind)
-    : selected?.kind === 'farm'
-      ? 'ouvrir le parcours'
-      : 'copier';
-  const otherLabel = twoVariants ? variantShortLabel(variants[1 - activeIdx]!.kind) : '';
+  const enterLabel = selected?.kind === 'farm' ? 'ouvrir le parcours' : 'copier';
   const trimmed = query.trim();
 
   const hasResults = entries.length > 0;
@@ -361,8 +329,6 @@ export function Palette() {
   if (!hasResults) {
     if (status) barInfo = status;
     else if (!loaded) barInfo = { kind: 'warning', text: 'Chargement…' };
-    // Sans résultat, le message tient dans la barre : la fenêtre reste réduite à la barre.
-    else if (notice && !loadError) barInfo = { kind: 'warning', text: notice };
     else if (trimmed && !loadError) barInfo = { kind: 'warning', text: 'Aucun résultat' };
   }
 
@@ -377,7 +343,7 @@ export function Palette() {
           value={query}
           onChange={onChange}
           onKeyDown={onKeyDown}
-          placeholder="Rechercher, ou proche -20,-20 pour le zaap le plus proche"
+          placeholder="Rechercher une destination ou un parcours"
           aria-label="Rechercher une destination ou un parcours"
           role="combobox"
           aria-autocomplete="list"
@@ -395,9 +361,7 @@ export function Palette() {
         )}
       </div>
 
-      {(loadError || (notice && hasResults)) && (
-        <p className={`palette__notice${loadError ? ' is-error' : ''}`}>{loadError ?? notice}</p>
-      )}
+      {loadError && <p className="palette__notice is-error">{loadError}</p>}
 
       <ul
         ref={listRef}
@@ -411,12 +375,11 @@ export function Palette() {
           <PaletteRow
             key={entry.key}
             entry={entry}
-            category={entry.kind === 'zaap' ? 'zaap' : (categoryOf.get(entry.destinationId) ?? null)}
+            category={categoryOf.get(entry.destinationId) ?? null}
             index={i}
             count={entries.length}
             id={optionId(i)}
             selected={i === nav.index}
-            activeChoice={i === nav.index ? nav.choice : null}
             onHover={onHover}
             onActivate={activate}
           />
@@ -441,19 +404,9 @@ export function Palette() {
               <span className="palette__hint">
                 <Keys keys={['ArrowUp', 'ArrowDown']} /> naviguer
               </span>
-              {twoVariants && (
-                <span className="palette__hint">
-                  <Keys keys={['ArrowLeft', 'ArrowRight']} /> variante
-                </span>
-              )}
               <span className="palette__hint">
                 <Keys keys={['Entrée']} /> {enterLabel}
               </span>
-              {twoVariants && (
-                <span className="palette__hint">
-                  <Keys keys={['Ctrl', 'Entrée']} combo /> {otherLabel}
-                </span>
-              )}
               <span className="palette__hint">
                 <Keys keys={['Échap']} /> fermer
               </span>

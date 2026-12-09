@@ -1,6 +1,5 @@
 /**
- * Bornes des coordonnées TAPÉES dans une requête (palette : « proche X,Y », position d'un
- * parcours Farm) et du référentiel des zaaps. Ne s'applique jamais aux commandes saisies dans
+ * Bornes des coordonnées du référentiel des zaaps. Ne s'applique jamais aux commandes saisies dans
  * le catalogue : elles sont copiées telles quelles (invariant 1).
  */
 

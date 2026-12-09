@@ -1,14 +1,18 @@
 /**
- * Règles de copie des destinations classiques (PNJ, Donjons, Lieux-dits ; une carte Zaap copie
- * sa commande intégrale des deux clics, voir `cardPartCommand`).
+ * Règle de copie des destinations (PNJ, Donjons, Lieux-dits, Zaaps).
  * Invariants 1 et 2 de `CLAUDE.md`. Fonctions pures : aucun accès système.
  *
- * Le champ `command` est la source de vérité : texte brut saisi par l'utilisateur,
- * jamais normalisé ni reconstruit.
+ * Depuis la mise à jour de Dofus 3, `/travel` passe de lui-même par le zaap le plus proche :
+ * plus aucune commande copiée ne commence par `/zaap`. Le champ `command` reste la source de
+ * vérité, jamais modifié sur disque : les catalogues existants (« /zaap X Y;/travel A B »)
+ * restent valides, le `/zaap` initial est simplement laissé de côté à la copie.
  */
 
 /** `/zaap` en début de segment, suivi d'une frontière (espace, fin). Insensible à la casse. */
 const ZAAP_SEGMENT = /^\s*\/zaap(?=\s|$)/i;
+
+/** Mot `/zaap` d'un segment réduit au zaap seul (ancienne carte Zaap) : remplacé par `/travel`. */
+const ZAAP_WORD = /\/zaap/i;
 
 /** Vrai si le segment (texte entre deux `;`) est une commande `/zaap`. */
 export function isZaapSegment(segment: string): boolean {
@@ -33,16 +37,17 @@ export function splitLeadingZaap(command: string): { zaap: string | null; rest: 
 }
 
 /**
- * Clic gauche : commande sans le `/zaap` initial (premier segment uniquement).
- * Retourne `null` s'il n'y a rien à copier (commande vide ou `/zaap` seul).
+ * Texte copié pour une commande, clic gauche comme clic droit. `null` s'il n'y a rien à copier.
+ * - pas de `/zaap` initial : la commande intacte ;
+ * - `/zaap` initial suivi d'un trajet : le texte EXACT qui suit le premier `;` ;
+ * - `/zaap X Y` seul (ancienne carte Zaap) : le même segment, `/zaap` remplacé par `/travel`
+ *   (coordonnées telles que saisies), pour se rendre au zaap lui-même.
  */
-export function leftClickCommand(command: string): string | null {
+export function copyCommand(command: string): string | null {
   if (isEmptyCommand(command)) return null;
-  const { rest } = splitLeadingZaap(command);
-  return rest.trim() === '' ? null : rest;
-}
-
-/** Clic droit : intégralité du champ `command`. `null` si vide. */
-export function rightClickCommand(command: string): string | null {
-  return isEmptyCommand(command) ? null : command;
+  const { zaap, rest } = splitLeadingZaap(command);
+  if (zaap === null) return command;
+  if (rest.trim() !== '') return rest;
+  const target = zaap.trim().replace(ZAAP_WORD, '/travel');
+  return target === '/travel' ? null : target;
 }

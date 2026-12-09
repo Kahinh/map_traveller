@@ -1260,15 +1260,6 @@ button {
   right: var(--mt-space-1);
 }
 
-/* « Début » : action principale du panneau, en accent plein comme `.btn--primary` ; l'étape
-   courante, elle, n'a qu'un contour d'accent. */
-.step--start {
-  border-color: var(--mt-accent);
-  background: var(--mt-accent);
-  color: var(--mt-accent-ink);
-  font-family: var(--mt-font);
-}
-
 /* Positions déjà dépassées : atténuées (texte encore à 4,5) mais toujours cliquables. */
 .step.is-done {
   opacity: var(--mt-done);
@@ -1293,11 +1284,6 @@ button {
 @media (hover: hover) {
   .step:hover {
     border-color: var(--mt-card-border-hover);
-  }
-
-  .step--start:hover {
-    border-color: var(--mt-accent-hover);
-    background: var(--mt-accent-hover);
   }
 
   .step.is-done:hover {

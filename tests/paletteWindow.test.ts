@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { textFingerprint } from '../src/features/palette/fingerprint';
 import { heightToSend, PALETTE_BAR_HEIGHT } from '../src/features/palette/windowHeight';
-import { parsePaletteSettings } from '../src/features/settings/paletteSettings';
-import { parseSettings } from '../src/features/settings/settings';
 
 describe('hauteur de la fenêtre palette', () => {
   it('même hauteur que la fenêtre : rien à envoyer', () => {
@@ -55,24 +53,5 @@ describe('empreinte des fichiers relus par la palette', () => {
     const text = JSON.stringify({ destinations: [{ id: 'a', command: '/travel 1 1' }] });
     expect(textFingerprint(text)).toBe(textFingerprint(`${text}`));
     expect(textFingerprint(text.replace('1 1', '1 2'))).not.toBe(textFingerprint(text));
-  });
-});
-
-describe('réglage de la palette lu seul', () => {
-  it('valeur valide, sinon défaut ; même résultat que le modèle complet', () => {
-    const cases: unknown[] = [
-      undefined,
-      null,
-      [],
-      { palette: 'x' },
-      { palette: { defaultVariant: 'withZaap', futur: 1 } },
-      { palette: { defaultVariant: 'zaapOnly' } },
-      { shortcuts: { palette: 'Ctrl+Alt+P' }, palette: { defaultVariant: 'withoutZaap' } },
-    ];
-    for (const input of cases) {
-      expect(parsePaletteSettings(input)).toEqual(parseSettings(input).palette);
-    }
-    expect(parsePaletteSettings({ palette: { defaultVariant: 'withZaap' } })).toEqual({ defaultVariant: 'withZaap' });
-    expect(parsePaletteSettings({ palette: { defaultVariant: 'zaapOnly' } })).toEqual({ defaultVariant: 'withoutZaap' });
   });
 });

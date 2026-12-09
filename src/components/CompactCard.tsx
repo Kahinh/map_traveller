@@ -1,14 +1,7 @@
 import { memo, type MouseEvent } from 'react';
 import type { FeedbackKind } from '../app/useCopyFeedback';
 import type { Destination } from '../features/catalog/schema';
-import {
-  cardParts,
-  clickHint,
-  type CardPart,
-  type ClickButton,
-  type ClickHint,
-  type PartIndex,
-} from '../features/commands/cardParts';
+import { cardParts, type PartIndex } from '../features/commands/cardParts';
 import { CheckIcon, PencilIcon, StarIcon } from './icons';
 import { SplitCardArt } from './SplitCardArt';
 import { CardVisual } from './Thumb';
@@ -19,7 +12,8 @@ interface Props {
   feedback: FeedbackKind | null;
   /** Zone concernée par le retour de copie (carte à deux étapes uniquement). */
   feedbackPart: PartIndex | null;
-  onAction: (d: Destination, part: PartIndex, button: ClickButton) => void;
+  /** Clic gauche ou droit sur une zone : même copie (invariant 2). */
+  onAction: (d: Destination, part: PartIndex) => void;
   onToggleFavorite: (d: Destination) => void;
   /** Mode gestion : affiche le crayon qui ouvre le formulaire. Les clics de copie sont inchangés. */
   manage: boolean;
@@ -32,14 +26,8 @@ const STEP_LABELS: Record<PartIndex, string> = {
   2: 'étape 2 : sur place',
 };
 
-/** Infobulle d'une zone de copie, exacte pour sa commande (`clickHint`, mêmes règles que la copie). */
-const HINT_TEXT: Record<ClickHint, string> = {
-  both: 'Clic gauche : sans Zaap · clic droit : avec Zaap',
-  // `/zaap` seul : le clic gauche retire le Zaap et n'a donc rien à copier (invariant 2).
-  rightOnly: 'Clic droit : copier le Zaap · clic gauche : rien',
-  same: 'Clic : copier',
-};
-const copyHint = (d: Destination, part: CardPart | undefined): string => HINT_TEXT[clickHint(d, part)];
+/** Infobulle d'une zone de copie : clic gauche et clic droit copient le même texte. */
+const COPY_HINT = 'Clic : copier';
 
 /** Séparateur entre un nom et sa précision (« Milice · Bonta »), tel que livré. */
 const NAME_DETAIL = ' · ';
@@ -93,7 +81,7 @@ export const CompactCard = memo(function CompactCard({
 
   const contextMenu = (part: PartIndex) => (e: MouseEvent) => {
     e.preventDefault(); // jamais de menu contextuel parasite (invariant 8)
-    onAction(d, part, 'right');
+    onAction(d, part);
   };
 
   const star = (
@@ -132,9 +120,9 @@ export const CompactCard = memo(function CompactCard({
             key={p}
             type="button"
             className={`card__zone card__zone--${p}`}
-            title={`${d.name} — ${STEP_LABELS[p]}\n${copyHint(d, parts[p - 1])}`}
+            title={`${d.name} — ${STEP_LABELS[p]}\n${COPY_HINT}`}
             aria-label={`Copier l'étape ${p} de ${d.name}`}
-            onClick={() => onAction(d, p, 'left')}
+            onClick={() => onAction(d, p)}
             onContextMenu={contextMenu(p)}
           />
         ))}
@@ -152,7 +140,7 @@ export const CompactCard = memo(function CompactCard({
     );
   }
 
-  const hint = isFarm ? 'Clic : ouvrir le parcours' : copyHint(d, parts[0]);
+  const hint = isFarm ? 'Clic : ouvrir le parcours' : COPY_HINT;
 
   return (
     <div className={`card${feedback ? ` is-${feedback}` : ''}`} data-id={d.id}>
@@ -160,7 +148,7 @@ export const CompactCard = memo(function CompactCard({
         type="button"
         className="card__main"
         title={`${d.name}\n${hint}`}
-        onClick={() => onAction(d, 1, 'left')}
+        onClick={() => onAction(d, 1)}
         onContextMenu={contextMenu(1)}
       >
         <CardVisual category={d.category} image={d.image} />

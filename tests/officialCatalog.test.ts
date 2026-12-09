@@ -4,22 +4,17 @@ import { mergeOfficial } from '../src/features/catalog/official';
 import { buildPaletteIndex, searchPalette } from '../src/features/palette/entries';
 import { validateCatalog, type Destination } from '../src/features/catalog/schema';
 import { DEFAULT_ZAAPS } from '../src/features/zaaps/defaultZaaps';
-import { nearestZaaps, zaapTripCommand, type Zaap } from '../src/features/zaaps/zaaps';
 
 /**
  * Catalogue livré (issue n°8), fabriqué par `scripts/catalog/build-official-catalog.mjs`. Ces
- * tests recalculent chaque commande avec les fonctions de l'application : le générateur ne peut
- * pas diverger de la règle « zaap le plus proche, puis /travel ».
+ * tests contrôlent chaque commande : `/travel X Y` seul, jamais de `/zaap` (depuis Dofus 3, le jeu
+ * passe de lui-même par le zaap le plus proche).
  */
 const checked = validateCatalog(seed);
 const destinations: Destination[] = checked.ok ? checked.catalog.destinations : [];
 const TRAVEL = /^\/travel (-?\d+) (-?\d+)$/;
 /** PNJ livrés avant la sélection par les quêtes (`NAMED_NPCS` du générateur). */
 const FIRST_SHIPPED_NPCS = ['officiel-pnj-1901', 'officiel-pnj-914'];
-
-function zaapOf(segment: string): Zaap | undefined {
-  return DEFAULT_ZAAPS.zaaps.find((z) => z.command === segment);
-}
 
 describe('catalogue livré', () => {
   it('est valide, au schéma 4, avec des identifiants livrés stables', () => {
@@ -54,39 +49,23 @@ describe('catalogue livré', () => {
     expect([...files].filter((f) => !used.has(f))).toEqual([]);
   });
 
-  it('commande = zaap le plus proche (même monde) puis /travel vers la cible', () => {
-    let withZaap = 0;
+  it('commande = /travel X Y seul, jamais de /zaap', () => {
     for (const d of destinations) {
-      const [first, ...rest] = d.command.split(';');
-      const zaap = zaapOf(first ?? '');
-      if (!zaap) {
-        // Monde sans zaap (Srambad, Xélorium…) : un seul /travel, à taper sur place.
-        expect(d.command, d.id).toMatch(TRAVEL);
-        continue;
-      }
-      withZaap++;
-      expect(rest.length, d.id).toBeLessThanOrEqual(1);
-      const m = rest.length === 1 ? TRAVEL.exec(rest[0] ?? '') : null;
-      if (rest.length === 1) expect(m, d.id).not.toBeNull();
-      const target = m ? { x: Number(m[1]), y: Number(m[2]) } : { x: zaap.x, y: zaap.y };
-      const [nearest] = nearestZaaps(DEFAULT_ZAAPS.zaaps, target, zaap.world, 1);
-      expect(nearest?.zaap.id, d.id).toBe(zaap.id);
-      expect(d.command).toBe(zaapTripCommand(zaap, target));
+      expect(d.command, d.id).toMatch(TRAVEL);
+      expect(`${d.command};${d.command2}`, d.id).not.toMatch(/zaap/i);
     }
-    expect(withZaap).toBeGreaterThan(250);
   });
 
-  it('zaaps : une carte par zaap du référentiel, sa commande telle quelle, sans /travel', () => {
+  it('zaaps : une carte par zaap du référentiel, /travel vers sa position', () => {
     const cards = destinations.filter((d) => d.category === 'zaap');
     for (const z of DEFAULT_ZAAPS.zaaps) {
       const card = cards.find((d) => d.id === `officiel-${z.id}`);
       expect(card, z.id).toBeDefined();
-      expect(card?.command).toBe(z.command);
+      expect(card?.command).toBe(`/travel ${z.x} ${z.y}`);
       expect(card?.name).toBe(z.name);
       expect(card?.zone).toBe(z.zone);
       expect(card?.image).toBe('images/zaap.webp');
     }
-    for (const d of cards) expect(d.command, d.id).not.toMatch(/travel/);
   });
 
   it('PNJ : identifiants livrés `officiel-pnj-<n>` uniques par nom ; les premiers livrés sont conservés', () => {
@@ -99,12 +78,12 @@ describe('catalogue livré', () => {
     for (const name of ['Hibaba', 'Capitaine Kradoc', 'Pandiwan Kenobi']) expect(npcs.some((d) => d.name === name), name).toBe(true);
   });
 
-  it('deux étapes : entrée par zaap, puis un /travel dans l\'autre monde', () => {
+  it('deux étapes : l\'entrée, puis un /travel dans l\'autre monde', () => {
     const twoStep = destinations.filter((d) => d.twoStep);
     expect(twoStep.length).toBeGreaterThan(0);
     for (const d of twoStep) {
       expect(d.category).toBe('dungeon');
-      expect(zaapOf(d.command.split(';')[0] ?? ''), d.id).toBeDefined();
+      expect(d.command, d.id).toMatch(TRAVEL);
       expect(d.command2, d.id).toMatch(TRAVEL);
     }
   });
@@ -140,13 +119,13 @@ describe('catalogue livré', () => {
     expect(mergeOfficial(m.catalog, destinations, new Set(m.state?.known)).added).toEqual([]);
   });
 
-  it('« Zaap Bonta » : le zaap de Bonta en tête, sa commande seule, sans choix de variante', () => {
+  it('« Zaap Bonta » : le zaap de Bonta en tête, /travel vers sa position', () => {
     const index = buildPaletteIndex(destinations);
     const bonta = DEFAULT_ZAAPS.zaaps.find((z) => z.zone === 'Bonta');
     for (const query of ['Zaap Bonta', 'zaap bonta', 'bonta zaap']) {
-      const [first] = searchPalette(index, query, { limit: 10 }).entries;
+      const [first] = searchPalette(index, query, { limit: 10 });
       expect(first?.destinationId, query).toBe(`officiel-${bonta?.id}`);
-      expect(first?.variants, query).toEqual([{ kind: 'withZaap', text: bonta?.command }]);
+      expect(first?.text, query).toBe(`/travel ${bonta?.x} ${bonta?.y}`);
     }
   });
 
@@ -160,11 +139,11 @@ describe('catalogue livré', () => {
       ['bateau pandala', /^Bateau vers l'île de Pandala/],
     ];
     for (const [query, name] of cases) {
-      const [first] = searchPalette(index, query, { limit: 5 }).entries;
+      const [first] = searchPalette(index, query, { limit: 5 });
       expect(first?.title, query).toMatch(name);
       const d = destinations.find((x) => x.id === first?.destinationId);
       expect(d?.category, query).toBe('place');
-      expect(d?.command, query).toMatch(/^\/zaap -?\d+ -?\d+(;\/travel -?\d+ -?\d+)?$/);
+      expect(d?.command, query).toMatch(TRAVEL);
     }
   });
 });

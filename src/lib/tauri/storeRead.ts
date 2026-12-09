@@ -17,7 +17,6 @@ import {
   type UserAliases,
 } from '../../features/aliases/aliases';
 import { SCHEMA_VERSION, validateCatalog, type Catalog, type ValidationResult } from '../../features/catalog/schema';
-import { parsePaletteSettings, type PaletteSettings } from '../../features/settings/paletteSettings';
 import { isRecord, parseJsonText } from '../../features/shared/json';
 import { IS_TAURI } from './env';
 
@@ -110,7 +109,7 @@ export function parseAliasesText(raw: string | null): LoadedAliases {
 /**
  * Racine de `settings.json` (`null` : fichier absent → `undefined`). Ne lève jamais. Seul point
  * de lecture du fichier : la fenêtre principale en tire le modèle complet (`parseSettingsText`,
- * `storage.ts`), la palette sa seule rubrique `palette`, sans embarquer le modèle complet.
+ * `storage.ts`).
  */
 export function parseSettingsRoot(raw: string | null): StoreRead<Record<string, unknown> | undefined> {
   const json = parseJsonText(raw);
@@ -118,13 +117,4 @@ export function parseSettingsRoot(raw: string | null): StoreRead<Record<string, 
   if (json.data === undefined || isRecord(json.data)) return { value: json.data, error: null };
   // Racine d'une autre forme : `mergeSettings` la remplacerait, et Rust y perdrait `shortcuts`.
   return { value: undefined, error: 'settings.json illisible (forme inattendue)' };
-}
-
-/**
- * Rubrique `palette` des réglages, pour la palette qui ne les écrit jamais : fichier absent,
- * illisible ou de forme inattendue → valeurs par défaut.
- */
-export async function loadPaletteSettings(): Promise<PaletteSettings> {
-  const raw = await readStoreText('settings').catch(() => null);
-  return parsePaletteSettings(parseSettingsRoot(raw).value);
 }

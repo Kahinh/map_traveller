@@ -4,7 +4,7 @@ import { useGridWindow } from '../app/useGridWindow';
 import type { FeedbackKind } from '../app/useCopyFeedback';
 import type { Destination } from '../features/catalog/schema';
 import type { ViewFilter } from '../features/catalog/search';
-import type { ClickButton, PartIndex } from '../features/commands/cardParts';
+import type { PartIndex } from '../features/commands/cardParts';
 import { VIEWS } from './CategoryTabs';
 import { CompactCard } from './CompactCard';
 
@@ -34,7 +34,7 @@ interface Props {
   /** Après un enregistrement : carte à amener à l'écran dès qu'elle fait partie de la grille.
    *  Un nouvel objet par demande. */
   reveal: { id: string } | null;
-  onCardAction: (d: Destination, part: PartIndex, button: ClickButton) => void;
+  onCardAction: (d: Destination, part: PartIndex) => void;
   onToggleFavorite: (d: Destination) => void;
   onEdit: (d: Destination) => void;
   onNew: () => void;

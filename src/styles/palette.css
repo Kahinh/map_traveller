@@ -42,7 +42,6 @@ button {
   /* Dimensions propres à la palette (pas de couleur ici). */
   --pal-row-h: 40px;
   --pal-thumb: 28px;
-  --pal-variants-w: 52px;
 
   /* Lignes visibles avant défilement. */
   --pal-max-rows: 8;
@@ -201,7 +200,7 @@ button {
   cursor: default;
 }
 
-.palette__row.is-empty > :not(.palette__variants) {
+.palette__row.is-empty > * {
   opacity: var(--mt-disabled);
 }
 
@@ -311,56 +310,6 @@ button {
 
 .palette__row.is-selected .palette__preview {
   color: var(--mt-text);
-}
-
-/* ---------- Cases « avec / sans Zaap » (issue n°11) ---------- */
-/* Largeur fixe, présente seulement sur les lignes à deux variantes : rien ne saute. */
-.palette__variants {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--mt-space-1);
-  width: var(--pal-variants-w);
-}
-
-.palette__variant {
-  display: grid;
-  place-items: center;
-  width: var(--mt-control-h);
-  height: var(--mt-control-h);
-  border-radius: var(--mt-radius-sm);
-  border: 1px solid var(--mt-card-border);
-  background: var(--mt-bg-raised);
-  color: var(--mt-text-muted);
-  transition:
-    background-color var(--mt-dur-fast) var(--mt-ease),
-    color var(--mt-dur-fast) var(--mt-ease);
-}
-
-.palette__variant svg {
-  width: var(--mt-icon-md);
-  height: var(--mt-icon-md);
-}
-
-.palette__variant.is-active {
-  border-color: var(--mt-accent);
-  background: var(--mt-accent);
-  color: var(--mt-accent-ink);
-}
-
-/* Autres lignes : mêmes icônes, atténuées, sans cadre. Elles signalent les lignes à Zaap. */
-.palette__variant.is-idle {
-  border-color: transparent;
-  background: none;
-  opacity: var(--mt-disabled);
-  cursor: inherit;
-}
-
-@media (hover: hover) {
-  .palette__variant:not(.is-active, .is-idle):hover {
-    color: var(--mt-text);
-  }
 }
 
 /* Numéro d'étape : toujours visible, même quand le nom est tronqué. */

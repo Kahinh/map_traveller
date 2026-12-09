@@ -14,15 +14,8 @@ import {
 } from '../features/catalog/editor';
 import { CATEGORIES, type Category, type Destination } from '../features/catalog/schema';
 import type { ViewFilter } from '../features/catalog/search';
-import {
-  cardPartCommand,
-  cardParts,
-  cardPartVariants,
-  enterButton,
-  type ClickButton,
-  type PartIndex,
-} from '../features/commands/cardParts';
-import { farmStartCommand, farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
+import { cardParts, partCommand, type PartIndex } from '../features/commands/cardParts';
+import { farmStepCommand, parseFarmRoute } from '../features/farm/farmRoute';
 import { describeUpdateState } from '../features/updates/types';
 import { errorText } from '../lib/errors';
 import { IS_TAURI } from '../lib/tauri/env';
@@ -46,8 +39,6 @@ type PanelState =
   | { type: 'settings'; section: SettingsSectionId };
 
 const NOTHING_TO_COPY = 'Aucune commande à copier';
-/** Message de copie d'une zone à deux variantes : clic gauche sans Zaap, clic droit avec. */
-const COPIED_LABEL: Record<ClickButton, string> = { left: 'Copié sans Zaap', right: 'Copié avec Zaap' };
 const FARM_KEY = 'farm:';
 const GRID_ID = 'catalog-grid';
 
@@ -152,7 +143,7 @@ export function App() {
   // Gestionnaires stables : nécessaires pour que la mémoïsation des cartes soit effective.
   // Clic gauche ou droit sur une zone de carte (zone 1 pour une carte classique).
   const onCardAction = useCallback(
-    (d: Destination, part: PartIndex, button: ClickButton) => {
+    (d: Destination, part: PartIndex) => {
       if (d.category === 'farm') {
         // Clic gauche et droit ouvrent le parcours : dans sa propre fenêtre, toujours au premier
         // plan ; dans le panneau en mode navigateur.
@@ -162,12 +153,9 @@ export function App() {
       }
       const parts = cardParts(d);
       const target = parts[part - 1];
-      // Deux variantes : la bulle dit laquelle a été copiée (clic gauche = sans Zaap).
-      const label = target && cardPartVariants(d, target).length === 2 ? COPIED_LABEL[button] : undefined;
       // La zone n'est transmise au retour visuel que pour une carte à deux étapes.
-      void copy(d.id, target ? cardPartCommand(d, target, button) : null, NOTHING_TO_COPY, {
+      void copy(d.id, target ? partCommand(target) : null, NOTHING_TO_COPY, {
         part: parts.length > 1 ? part : undefined,
-        label,
       });
     },
     [copy, openPanel, warn],
@@ -176,8 +164,7 @@ export function App() {
   /**
    * Clavier propre au champ de recherche (invariant 11 : c'est la recherche) : ↓ donne le focus
    * à la première carte à l'écran (première zone d'une carte à deux étapes) ; Entrée agit comme
-   * un clic gauche sur la première carte de la recherche tapée, ou un clic droit si le clic gauche
-   * n'a rien à copier (commande réduite à un `/zaap`, comme la palette). Requête vide : rien.
+   * un clic sur la première carte de la recherche tapée. Requête vide : rien.
    */
   const onSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -191,8 +178,7 @@ export function App() {
       if (e.repeat) return;
       const first = firstMatch();
       if (!first) return;
-      const part = cardParts(first)[0];
-      onCardAction(first, 1, part ? enterButton(first, part) : 'left');
+      onCardAction(first, 1);
     }
   };
 
@@ -242,7 +228,6 @@ export function App() {
   const farm = useMemo(() => destinations.find((d) => d.id === farmId) ?? null, [destinations, farmId]);
   const farmRoute = useMemo(() => (farm ? parseFarmRoute(farm.command) : null), [farm]);
   const farmStep = farm ? farmProgress.stepOf(farm.id) : -1;
-  const farmStart = farmRoute ? farmStartCommand(farmRoute) : null;
 
   const statusMessage: StatusMessage | null = feedback ?? (updateIndicator === null ? null : { text: updateIndicator });
 
@@ -298,15 +283,9 @@ export function App() {
         <FarmPanel
           name={farm.name}
           route={farmRoute}
-          hasStart={farmStart !== null}
           currentStep={farmStep >= 0 ? farmStep : null}
           feedbackKey={feedback?.key.startsWith(FARM_KEY) ? feedback.key.slice(FARM_KEY.length) : null}
           onClose={closePanel}
-          onStart={() => {
-            // « Début » mène à la première position : c'est elle qui devient la position courante.
-            farmProgress.setStep(farm.id, 0);
-            void copy(`${FARM_KEY}start`, farmStart, NOTHING_TO_COPY);
-          }}
           onStep={(i) => {
             farmProgress.setStep(farm.id, i);
             void copy(`${FARM_KEY}${i}`, farmStepCommand(farmRoute, i), NOTHING_TO_COPY);

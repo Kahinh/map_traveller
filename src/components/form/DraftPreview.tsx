@@ -25,7 +25,7 @@ function FarmRows({ preview }: { preview: Extract<Preview, { kind: 'farm' }> }) 
       </div>
       {zaapPrefix !== null && (
         <div className="form__preview-row">
-          <span className="form__preview-label">Zaap initial (copié par « Début » seulement)</span>
+          <span className="form__preview-label">Zaap initial (jamais copié : /travel passe par le zaap)</span>
           <Copied value={zaapPrefix} />
         </div>
       )}
@@ -52,23 +52,12 @@ export function DraftPreview({ preview }: { preview: Preview }) {
 
 function PartRows({ parts }: { parts: Extract<Preview, { kind: 'classic' }>['parts'] }) {
   const several = parts.length > 1;
-  return parts.flatMap((p) => {
-    const prefix = several ? `Étape ${p.index} · ` : '';
-    const rows =
-      p.left === p.right
-        ? [{ key: 'both', label: 'clics gauche et droit', value: p.left }]
-        : [
-            { key: 'left', label: 'clic gauche', value: p.left },
-            { key: 'right', label: 'clic droit', value: p.right },
-          ];
-    return rows.map((r) => (
-      <div key={`${p.index}-${r.key}`} className="form__preview-row">
-        <span className="form__preview-label">
-          {prefix}
-          {several ? r.label : r.label.charAt(0).toUpperCase() + r.label.slice(1)}
-        </span>
-        <Copied value={r.value} />
+  return parts.map((p) => {
+    return (
+      <div key={p.index} className="form__preview-row">
+        <span className="form__preview-label">{several ? `Étape ${p.index} · clic` : 'Clic'}</span>
+        <Copied value={p.text} />
       </div>
-    ));
+    );
   });
 }

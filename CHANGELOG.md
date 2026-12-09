@@ -2,7 +2,7 @@
 
 Les numéros entre parenthèses renvoient aux issues et pull requests du dépôt. Seules les versions taguées ont une Release téléchargeable ; 0.7.0 et 0.8.0 ont été numérotées sans être taguées : leur contenu est arrivé aux utilisateurs avec la 0.9.0.
 
-## Non publiée
+## 1.5.0 — 2026-12-09
 
 **Pour l'utilisateur**
 
